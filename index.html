@@ -1,0 +1,1976 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="celular">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#204a5c">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Guia Copleston">
+<meta name="robots" content="noindex">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icone-180.png">
+<title>Guia Copleston</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23204a5c'/%3E%3Cpath d='M9 0h4v12l-2-2-2 2z' fill='%23c2183f'/%3E%3C/svg%3E">
+<style>
+/* Pano de encadernação azul-petróleo, papel frio, fita carmesim marcando a página. */
+:root {
+  --mesa: #dfe7ea;
+  --papel: #fafcfc;
+  --tinta: #182a35;
+  --tinta-leve: #4a5f6b;
+  --pano: #204a5c;
+  --fita: #c2183f;
+  --folha: #b3c4cb;
+  --leitura: "Sitka Text", "Iowan Old Style", Constantia, Georgia, serif;
+  --titulo: "Sitka Heading", "Sitka Text", "Iowan Old Style", Constantia, Georgia, serif;
+  --controle: Corbel, Candara, "Segoe UI", "Gill Sans", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+html { font-size: 106.25%; }
+body { margin: 0; background: var(--mesa); color: var(--tinta); font: 1rem/1.6 var(--leitura); overflow-wrap: break-word; font-variant-numeric: lining-nums; }
+h1, h2, h3, p, dl, ol, ul, blockquote { margin: 0 0 1rem; }
+h1 { font: 600 clamp(1.8rem, 4.5vw, 2.7rem)/1.15 var(--titulo); text-wrap: balance; }
+h2 { font: 600 1.3rem/1.3 var(--titulo); margin-top: 2rem; }
+h3 { font: 600 1.05rem/1.4 var(--titulo); margin-bottom: .3rem; }
+a { color: var(--pano); text-underline-offset: .18em; }
+a:hover { color: var(--fita); }
+:focus-visible { outline: 3px solid var(--fita); outline-offset: 2px; }
+[tabindex="-1"]:focus { outline: none; }
+[hidden] { display: none !important; }
+.pular { position: absolute; left: -999px; }
+.pular:focus { left: 1rem; top: .5rem; background: var(--papel); padding: .5rem 1rem; z-index: 2; }
+
+.cabecalho { background: var(--pano); display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem 2rem; padding: .7rem max(1.25rem, calc((100% - 70rem) / 2)); }
+.cabecalho a { color: #fff; text-decoration: none; }
+.marca { font: 600 1.15rem var(--titulo); }
+#menu { display: flex; flex-wrap: wrap; gap: .1rem 1.3rem; font-family: var(--controle); font-size: 1.05rem; }
+#menu a { padding: .3rem 0; border-bottom: 3px solid transparent; }
+#menu a:hover { border-color: var(--folha); }
+#menu a[aria-current] { border-color: #ff8fa8; }
+.cabecalho :focus-visible { outline-color: #fff; }
+
+main { max-width: 72.5rem; margin: 0 auto; padding: 1.75rem 1.25rem 4rem; }
+main > p, main > ul, .texto { max-width: 42rem; }
+
+/* O corte do livro */
+.topo-corte { margin-bottom: 2.5rem; }
+.corte { display: flex; gap: .6rem; align-items: flex-end; }
+.tomo { flex-basis: 0; min-width: 0; }
+.folhas { display: flex; align-items: flex-end; height: 5.5rem; border-bottom: 5px solid var(--pano); }
+.corte-baixo .folhas { height: 2.6rem; border-bottom-width: 3px; }
+.fatia { position: relative; flex-basis: 0; min-width: 0; height: 62%; background: var(--folha); border-right: 1px solid var(--mesa); }
+.fatia.na-rota { height: 100%; background: #7f9ba7; }
+.fatia.lida { background: var(--pano); }
+.fatia.parcial { background: linear-gradient(90deg, var(--pano) var(--lido), #7f9ba7 var(--lido)); }
+.fita { position: absolute; z-index: 1; top: -.5rem; left: 50%; width: 11px; margin-left: -5.5px; height: calc(100% + 2.3rem); background: var(--fita); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 6px), 0 100%); transform-origin: top; animation: descer .7s ease-out; }
+.corte-baixo .fita { height: calc(100% + 1.1rem); }
+.corte-baixo { margin: .8rem 0 1.8rem; }
+.fatia:not(.na-rota) .fita { top: -3rem; height: calc(100% + 4.8rem); }
+.tomo-nome { display: block; font: 600 .95rem var(--titulo); padding-top: 1.5rem; }
+.legenda-corte { font-family: var(--controle); margin: .5rem 0 0; }
+@keyframes descer { from { transform: scaleY(.2); } }
+
+.colunas { display: grid; grid-template-columns: minmax(0, 42rem) minmax(0, 1fr); gap: 2.5rem 4rem; }
+aside section { margin-bottom: 2rem; }
+aside h2 { margin-top: 0; }
+aside { font-size: .97rem; }
+.lugar { color: var(--tinta-leve); }
+.botoes { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1.5rem; margin: 1.3rem 0 1.8rem; }
+
+button, .botao { font: 600 1.02rem/1.3 var(--controle); display: inline-block; padding: .65rem 1.1rem; border: 2px solid var(--pano); border-radius: 3px; background: transparent; color: var(--pano); text-decoration: none; cursor: pointer; }
+button:hover, .botao:hover { background: var(--pano); color: #fff; }
+.principal { background: var(--pano); color: #fff; }
+.principal:hover { background: #12313f; }
+.acoes { display: flex; flex-wrap: wrap; gap: .6rem; }
+
+label, legend { font: 600 1.02rem/1.4 var(--controle); }
+label { display: block; margin-bottom: .3rem; }
+textarea, input:not([type=radio]), select { width: 100%; font: 1rem/1.5 var(--leitura); color: inherit; background: var(--papel); border: 1px solid #6f8792; border-radius: 3px; padding: .55rem .7rem; }
+textarea { resize: vertical; line-height: 1.6; }
+.dupla { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: .9rem; }
+.ajuda { font: .95rem/1.5 var(--controle); color: var(--tinta-leve); }
+.corrigir { display: flex; flex-wrap: wrap; gap: .6rem; margin-bottom: .6rem; }
+.corrigir input { width: 7rem; }
+.nota-campos .ajuda { margin: .5rem 0 1rem; }
+
+.pergunta-guia { margin: 1.8rem 0; }
+.pergunta-guia p { font: 1.3rem/1.45 var(--titulo); }
+.proximo { color: var(--tinta-leve); }
+.aviso { background: #fff3c9; padding: .8rem 1.25rem; max-width: none; }
+#alerta { margin: 0; }
+.concluida, .sintese { background: var(--papel); padding: 1.4rem 1.5rem; margin-bottom: 2.5rem; }
+.concluida { border-left: 6px solid var(--fita); }
+.concluida h2, .sintese h2 { margin-top: 0; }
+.cartao-pergunta { font: 1.12rem/1.45 var(--titulo); }
+.cartao-resposta { background: var(--papel); padding: .9rem 1.1rem .1rem; margin-bottom: 1rem; }
+blockquote { margin: 1rem 0; padding-left: 1rem; border-left: 3px solid var(--folha); }
+
+details { border-top: 1px solid var(--folha); padding: .6rem 0; }
+summary { cursor: pointer; font-weight: 600; }
+details[open] > summary { margin-bottom: .7rem; }
+.pulados { margin-top: 3rem; }
+.volume > summary { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .2rem 1rem; align-items: baseline; font: 1rem var(--controle); }
+.volume > summary::before { content: "+"; width: 1rem; font-size: 1.3rem; }
+.volume[open] > summary::before { content: "\2212"; }
+.volume > summary h2 { margin: 0; flex: 1 1 15rem; }
+.capitulos { padding-left: 2.2rem; }
+.capitulos li { margin-bottom: .35rem; }
+.capitulos .na-rota a { font-weight: 700; }
+
+.pagina-capitulo, #lista-notas, fieldset, .nota { max-width: 42rem; }
+.termos dt { font-weight: 700; }
+.termos dd { margin: 0 0 .8rem; }
+.termos dd a, .cartao-resposta a { font: .95rem var(--controle); white-space: nowrap; }
+.ressalva { background: var(--papel); padding: 1.2rem 1.4rem .3rem; margin: 2rem 0; }
+.ressalva h2 { margin-top: 0; }
+.leitura-capitulo { margin-top: 2.5rem; padding-top: .3rem; border-top: 5px solid var(--pano); }
+.vizinhos { margin-top: 2.5rem; font-family: var(--controle); }
+.vizinhos p { margin-bottom: .4rem; }
+.nota { background: var(--papel); padding: 1.2rem 1.4rem; margin-bottom: 1rem; }
+.filtros { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 1rem; margin-bottom: 1.3rem; max-width: 42rem; }
+
+.mapa-colunas { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 2rem 3rem; align-items: start; }
+.linha-tempo ul { list-style: none; padding: 0; margin: 0; }
+.linha-tempo li, .eixo { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); align-items: center; }
+.eixo > div { position: relative; height: 1.6rem; font: .9rem var(--controle); }
+.eixo div span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
+.linha-tempo li { min-height: 2.4rem; }
+.linha-tempo li a { padding: .3rem 0; }
+.linha-tempo small { grid-column: 2; font: .9rem var(--controle); padding-bottom: .4rem; }
+.trilho { position: relative; height: 1.1rem; background: linear-gradient(#c9d6db, #c9d6db) center / 100% 1px no-repeat; }
+.vida { position: absolute; inset-block: 0; background: #7f9ba7; }
+.relacionado .vida { background: var(--pano); }
+.escolhido .vida { background: var(--fita); }
+.escolhido a { font-weight: 700; }
+.apagado .vida { opacity: .4; }
+.ficha { background: var(--papel); padding: 1.4rem 1.5rem .5rem; position: sticky; top: 1rem; }
+.ficha h2 { margin-top: 0; }
+.ficha dt { font: 600 1rem var(--controle); }
+.ficha dd { margin: 0 0 .7rem; }
+
+fieldset { border: 0; border-top: 1px solid var(--folha); padding: 1.2rem 0; margin: 0; }
+fieldset .dupla + .ajuda, input + .ajuda { margin-top: .6rem; }
+legend { padding: 0; font: 600 1.3rem var(--titulo); float: left; width: 100%; margin-bottom: .8rem; }
+legend + * { clear: both; }
+.opcao { display: flex; gap: .8rem; font: 1rem/1.5 var(--leitura); margin-bottom: .9rem; cursor: pointer; }
+.opcao input { margin-top: .4rem; accent-color: var(--fita); flex: none; width: 1.1rem; height: 1.1rem; }
+.situacao-ajustes:empty { display: none; }
+.situacao-ajustes { background: var(--papel); padding: .8rem 1.1rem; }
+
+@media (max-width: 56rem) {
+  .colunas, .mapa-colunas { grid-template-columns: minmax(0, 1fr); }
+  .ficha { position: static; order: -1; }
+}
+@media (max-width: 34rem) {
+  .dupla, .filtros { grid-template-columns: 1fr; }
+  .corte { gap: .3rem; }
+  .fatia { border-right-width: 0; }
+  .folhas { height: 4.2rem; }
+  .linha-tempo li, .eixo { grid-template-columns: 6.6rem minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) { .fita { animation: none; } }
+
+/* Versão para celular: menu ao alcance do polegar e página do livro em destaque */
+.onde-ler { flex-basis: 100%; font: 600 1.35rem/1.35 var(--titulo); color: var(--fita); }
+.celular .cabecalho { padding-top: calc(.7rem + env(safe-area-inset-top)); }
+.celular #menu { position: fixed; z-index: 3; inset: auto 0 0; flex-wrap: nowrap; justify-content: space-around; gap: 0; background: var(--pano); padding: 0 .3rem env(safe-area-inset-bottom); }
+.celular #menu a { flex: 1; text-align: center; padding: .85rem 0 .7rem; border-bottom: 0; border-top: 3px solid transparent; }
+.celular #menu a[aria-current] { border-color: #ff8fa8; }
+.celular #menu a[href="#sobre"] { display: none; }
+.celular main { padding-bottom: calc(6rem + env(safe-area-inset-bottom)); }
+.celular .capitulos li, .celular .linha-tempo li a { padding-block: .3rem; }
+.celular summary { padding-block: .4rem; }
+/* Com o teclado aberto, o menu não cobre o texto. */
+.celular:has(textarea:focus, input:not([type=radio], [type=file]):focus) #menu { display: none; }
+</style>
+</head>
+<body>
+<a class="pular" href="#principal" onclick="document.querySelector('#principal h1').focus();return false">Ir para o conteúdo</a>
+<header class="cabecalho">
+  <a class="marca" href="#hoje">Guia Copleston</a>
+  <nav id="menu" aria-label="Principal">
+    <a href="#hoje">Hoje</a>
+    <a href="#obra">Obra</a>
+    <a href="#mapa">Mapa</a>
+    <a href="#caderno">Caderno</a>
+    <a href="#ajustes">Ajustes</a>
+    <a href="#sobre">Sobre a obra</a>
+  </nav>
+</header>
+<p id="aviso-inicial" class="aviso" role="alert" hidden><span></span> <button>Baixar o original</button> <button>Entendi</button></p>
+<p id="alerta" class="aviso" role="alert" hidden></p>
+<main id="principal"><p>Se esta mensagem continuar aqui, o navegador não carregou os arquivos do guia. Abra este arquivo em um navegador, como o Chrome.</p></main>
+<datalist id="lista-filosofos"></datalist>
+<script>
+globalThis.Guia = { celular: true };
+</script>
+<script>
+// Gerado por ferramentas/extrair.py. Não editar à mão.
+globalThis.Guia = globalThis.Guia || {};
+Guia.volumes = [{"num":1,"titulo":"Grécia, Roma e filosofia medieval"},{"num":2,"titulo":"Do Renascimento a Hume"},{"num":3,"titulo":"Do Iluminismo francês a Nietzsche"},{"num":4,"titulo":"Do utilitarismo a Sartre"},{"num":5,"titulo":"Filosofia russa, positivismo e existencialismo"}];
+Guia.capitulos = [
+{"id":"1-1-1","vol":1,"parte":1,"parteTitulo":"Filosofia pré-socrática","cap":1,"titulo":"O berço do pensamento ocidental: Jônia","ini":31,"fim":39,"palavrasPorPagina":[363,446,424,461,447,437,440,419,322]},
+{"id":"1-1-2","vol":1,"parte":1,"parteTitulo":"Filosofia pré-socrática","cap":2,"titulo":"Os pioneiros: primeiros filósofos jônicos","ini":40,"fim":46,"palavrasPorPagina":[307,464,349,413,417,394,206]},
+{"id":"1-1-3","vol":1,"parte":1,"parteTitulo":"Filosofia pré-socrática","cap":3,"titulo":"A Sociedade Pitagórica","ini":47,"fim":56,"palavrasPorPagina":[343,424,442,425,428,117,257,427,350,419]},
+{"id":"1-1-4","vol":1,"parte":1,"parteTitulo":"Filosofia pré-socrática","cap":4,"titulo":"A palavra de Heráclito","ini":57,"fim":66,"palavrasPorPagina":[327,417,473,432,431,471,427,448,325,182]},
+{"id":"1-1-5","vol":1,"parte":1,"parteTitulo":"Filosofia pré-socrática","cap":5,"titulo":"O Um de Parmênides e Melisso","ini":67,"fim":73,"palavrasPorPagina":[344,467,514,466,468,469,132]},
+{"id":"1-1-6","vol":1,"parte":1,"parteTitulo":"Filosofia pré-socrática","cap":6,"titulo":"A dialética de Zenão","ini":74,"fim":81,"palavrasPorPagina":[321,350,334,347,231,408,383,163]},
+{"id":"1-1-7","vol":1,"parte":1,"parteTitulo":"Filosofia pré-socrática","cap":7,"titulo":"Empédocles de Akragas","ini":82,"fim":86,"palavrasPorPagina":[340,455,465,435,119]},
+{"id":"1-1-8","vol":1,"parte":1,"parteTitulo":"Filosofia pré-socrática","cap":8,"titulo":"O progresso alcançado por Anaxágoras","ini":87,"fim":92,"palavrasPorPagina":[313,399,453,462,460,227]},
+{"id":"1-1-9","vol":1,"parte":1,"parteTitulo":"Filosofia pré-socrática","cap":9,"titulo":"Os atomistas","ini":93,"fim":96,"palavrasPorPagina":[330,443,432,288]},
+{"id":"1-1-10","vol":1,"parte":1,"parteTitulo":"Filosofia pré-socrática","cap":10,"titulo":"Filosofia pré-socrática","ini":97,"fim":101,"palavrasPorPagina":[372,421,440,452,157]},
+{"id":"1-2-1","vol":1,"parte":2,"parteTitulo":"O período socrático","cap":1,"titulo":"Os sofistas","ini":103,"fim":108,"palavrasPorPagina":[345,417,461,440,360,26]},
+{"id":"1-2-2","vol":1,"parte":2,"parteTitulo":"O período socrático","cap":2,"titulo":"Alguns sofistas em particular","ini":109,"fim":118,"palavrasPorPagina":[300,473,454,470,363,389,407,421,360,177]},
+{"id":"1-2-3","vol":1,"parte":2,"parteTitulo":"O período socrático","cap":3,"titulo":"Sócrates","ini":119,"fim":139,"palavrasPorPagina":[294,418,457,379,440,435,426,372,457,436,452,447,455,475,441,468,365,458,369,316,250]},
+{"id":"1-2-4","vol":1,"parte":2,"parteTitulo":"O período socrático","cap":4,"titulo":"Escolas socráticas menores","ini":140,"fim":148,"palavrasPorPagina":[276,444,321,457,397,437,433,293,38]},
+{"id":"1-2-5","vol":1,"parte":2,"parteTitulo":"O período socrático","cap":5,"titulo":"Demócrito de Abdera","ini":149,"fim":152,"palavrasPorPagina":[321,429,362,64]},
+{"id":"1-3-1","vol":1,"parte":3,"parteTitulo":"Platão","cap":1,"titulo":"Vida de Platão","ini":154,"fim":159,"palavrasPorPagina":[351,441,460,438,372,82]},
+{"id":"1-3-2","vol":1,"parte":3,"parteTitulo":"Platão","cap":2,"titulo":"Obras de Platão","ini":160,"fim":168,"palavrasPorPagina":[303,407,304,399,447,367,307,322,259]},
+{"id":"1-3-3","vol":1,"parte":3,"parteTitulo":"Platão","cap":3,"titulo":"Teoria do conhecimento","ini":169,"fim":190,"palavrasPorPagina":[332,393,464,430,395,394,424,404,422,404,240,466,447,443,428,449,442,424,233,468,388,228]},
+{"id":"1-3-4","vol":1,"parte":3,"parteTitulo":"Platão","cap":4,"titulo":"A doutrina das formas","ini":191,"fim":234,"palavrasPorPagina":[346,439,452,426,423,450,453,460,431,456,421,471,468,461,464,435,473,444,437,449,471,455,466,464,456,442,485,489,371,245,430,446,430,425,481,475,450,439,458,467,323,259,312,77]},
+{"id":"1-3-5","vol":1,"parte":3,"parteTitulo":"Platão","cap":5,"titulo":"A psicologia de Platão","ini":235,"fim":244,"palavrasPorPagina":[367,453,469,466,471,439,464,446,237,43]},
+{"id":"1-3-6","vol":1,"parte":3,"parteTitulo":"Platão","cap":6,"titulo":"Teoria moral","ini":245,"fim":251,"palavrasPorPagina":[305,447,413,498,470,487,268]},
+{"id":"1-3-7","vol":1,"parte":3,"parteTitulo":"Platão","cap":7,"titulo":"O Estado","ini":252,"fim":273,"palavrasPorPagina":[343,476,398,446,455,450,444,476,435,382,406,458,441,434,421,431,424,462,467,252,193,33]},
+{"id":"1-3-8","vol":1,"parte":3,"parteTitulo":"Platão","cap":8,"titulo":"A física de Platão","ini":274,"fim":283,"palavrasPorPagina":[330,449,456,460,434,443,411,342,196,99]},
+{"id":"1-3-9","vol":1,"parte":3,"parteTitulo":"Platão","cap":9,"titulo":"Arte","ini":284,"fim":294,"palavrasPorPagina":[297,448,503,425,450,459,450,392,366,215,61]},
+{"id":"1-3-10","vol":1,"parte":3,"parteTitulo":"Platão","cap":10,"titulo":"A velha Academia","ini":295,"fim":297,"palavrasPorPagina":[297,439,259]},
+{"id":"1-4-1","vol":1,"parte":4,"parteTitulo":"Aristóteles","cap":1,"titulo":"Vida e escritos de Aristóteles","ini":299,"fim":309,"palavrasPorPagina":[358,432,394,421,456,433,406,350,387,381,202]},
+{"id":"1-4-2","vol":1,"parte":4,"parteTitulo":"Aristóteles","cap":2,"titulo":"A lógica de Aristóteles","ini":310,"fim":320,"palavrasPorPagina":[329,422,426,431,420,434,445,440,451,299,8]},
+{"id":"1-4-3","vol":1,"parte":4,"parteTitulo":"Aristóteles","cap":3,"titulo":"A metafísica de Aristóteles","ini":321,"fim":353,"palavrasPorPagina":[360,457,430,490,427,434,455,429,441,447,430,463,450,441,460,423,431,461,458,449,443,458,509,469,481,429,423,431,444,391,340,401,120]},
+{"id":"1-4-4","vol":1,"parte":4,"parteTitulo":"Aristóteles","cap":4,"titulo":"Filosofia da natureza e psicologia","ini":354,"fim":366,"palavrasPorPagina":[352,467,439,450,438,433,470,459,454,432,458,383,200]},
+{"id":"1-4-5","vol":1,"parte":4,"parteTitulo":"Aristóteles","cap":5,"titulo":"A ética de Aristóteles","ini":367,"fim":387,"palavrasPorPagina":[349,425,464,474,467,347,448,501,437,471,421,445,454,432,489,450,457,356,167,266,104]},
+{"id":"1-4-6","vol":1,"parte":4,"parteTitulo":"Aristóteles","cap":6,"titulo":"Política","ini":388,"fim":396,"palavrasPorPagina":[365,459,442,425,448,432,460,239,23]},
+{"id":"1-4-7","vol":1,"parte":4,"parteTitulo":"Aristóteles","cap":7,"titulo":"A estética de Aristóteles","ini":397,"fim":409,"palavrasPorPagina":[286,372,439,423,366,409,440,435,453,372,387,323,190]},
+{"id":"1-4-8","vol":1,"parte":4,"parteTitulo":"Aristóteles","cap":8,"titulo":"Platão e Aristóteles","ini":410,"fim":416,"palavrasPorPagina":[356,452,514,466,479,440,229]},
+{"id":"1-5-1","vol":1,"parte":5,"parteTitulo":"A filosofia pós-aristotélica","cap":1,"titulo":"Introdução","ini":418,"fim":422,"palavrasPorPagina":[356,437,424,413,306]},
+{"id":"1-5-2","vol":1,"parte":5,"parteTitulo":"A filosofia pós-aristotélica","cap":2,"titulo":"Os primeiros estóicos","ini":423,"fim":439,"palavrasPorPagina":[333,383,393,412,459,465,492,463,343,306,450,481,436,450,481,301,43]},
+{"id":"1-5-3","vol":1,"parte":5,"parteTitulo":"A filosofia pós-aristotélica","cap":3,"titulo":"Epicurismo","ini":440,"fim":452,"palavrasPorPagina":[330,409,361,466,386,324,457,455,446,467,384,211,15]},
+{"id":"1-5-4","vol":1,"parte":5,"parteTitulo":"A filosofia pós-aristotélica","cap":4,"titulo":"Os velhos céticos, a Academia intermediária e a Academia nova","ini":453,"fim":460,"palavrasPorPagina":[265,374,386,467,430,445,377,202]},
+{"id":"1-5-5","vol":1,"parte":5,"parteTitulo":"A filosofia pós-aristotélica","cap":5,"titulo":"Os estóicos intermediários","ini":461,"fim":467,"palavrasPorPagina":[314,455,415,423,358,449,233]},
+{"id":"1-5-6","vol":1,"parte":5,"parteTitulo":"A filosofia pós-aristotélica","cap":6,"titulo":"Os últimos estóicos","ini":468,"fim":478,"palavrasPorPagina":[334,428,435,426,465,434,462,444,431,339,162]},
+{"id":"1-5-7","vol":1,"parte":5,"parteTitulo":"A filosofia pós-aristotélica","cap":7,"titulo":"Cínicos, ecléticos, céticos","ini":479,"fim":487,"palavrasPorPagina":[281,425,444,444,313,356,444,378,168]},
+{"id":"1-5-8","vol":1,"parte":5,"parteTitulo":"A filosofia pós-aristotélica","cap":8,"titulo":"Neopitagorismo","ini":488,"fim":492,"palavrasPorPagina":[315,427,422,367,260]},
+{"id":"1-5-9","vol":1,"parte":5,"parteTitulo":"A filosofia pós-aristotélica","cap":9,"titulo":"O platonismo intermediário","ini":493,"fim":499,"palavrasPorPagina":[312,424,424,430,412,406,110]},
+{"id":"1-5-10","vol":1,"parte":5,"parteTitulo":"A filosofia pós-aristotélica","cap":10,"titulo":"A filosofia judaica na era helenística","ini":500,"fim":505,"palavrasPorPagina":[343,417,431,429,379,186]},
+{"id":"1-5-11","vol":1,"parte":5,"parteTitulo":"A filosofia pós-aristotélica","cap":11,"titulo":"Plotino e o neoplatonismo","ini":506,"fim":519,"palavrasPorPagina":[296,388,435,445,451,426,458,447,441,368,447,298,343,12]},
+{"id":"1-5-12","vol":1,"parte":5,"parteTitulo":"A filosofia pós-aristotélica","cap":12,"titulo":"Outras escolas neoplatônicas","ini":520,"fim":530,"palavrasPorPagina":[297,320,430,438,418,390,428,374,422,320,60]},
+{"id":"1-5-13","vol":1,"parte":5,"parteTitulo":"A filosofia pós-aristotélica","cap":13,"titulo":"Revisão e conclusão","ini":531,"fim":550,"palavrasPorPagina":[332,470,437,453,415,447,450,402,454,433,466,460,444,467,462,440,442,432,445,293]},
+{"id":"1-6-1","vol":1,"parte":6,"parteTitulo":"Influências pré-medievais","cap":1,"titulo":"Introdução","ini":552,"fim":562,"palavrasPorPagina":[322,444,456,453,425,429,447,437,446,455,200]},
+{"id":"1-6-2","vol":1,"parte":6,"parteTitulo":"Influências pré-medievais","cap":2,"titulo":"O período patrístico","ini":563,"fim":590,"palavrasPorPagina":[337,455,434,428,438,452,442,431,435,431,430,440,427,439,458,447,413,442,466,444,456,469,448,454,413,375,153,168]},
+{"id":"1-6-3","vol":1,"parte":6,"parteTitulo":"Influências pré-medievais","cap":3,"titulo":"Santo Agostinho (1)","ini":591,"fim":601,"palavrasPorPagina":[344,473,456,436,428,434,447,447,467,435,64]},
+{"id":"1-6-4","vol":1,"parte":6,"parteTitulo":"Influências pré-medievais","cap":4,"titulo":"Santo Agostinho (2): conhecimento","ini":602,"fim":618,"palavrasPorPagina":[342,450,472,440,457,441,448,437,452,444,444,458,440,471,452,311,194]},
+{"id":"1-6-5","vol":1,"parte":6,"parteTitulo":"Influências pré-medievais","cap":5,"titulo":"Santo Agostinho (3): Deus","ini":619,"fim":625,"palavrasPorPagina":[358,457,454,442,443,313,118]},
+{"id":"1-6-6","vol":1,"parte":6,"parteTitulo":"Influências pré-medievais","cap":6,"titulo":"Santo Agostinho (4): o mundo","ini":626,"fim":632,"palavrasPorPagina":[342,479,454,440,453,419,142]},
+{"id":"1-6-7","vol":1,"parte":6,"parteTitulo":"Influências pré-medievais","cap":7,"titulo":"Santo Agostinho (5): teoria moral","ini":633,"fim":638,"palavrasPorPagina":[363,462,478,482,459,189]},
+{"id":"1-6-8","vol":1,"parte":6,"parteTitulo":"Influências pré-medievais","cap":8,"titulo":"Santo Agostinho (6): o Estado","ini":639,"fim":642,"palavrasPorPagina":[367,468,472,49]},
+{"id":"1-6-9","vol":1,"parte":6,"parteTitulo":"Influências pré-medievais","cap":9,"titulo":"O Pseudo-Dionísio","ini":643,"fim":653,"palavrasPorPagina":[348,444,426,426,427,396,430,495,453,229,69]},
+{"id":"1-6-10","vol":1,"parte":6,"parteTitulo":"Influências pré-medievais","cap":10,"titulo":"Boécio, Cassiodoro, Isidoro","ini":654,"fim":659,"palavrasPorPagina":[336,426,440,456,237,8]},
+{"id":"1-7-1","vol":1,"parte":7,"parteTitulo":"A renascença carolíngia","cap":1,"titulo":"A renascença carolíngia","ini":661,"fim":666,"palavrasPorPagina":[368,459,431,437,375,28]},
+{"id":"1-7-2","vol":1,"parte":7,"parteTitulo":"A renascença carolíngia","cap":2,"titulo":"João Escoto Erígena (1)","ini":667,"fim":670,"palavrasPorPagina":[327,439,444,98]},
+{"id":"1-7-3","vol":1,"parte":7,"parteTitulo":"A renascença carolíngia","cap":3,"titulo":"João Escoto Erígena (2)","ini":671,"fim":691,"palavrasPorPagina":[400,461,438,442,463,412,408,446,477,469,500,465,472,461,460,466,448,452,158,111,17]},
+{"id":"1-8-1","vol":1,"parte":8,"parteTitulo":"Os séculos X, XI e XII","cap":1,"titulo":"O problema dos universais","ini":693,"fim":712,"palavrasPorPagina":[358,443,444,443,441,454,429,428,447,436,444,437,462,424,441,389,406,413,324,155]},
+{"id":"1-8-2","vol":1,"parte":8,"parteTitulo":"Os séculos X, XI e XII","cap":2,"titulo":"Santo Anselmo da Cantuária","ini":713,"fim":722,"palavrasPorPagina":[309,426,437,466,457,432,452,449,383,67]},
+{"id":"1-8-3","vol":1,"parte":8,"parteTitulo":"Os séculos X, XI e XII","cap":3,"titulo":"A escola de Chartres","ini":723,"fim":731,"palavrasPorPagina":[347,433,428,441,426,450,472,422,105]},
+{"id":"1-8-4","vol":1,"parte":8,"parteTitulo":"Os séculos X, XI e XII","cap":4,"titulo":"A escola de São Vítor","ini":732,"fim":740,"palavrasPorPagina":[330,436,441,471,418,478,424,262,41]},
+{"id":"1-8-5","vol":1,"parte":8,"parteTitulo":"Os séculos X, XI e XII","cap":5,"titulo":"Dualistas e panteístas","ini":741,"fim":744,"palavrasPorPagina":[344,466,425,10]},
+{"id":"1-9-1","vol":1,"parte":9,"parteTitulo":"Filosofias islâmica e judaica: traduções","cap":1,"titulo":"Filosofia islâmica","ini":746,"fim":759,"palavrasPorPagina":[309,452,448,442,430,472,456,415,426,431,444,447,432,297]},
+{"id":"1-9-2","vol":1,"parte":9,"parteTitulo":"Filosofias islâmica e judaica: traduções","cap":2,"titulo":"A filosofia judaica","ini":760,"fim":764,"palavrasPorPagina":[307,451,452,436,17]},
+{"id":"1-9-3","vol":1,"parte":9,"parteTitulo":"Filosofias islâmica e judaica: traduções","cap":3,"titulo":"As traduções","ini":765,"fim":771,"palavrasPorPagina":[349,452,450,443,446,414,55]},
+{"id":"1-10-1","vol":1,"parte":10,"parteTitulo":"O século XIII","cap":1,"titulo":"Introdução","ini":773,"fim":778,"palavrasPorPagina":[328,436,449,420,425,15]},
+{"id":"1-10-2","vol":1,"parte":10,"parteTitulo":"O século XIII","cap":2,"titulo":"Guilherme de Auvergne","ini":779,"fim":788,"palavrasPorPagina":[364,427,455,447,438,470,433,454,403,133]},
+{"id":"1-10-3","vol":1,"parte":10,"parteTitulo":"O século XIII","cap":3,"titulo":"Roberto Grosseteste e Alexandre de Hales","ini":789,"fim":801,"palavrasPorPagina":[358,425,442,463,448,458,446,465,424,427,283,197,14]},
+{"id":"1-10-4","vol":1,"parte":10,"parteTitulo":"O século XIII","cap":4,"titulo":"São Boaventura (1)","ini":802,"fim":811,"palavrasPorPagina":[317,455,446,458,432,422,473,462,420,177]},
+{"id":"1-10-5","vol":1,"parte":10,"parteTitulo":"O século XIII","cap":5,"titulo":"São Boaventura (2): a existência de Deus","ini":812,"fim":820,"palavrasPorPagina":[358,441,470,460,471,476,441,278,4]},
+{"id":"1-10-6","vol":1,"parte":10,"parteTitulo":"O século XIII","cap":6,"titulo":"São Boaventura (3): relação das criaturas para com Deus","ini":821,"fim":834,"palavrasPorPagina":[338,453,432,440,465,440,453,438,438,470,461,465,164,63]},
+{"id":"1-10-7","vol":1,"parte":10,"parteTitulo":"O século XIII","cap":7,"titulo":"São Boaventura (4): a criação material","ini":835,"fim":841,"palavrasPorPagina":[338,448,429,464,475,460,71]},
+{"id":"1-10-8","vol":1,"parte":10,"parteTitulo":"O século XIII","cap":8,"titulo":"São Boaventura (5): a alma humana","ini":842,"fim":856,"palavrasPorPagina":[366,434,447,455,434,441,460,464,449,446,442,433,490,349,206]},
+{"id":"1-10-9","vol":1,"parte":10,"parteTitulo":"O século XIII","cap":9,"titulo":"Santo Alberto Magno","ini":857,"fim":865,"palavrasPorPagina":[349,426,436,453,441,431,458,430,122]},
+{"id":"1-10-10","vol":1,"parte":10,"parteTitulo":"O século XIII","cap":10,"titulo":"Santo Tomás de Aquino (1)","ini":866,"fim":874,"palavrasPorPagina":[358,457,470,403,446,452,465,447,356]},
+{"id":"1-10-11","vol":1,"parte":10,"parteTitulo":"O século XIII","cap":11,"titulo":"Santo Tomás de Aquino (2): filosofia e teologia","ini":875,"fim":886,"palavrasPorPagina":[355,417,459,469,445,468,465,429,422,487,454,182]},
+{"id":"1-10-12","vol":1,"parte":10,"parteTitulo":"O século XIII","cap":12,"titulo":"Santo Tomás de Aquino (3): princípios do ente criado","ini":887,"fim":898,"palavrasPorPagina":[340,448,440,441,431,428,418,457,465,463,410,217]},
+{"id":"1-10-13","vol":1,"parte":10,"parteTitulo":"O século XIII","cap":13,"titulo":"Santo Tomás de Aquino (4): provas da existência de Deus","ini":899,"fim":909,"palavrasPorPagina":[333,486,479,420,456,459,453,452,453,441,173]},
+{"id":"1-10-14","vol":1,"parte":10,"parteTitulo":"O século XIII","cap":14,"titulo":"Santo Tomás de Aquino (5): a natureza de Deus","ini":910,"fim":925,"palavrasPorPagina":[337,434,443,439,475,437,458,463,448,427,440,442,465,422,447,178]},
+{"id":"1-10-15","vol":1,"parte":10,"parteTitulo":"O século XIII","cap":15,"titulo":"Santo Tomás de Aquino (6): Criação","ini":926,"fim":937,"palavrasPorPagina":[391,436,489,445,468,468,470,465,505,493,500,234]},
+{"id":"1-10-16","vol":1,"parte":10,"parteTitulo":"O século XIII","cap":16,"titulo":"Santo Tomás de Aquino (7): psicologia","ini":938,"fim":951,"palavrasPorPagina":[314,466,470,435,478,476,465,454,473,429,461,400,286,60]},
+{"id":"1-10-17","vol":1,"parte":10,"parteTitulo":"O século XIII","cap":17,"titulo":"Santo Tomás de Aquino (8): conhecimento","ini":952,"fim":961,"palavrasPorPagina":[351,455,434,429,446,458,413,468,458,117]},
+{"id":"1-10-18","vol":1,"parte":10,"parteTitulo":"O século XIII","cap":18,"titulo":"Santo Tomás de Aquino (9): teologia moral","ini":962,"fim":975,"palavrasPorPagina":[329,466,444,461,477,460,453,450,482,449,483,486,375,240]},
+{"id":"1-10-19","vol":1,"parte":10,"parteTitulo":"O século XIII","cap":19,"titulo":"Santo Tomás de Aquino (10): teoria política","ini":976,"fim":987,"palavrasPorPagina":[354,462,436,477,499,466,478,444,472,429,307,95]},
+{"id":"1-10-20","vol":1,"parte":10,"parteTitulo":"O século XIII","cap":20,"titulo":"Santo Tomás de Aquino e Aristóteles: controvérsias","ini":988,"fim":999,"palavrasPorPagina":[306,461,465,414,446,482,474,449,434,430,409,37]},
+{"id":"1-10-21","vol":1,"parte":10,"parteTitulo":"O século XIII","cap":21,"titulo":"O averroísmo latino: Siger de Brabante","ini":1000,"fim":1006,"palavrasPorPagina":[341,444,440,422,457,423,319]},
+{"id":"1-10-22","vol":1,"parte":10,"parteTitulo":"O século XIII","cap":22,"titulo":"Pensadores franciscanos","ini":1007,"fim":1025,"palavrasPorPagina":[309,393,443,450,467,449,442,457,441,458,426,442,436,430,468,416,378,259,16]},
+{"id":"1-10-23","vol":1,"parte":10,"parteTitulo":"O século XIII","cap":23,"titulo":"Giles de Roma e Henrique de Gante","ini":1026,"fim":1041,"palavrasPorPagina":[375,430,468,461,471,444,441,451,451,466,451,454,440,413,343,57]},
+{"id":"1-10-24","vol":1,"parte":10,"parteTitulo":"O século XIII","cap":24,"titulo":"Duns Escoto (1)","ini":1042,"fim":1051,"palavrasPorPagina":[368,418,423,439,426,415,447,446,442,258]},
+{"id":"1-10-25","vol":1,"parte":10,"parteTitulo":"O século XIII","cap":25,"titulo":"Duns Escoto (2): conhecimento","ini":1052,"fim":1065,"palavrasPorPagina":[377,450,459,436,422,441,418,449,432,427,443,402,343,218]},
+{"id":"1-10-26","vol":1,"parte":10,"parteTitulo":"O século XIII","cap":26,"titulo":"Duns Escoto (3): metafísica","ini":1066,"fim":1084,"palavrasPorPagina":[351,445,471,445,432,464,486,428,468,452,455,428,438,457,458,427,278,289,65]},
+{"id":"1-10-27","vol":1,"parte":10,"parteTitulo":"O século XIII","cap":27,"titulo":"Duns Escoto (4): teologia natural","ini":1085,"fim":1102,"palavrasPorPagina":[357,421,435,463,427,472,440,436,436,452,442,422,458,467,466,253,251,175]},
+{"id":"1-10-28","vol":1,"parte":10,"parteTitulo":"O século XIII","cap":28,"titulo":"Duns Escoto (5): a alma","ini":1103,"fim":1113,"palavrasPorPagina":[324,456,475,501,460,442,416,432,484,289,139]},
+{"id":"1-10-29","vol":1,"parte":10,"parteTitulo":"O século XIII","cap":29,"titulo":"Duns Escoto (6): ética","ini":1114,"fim":1120,"palavrasPorPagina":[329,451,454,436,440,416,213]},
+{"id":"1-10-30","vol":1,"parte":10,"parteTitulo":"O século XIII","cap":30,"titulo":"Revisão de encerramento","ini":1121,"fim":1135,"palavrasPorPagina":[332,455,439,439,462,469,455,448,447,420,427,436,434,239,1]},
+{"id":"2-1-1","vol":2,"parte":1,"parteTitulo":"O século XIV","cap":1,"titulo":"Introdução","ini":12,"fim":33,"palavrasPorPagina":[329,435,449,427,447,469,442,465,437,432,457,429,457,434,442,442,463,438,457,429,415,98]},
+{"id":"2-1-2","vol":2,"parte":1,"parteTitulo":"O século XIV","cap":2,"titulo":"Durando e Petrus Aureoli","ini":34,"fim":51,"palavrasPorPagina":[332,438,464,421,429,443,424,429,429,451,490,428,460,414,442,418,457,212]},
+{"id":"2-1-3","vol":2,"parte":1,"parteTitulo":"O século XIV","cap":3,"titulo":"Ockham (1)","ini":52,"fim":56,"palavrasPorPagina":[328,448,425,435,222]},
+{"id":"2-1-4","vol":2,"parte":1,"parteTitulo":"O século XIV","cap":4,"titulo":"Ockham (2)","ini":57,"fim":69,"palavrasPorPagina":[342,471,429,435,407,421,411,428,433,446,426,407,50]},
+{"id":"2-1-5","vol":2,"parte":1,"parteTitulo":"O século XIV","cap":5,"titulo":"Ockham (3)","ini":70,"fim":83,"palavrasPorPagina":[323,435,412,457,445,441,434,447,419,469,464,437,395,239]},
+{"id":"2-1-6","vol":2,"parte":1,"parteTitulo":"O século XIV","cap":6,"titulo":"Ockham (4)","ini":84,"fim":101,"palavrasPorPagina":[359,429,462,433,462,448,462,467,453,441,454,441,419,439,453,455,456,281]},
+{"id":"2-1-7","vol":2,"parte":1,"parteTitulo":"O século XIV","cap":7,"titulo":"Ockham (5)","ini":102,"fim":115,"palavrasPorPagina":[334,456,439,463,414,446,459,463,468,463,451,472,451,172]},
+{"id":"2-1-8","vol":2,"parte":1,"parteTitulo":"O século XIV","cap":8,"titulo":"Ockham (6)","ini":116,"fim":125,"palavrasPorPagina":[354,430,472,455,459,465,461,455,430,218]},
+{"id":"2-1-9","vol":2,"parte":1,"parteTitulo":"O século XIV","cap":9,"titulo":"O movimento ockhamista: João de Mirecourt e Nicolau de Autrecourt","ini":126,"fim":153,"palavrasPorPagina":[314,435,433,428,435,446,420,439,453,465,443,459,456,461,507,453,448,423,439,449,466,431,442,439,422,435,464,328]},
+{"id":"2-1-10","vol":2,"parte":1,"parteTitulo":"O século XIV","cap":10,"titulo":"O movimento científico","ini":154,"fim":167,"palavrasPorPagina":[338,442,443,422,465,426,457,411,451,455,429,450,479,36]},
+{"id":"2-1-11","vol":2,"parte":1,"parteTitulo":"O século XIV","cap":11,"titulo":"Marsílio de Pádua","ini":168,"fim":179,"palavrasPorPagina":[354,473,470,421,439,442,465,449,424,433,456,392]},
+{"id":"2-1-12","vol":2,"parte":1,"parteTitulo":"O século XIV","cap":12,"titulo":"O misticismo especulativo","ini":180,"fim":204,"palavrasPorPagina":[335,425,428,464,446,449,459,476,461,489,461,467,449,437,454,461,446,424,443,434,448,439,430,427,21]},
+{"id":"2-2-1","vol":2,"parte":2,"parteTitulo":"A filosofia da Renascença","cap":1,"titulo":"O ressurgimento do platonismo","ini":206,"fim":214,"palavrasPorPagina":[324,407,408,430,450,410,440,425,433]},
+{"id":"2-2-2","vol":2,"parte":2,"parteTitulo":"A filosofia da Renascença","cap":2,"titulo":"Aristotelismo","ini":215,"fim":227,"palavrasPorPagina":[328,432,461,401,431,441,425,472,421,434,433,431,294]},
+{"id":"2-2-3","vol":2,"parte":2,"parteTitulo":"A filosofia da Renascença","cap":3,"titulo":"Nicolau de Cusa","ini":228,"fim":242,"palavrasPorPagina":[333,415,450,441,453,452,484,455,437,448,437,431,442,448,211]},
+{"id":"2-2-4","vol":2,"parte":2,"parteTitulo":"A filosofia da Renascença","cap":4,"titulo":"Filosofia da natureza (1)","ini":243,"fim":258,"palavrasPorPagina":[320,422,423,452,433,417,443,458,471,444,438,467,462,410,429,247]},
+{"id":"2-2-5","vol":2,"parte":2,"parteTitulo":"A filosofia da Renascença","cap":5,"titulo":"Filosofia da natureza (2)","ini":259,"fim":267,"palavrasPorPagina":[308,459,429,436,469,436,451,472,172]},
+{"id":"2-2-6","vol":2,"parte":2,"parteTitulo":"A filosofia da Renascença","cap":6,"titulo":"O movimento científico da Renascença","ini":268,"fim":283,"palavrasPorPagina":[325,460,444,449,432,435,453,422,458,456,455,432,455,419,407,22]},
+{"id":"2-2-7","vol":2,"parte":2,"parteTitulo":"A filosofia da Renascença","cap":7,"titulo":"Francis Bacon","ini":284,"fim":300,"palavrasPorPagina":[322,450,459,422,454,404,452,459,433,407,474,423,426,430,430,435,193]},
+{"id":"2-2-8","vol":2,"parte":2,"parteTitulo":"A filosofia da Renascença","cap":8,"titulo":"Filosofia política","ini":301,"fim":324,"palavrasPorPagina":[342,420,437,442,432,457,422,433,434,448,462,452,433,427,490,438,438,424,407,456,435,441,442,183]},
+{"id":"2-3-1","vol":2,"parte":3,"parteTitulo":"Escolástica renascentista","cap":1,"titulo":"Observações gerais","ini":326,"fim":342,"palavrasPorPagina":[329,417,413,447,433,416,419,467,435,426,404,446,451,453,455,453,366]},
+{"id":"2-3-2","vol":2,"parte":3,"parteTitulo":"Escolástica renascentista","cap":2,"titulo":"Francisco Suárez (1)","ini":343,"fim":368,"palavrasPorPagina":[346,413,444,432,469,460,419,425,429,470,451,399,428,441,418,418,400,411,418,446,426,445,449,447,409,104]},
+{"id":"2-3-3","vol":2,"parte":3,"parteTitulo":"Escolástica renascentista","cap":3,"titulo":"Francisco Suárez (2)","ini":369,"fim":392,"palavrasPorPagina":[404,456,455,463,466,451,513,447,442,448,435,446,424,425,417,414,440,440,427,410,411,419,438,240]},
+{"id":"2-3-4","vol":2,"parte":3,"parteTitulo":"Escolástica renascentista","cap":4,"titulo":"Breve revisão","ini":393,"fim":410,"palavrasPorPagina":[341,405,420,436,447,469,450,444,430,430,458,438,441,435,440,433,469,160]},
+{"id":"2-4-1","vol":2,"parte":4,"parteTitulo":"O início da Modernidade e o racionalismo","cap":1,"titulo":"Introdução","ini":414,"fim":470,"palavrasPorPagina":[323,392,426,415,415,436,412,427,447,444,435,431,453,441,437,415,414,410,442,433,426,434,434,456,422,456,445,430,454,417,429,412,442,435,434,432,394,422,438,414,461,457,439,454,455,448,463,444,428,454,460,440,457,436,452,451,100]},
+{"id":"2-4-2","vol":2,"parte":4,"parteTitulo":"O início da Modernidade e o racionalismo","cap":2,"titulo":"Descartes (1)","ini":471,"fim":495,"palavrasPorPagina":[330,469,474,440,420,411,412,433,427,420,411,419,431,429,412,429,430,403,427,440,425,460,422,432,361]},
+{"id":"2-4-3","vol":2,"parte":4,"parteTitulo":"O início da Modernidade e o racionalismo","cap":3,"titulo":"Descartes (2)","ini":496,"fim":519,"palavrasPorPagina":[339,430,442,445,452,448,434,408,449,470,459,448,465,444,455,427,463,453,429,424,450,423,443,96]},
+{"id":"2-4-4","vol":2,"parte":4,"parteTitulo":"O início da Modernidade e o racionalismo","cap":4,"titulo":"Descartes (3)","ini":520,"fim":527,"palavrasPorPagina":[350,433,425,429,492,472,441,38]},
+{"id":"2-4-5","vol":2,"parte":4,"parteTitulo":"O início da Modernidade e o racionalismo","cap":5,"titulo":"Descartes (4)","ini":528,"fim":541,"palavrasPorPagina":[292,441,436,393,428,465,419,370,458,437,437,448,419,246]},
+{"id":"2-4-6","vol":2,"parte":4,"parteTitulo":"O início da Modernidade e o racionalismo","cap":6,"titulo":"Descartes (5)","ini":542,"fim":554,"palavrasPorPagina":[310,440,440,431,424,403,462,453,470,434,429,462,325]},
+{"id":"2-4-7","vol":2,"parte":4,"parteTitulo":"O início da Modernidade e o racionalismo","cap":7,"titulo":"Pascal","ini":555,"fim":573,"palavrasPorPagina":[350,459,469,449,407,424,434,424,470,447,403,467,426,441,445,474,482,450,392]},
+{"id":"2-4-8","vol":2,"parte":4,"parteTitulo":"O início da Modernidade e o racionalismo","cap":8,"titulo":"Cartesianismo","ini":574,"fim":578,"palavrasPorPagina":[299,401,426,452,439]},
+{"id":"2-4-9","vol":2,"parte":4,"parteTitulo":"O início da Modernidade e o racionalismo","cap":9,"titulo":"Malebranche","ini":579,"fim":602,"palavrasPorPagina":[344,448,426,418,421,468,407,407,448,463,438,438,465,438,433,447,449,440,463,429,432,434,416,44]},
+{"id":"2-4-10","vol":2,"parte":4,"parteTitulo":"O início da Modernidade e o racionalismo","cap":10,"titulo":"Espinosa (1)","ini":603,"fim":611,"palavrasPorPagina":[318,423,407,431,448,420,451,439,66]},
+{"id":"2-4-11","vol":2,"parte":4,"parteTitulo":"O início da Modernidade e o racionalismo","cap":11,"titulo":"Espinosa (2)","ini":612,"fim":626,"palavrasPorPagina":[334,438,449,432,422,435,448,438,460,472,458,467,442,451,434]},
+{"id":"2-4-12","vol":2,"parte":4,"parteTitulo":"O início da Modernidade e o racionalismo","cap":12,"titulo":"Espinosa (3)","ini":627,"fim":634,"palavrasPorPagina":[301,439,432,447,422,422,422,18]},
+{"id":"2-4-13","vol":2,"parte":4,"parteTitulo":"O início da Modernidade e o racionalismo","cap":13,"titulo":"Espinosa (4)","ini":635,"fim":648,"palavrasPorPagina":[358,440,443,425,447,482,458,465,460,465,453,417,415,56]},
+{"id":"2-4-14","vol":2,"parte":4,"parteTitulo":"O início da Modernidade e o racionalismo","cap":14,"titulo":"Espinosa (5)","ini":649,"fim":660,"palavrasPorPagina":[343,459,419,430,450,456,445,470,418,418,449,63]},
+{"id":"2-4-15","vol":2,"parte":4,"parteTitulo":"O início da Modernidade e o racionalismo","cap":15,"titulo":"Leibniz (1)","ini":661,"fim":668,"palavrasPorPagina":[316,456,442,409,405,436,434,385]},
+{"id":"2-4-16","vol":2,"parte":4,"parteTitulo":"O início da Modernidade e o racionalismo","cap":16,"titulo":"Leibniz (2)","ini":669,"fim":689,"palavrasPorPagina":[336,464,452,417,441,445,432,397,457,461,447,440,439,460,417,441,411,411,417,463,180]},
+{"id":"2-4-17","vol":2,"parte":4,"parteTitulo":"O início da Modernidade e o racionalismo","cap":17,"titulo":"Leibniz (3)","ini":690,"fim":712,"palavrasPorPagina":[310,417,412,428,407,434,437,398,462,462,467,454,431,434,408,403,448,476,495,432,438,453,435]},
+{"id":"2-4-18","vol":2,"parte":4,"parteTitulo":"O início da Modernidade e o racionalismo","cap":18,"titulo":"Leibniz (4)","ini":713,"fim":725,"palavrasPorPagina":[337,403,439,421,412,421,447,459,463,431,421,418,129]},
+{"id":"2-5-1","vol":2,"parte":5,"parteTitulo":"Os empiristas britânicos, de Hobbes a Hume","cap":1,"titulo":"Hobbes (1)","ini":728,"fim":755,"palavrasPorPagina":[362,426,422,438,433,430,432,456,415,433,371,457,477,421,404,394,444,417,462,437,452,433,444,449,396,436,413,194]},
+{"id":"2-5-2","vol":2,"parte":5,"parteTitulo":"Os empiristas britânicos, de Hobbes a Hume","cap":2,"titulo":"Hobbes (2)","ini":756,"fim":773,"palavrasPorPagina":[343,426,446,445,413,448,424,483,463,448,454,444,461,466,437,455,449,174]},
+{"id":"2-5-3","vol":2,"parte":5,"parteTitulo":"Os empiristas britânicos, de Hobbes a Hume","cap":3,"titulo":"Os platônicos de Cambridge","ini":774,"fim":786,"palavrasPorPagina":[333,442,412,452,423,481,448,426,426,416,426,454,182]},
+{"id":"2-5-4","vol":2,"parte":5,"parteTitulo":"Os empiristas britânicos, de Hobbes a Hume","cap":4,"titulo":"John Locke (1)","ini":787,"fim":797,"palavrasPorPagina":[325,448,448,466,444,408,453,417,454,409,296]},
+{"id":"2-5-5","vol":2,"parte":5,"parteTitulo":"Os empiristas britânicos, de Hobbes a Hume","cap":5,"titulo":"John Locke (2)","ini":798,"fim":825,"palavrasPorPagina":[366,429,442,418,408,434,456,405,455,481,443,435,472,424,444,447,489,435,478,436,430,459,423,424,402,454,420,11]},
+{"id":"2-5-6","vol":2,"parte":5,"parteTitulo":"Os empiristas britânicos, de Hobbes a Hume","cap":6,"titulo":"John Locke (3)","ini":826,"fim":839,"palavrasPorPagina":[338,427,413,419,399,433,421,437,454,471,424,416,440,414]},
+{"id":"2-5-7","vol":2,"parte":5,"parteTitulo":"Os empiristas britânicos, de Hobbes a Hume","cap":7,"titulo":"John Locke (4)","ini":840,"fim":857,"palavrasPorPagina":[346,453,469,441,432,464,477,454,401,455,447,447,393,414,458,489,444,327]},
+{"id":"2-5-8","vol":2,"parte":5,"parteTitulo":"Os empiristas britânicos, de Hobbes a Hume","cap":8,"titulo":"Newton","ini":858,"fim":870,"palavrasPorPagina":[317,440,451,437,442,393,435,407,416,423,452,463,119]},
+{"id":"2-5-9","vol":2,"parte":5,"parteTitulo":"Os empiristas britânicos, de Hobbes a Hume","cap":9,"titulo":"Problemas religiosos","ini":871,"fim":883,"palavrasPorPagina":[328,426,458,407,454,451,440,400,437,417,435,424,61]},
+{"id":"2-5-10","vol":2,"parte":5,"parteTitulo":"Os empiristas britânicos, de Hobbes a Hume","cap":10,"titulo":"Problemas de ética","ini":884,"fim":911,"palavrasPorPagina":[330,479,485,465,404,438,454,434,448,436,427,454,437,465,448,372,433,470,457,440,475,448,446,442,459,438,433,156]},
+{"id":"2-5-11","vol":2,"parte":5,"parteTitulo":"Os empiristas britânicos, de Hobbes a Hume","cap":11,"titulo":"Berkeley (1)","ini":912,"fim":922,"palavrasPorPagina":[325,434,445,451,466,427,446,432,454,479,44]},
+{"id":"2-5-12","vol":2,"parte":5,"parteTitulo":"Os empiristas britânicos, de Hobbes a Hume","cap":12,"titulo":"Berkeley (2)","ini":923,"fim":938,"palavrasPorPagina":[295,443,392,421,451,435,465,451,413,420,407,374,422,462,440,214]},
+{"id":"2-5-13","vol":2,"parte":5,"parteTitulo":"Os empiristas britânicos, de Hobbes a Hume","cap":13,"titulo":"Berkeley (3)","ini":939,"fim":964,"palavrasPorPagina":[319,412,437,432,435,446,395,447,411,463,431,403,418,435,434,460,424,450,423,415,421,424,414,458,443,378]},
+{"id":"2-5-14","vol":2,"parte":5,"parteTitulo":"Os empiristas britânicos, de Hobbes a Hume","cap":14,"titulo":"Hume (1)","ini":965,"fim":996,"palavrasPorPagina":[345,453,445,419,408,403,431,412,420,414,443,429,439,415,438,400,402,443,411,447,455,430,443,440,437,404,446,463,432,396,434,362]},
+{"id":"2-5-15","vol":2,"parte":5,"parteTitulo":"Os empiristas britânicos, de Hobbes a Hume","cap":15,"titulo":"Hume (2)","ini":997,"fim":1020,"palavrasPorPagina":[287,414,418,446,420,410,464,448,446,402,414,423,411,438,411,446,458,422,409,407,388,429,395,330]},
+{"id":"2-5-16","vol":2,"parte":5,"parteTitulo":"Os empiristas britânicos, de Hobbes a Hume","cap":16,"titulo":"Hume (3)","ini":1021,"fim":1043,"palavrasPorPagina":[325,419,414,460,448,409,433,439,437,414,438,410,412,422,416,407,411,440,427,426,444,447,22]},
+{"id":"2-5-17","vol":2,"parte":5,"parteTitulo":"Os empiristas britânicos, de Hobbes a Hume","cap":17,"titulo":"Hume (4)","ini":1044,"fim":1054,"palavrasPorPagina":[338,393,401,394,426,384,426,422,417,447,398]},
+{"id":"2-5-18","vol":2,"parte":5,"parteTitulo":"Os empiristas britânicos, de Hobbes a Hume","cap":18,"titulo":"Pró e contra Hume","ini":1055,"fim":1094,"palavrasPorPagina":[329,421,393,418,426,424,415,419,428,438,441,405,384,391,404,428,417,422,445,431,398,390,416,400,421,442,430,440,366,427,417,433,399,386,417,428,428,439,187,1]},
+{"id":"3-1-1","vol":3,"parte":1,"parteTitulo":"O iluminismo francês","cap":1,"titulo":"O iluminismo francês (1)","ini":10,"fim":48,"palavrasPorPagina":[340,444,435,421,413,419,442,448,398,433,431,435,446,422,411,428,436,427,453,435,405,422,398,424,433,412,425,453,439,435,438,425,422,423,424,288,201,187,71]},
+{"id":"3-1-2","vol":3,"parte":1,"parteTitulo":"O iluminismo francês","cap":2,"titulo":"O iluminismo francês (2)","ini":49,"fim":67,"palavrasPorPagina":[338,431,448,435,453,425,402,424,446,433,452,445,438,441,453,388,445,442,221]},
+{"id":"3-1-3","vol":3,"parte":1,"parteTitulo":"O iluminismo francês","cap":3,"titulo":"Rousseau (1)","ini":68,"fim":90,"palavrasPorPagina":[369,454,439,407,433,441,377,453,415,409,417,455,464,469,456,426,434,426,401,424,238,146,86]},
+{"id":"3-1-4","vol":3,"parte":1,"parteTitulo":"O iluminismo francês","cap":4,"titulo":"Rousseau (2)","ini":91,"fim":111,"palavrasPorPagina":[350,444,432,478,450,425,442,458,423,445,454,457,444,441,435,449,446,474,453,213,173]},
+{"id":"3-2-1","vol":3,"parte":2,"parteTitulo":"O iluminismo germânico","cap":1,"titulo":"O iluminismo germânico (1)","ini":113,"fim":131,"palavrasPorPagina":[319,442,450,478,434,440,461,414,472,463,463,446,430,430,433,434,428,375,81]},
+{"id":"3-2-2","vol":3,"parte":2,"parteTitulo":"O iluminismo germânico","cap":2,"titulo":"O iluminismo germânico (2)","ini":132,"fim":144,"palavrasPorPagina":[328,424,408,417,431,446,449,439,450,449,431,417,277]},
+{"id":"3-2-3","vol":3,"parte":2,"parteTitulo":"O iluminismo germânico","cap":3,"titulo":"A ruptura com o iluminismo","ini":145,"fim":158,"palavrasPorPagina":[311,457,431,421,443,453,442,448,446,435,413,451,435,360]},
+{"id":"3-3-1","vol":3,"parte":3,"parteTitulo":"O nascimento da filosofia da história","cap":1,"titulo":"Bossuet e Vico","ini":160,"fim":173,"palavrasPorPagina":[325,454,421,438,407,457,418,412,433,456,437,454,454,241]},
+{"id":"3-3-2","vol":3,"parte":3,"parteTitulo":"O nascimento da filosofia da história","cap":2,"titulo":"De Voltaire a Herder","ini":174,"fim":189,"palavrasPorPagina":[334,439,459,444,456,445,447,422,437,434,439,445,432,428,364,174]},
+{"id":"3-4-1","vol":3,"parte":4,"parteTitulo":"Kant","cap":1,"titulo":"Kant (1): Vida e escritos","ini":191,"fim":220,"palavrasPorPagina":[332,421,450,463,439,420,446,405,457,429,412,423,445,434,410,434,434,420,408,414,394,427,445,420,439,422,455,444,345,259]},
+{"id":"3-4-2","vol":3,"parte":4,"parteTitulo":"Kant","cap":2,"titulo":"Kant (2): Os problemas da primeira Crítica","ini":221,"fim":244,"palavrasPorPagina":[347,429,418,426,410,419,401,408,445,437,411,406,437,451,469,456,416,442,395,409,451,440,234,126]},
+{"id":"3-4-3","vol":3,"parte":4,"parteTitulo":"Kant","cap":3,"titulo":"Kant (3): O conhecimento científico","ini":245,"fim":286,"palavrasPorPagina":[337,412,424,431,412,436,434,435,421,412,399,419,431,427,269,425,409,428,421,416,407,404,426,439,400,400,450,440,431,409,443,417,422,427,450,424,432,433,329,331,223,87]},
+{"id":"3-4-4","vol":3,"parte":4,"parteTitulo":"Kant","cap":4,"titulo":"Kant (4): Metafísica sob ataque","ini":287,"fim":316,"palavrasPorPagina":[332,398,417,430,436,415,437,408,458,422,462,415,467,449,461,437,438,434,420,438,433,444,401,413,443,412,410,371,414,178]},
+{"id":"3-4-5","vol":3,"parte":4,"parteTitulo":"Kant","cap":5,"titulo":"Kant (5): Moralidade e religião","ini":317,"fim":357,"palavrasPorPagina":[378,453,468,437,434,427,458,477,469,475,435,435,418,436,427,449,470,464,445,431,449,446,436,427,418,418,448,430,447,476,419,461,458,401,436,455,468,410,326,256,98]},
+{"id":"3-4-6","vol":3,"parte":4,"parteTitulo":"Kant","cap":6,"titulo":"Kant (6): Estética e teleologia","ini":358,"fim":388,"palavrasPorPagina":[371,422,457,432,426,450,437,445,420,447,444,468,447,441,415,439,437,429,459,444,460,439,440,426,423,437,433,417,279,298,156]},
+{"id":"3-4-7","vol":3,"parte":4,"parteTitulo":"Kant","cap":7,"titulo":"Kant (7): Observações sobre o Opus postumum","ini":389,"fim":403,"palavrasPorPagina":[321,440,429,422,438,423,444,451,429,456,457,435,195,190,20]},
+{"id":"3-4-8","vol":3,"parte":4,"parteTitulo":"Kant","cap":8,"titulo":"Revisão e conclusão","ini":404,"fim":447,"palavrasPorPagina":[321,437,429,426,421,446,460,415,457,457,433,427,410,425,445,457,434,431,434,428,410,441,414,422,411,434,425,441,448,484,448,437,433,438,440,449,451,427,424,466,425,416,466,494]},
+{"id":"3-5-1","vol":3,"parte":5,"parteTitulo":"Sistemas idealistas pós-kantianos","cap":1,"titulo":"Introdução","ini":452,"fim":481,"palavrasPorPagina":[359,403,428,458,435,447,444,442,462,472,450,444,427,437,424,439,448,438,445,424,452,451,432,423,455,457,439,476,372,285]},
+{"id":"3-5-2","vol":3,"parte":5,"parteTitulo":"Sistemas idealistas pós-kantianos","cap":2,"titulo":"Fichte (1)","ini":482,"fim":508,"palavrasPorPagina":[371,440,430,450,436,437,399,428,447,454,426,439,441,470,440,434,463,456,441,426,433,442,457,441,396,371,54]},
+{"id":"3-5-3","vol":3,"parte":5,"parteTitulo":"Sistemas idealistas pós-kantianos","cap":3,"titulo":"Fichte (2)","ini":509,"fim":525,"palavrasPorPagina":[399,455,434,466,462,449,451,436,451,434,447,420,431,453,426,362,327]},
+{"id":"3-5-4","vol":3,"parte":5,"parteTitulo":"Sistemas idealistas pós-kantianos","cap":4,"titulo":"Fichte (3)","ini":526,"fim":544,"palavrasPorPagina":[366,478,467,454,449,456,451,424,448,419,489,451,459,444,470,466,409,339,116]},
+{"id":"3-5-5","vol":3,"parte":5,"parteTitulo":"Sistemas idealistas pós-kantianos","cap":5,"titulo":"Schelling (1)","ini":545,"fim":555,"palavrasPorPagina":[332,437,423,437,470,458,430,449,466,385,147]},
+{"id":"3-5-6","vol":3,"parte":5,"parteTitulo":"Sistemas idealistas pós-kantianos","cap":6,"titulo":"Schelling (2)","ini":556,"fim":577,"palavrasPorPagina":[362,425,428,424,439,475,422,426,432,442,466,429,443,451,459,463,442,457,439,316,268,42]},
+{"id":"3-5-7","vol":3,"parte":5,"parteTitulo":"Sistemas idealistas pós-kantianos","cap":7,"titulo":"Schelling (3)","ini":578,"fim":601,"palavrasPorPagina":[342,468,440,448,473,443,411,443,481,450,443,467,451,423,480,443,438,432,421,469,422,235,251,24]},
+{"id":"3-5-8","vol":3,"parte":5,"parteTitulo":"Sistemas idealistas pós-kantianos","cap":8,"titulo":"Schleiermacher","ini":602,"fim":611,"palavrasPorPagina":[333,434,435,429,415,439,403,419,453,201]},
+{"id":"3-5-9","vol":3,"parte":5,"parteTitulo":"Sistemas idealistas pós-kantianos","cap":9,"titulo":"Hegel (1)","ini":612,"fim":640,"palavrasPorPagina":[321,454,438,472,471,457,499,435,459,468,444,456,446,439,465,470,457,455,477,427,440,438,454,421,445,449,462,381,381]},
+{"id":"3-5-10","vol":3,"parte":5,"parteTitulo":"Sistemas idealistas pós-kantianos","cap":10,"titulo":"Hegel (2)","ini":641,"fim":677,"palavrasPorPagina":[360,453,461,463,461,457,452,448,445,444,465,464,409,427,449,481,436,454,446,444,427,416,454,420,413,457,428,430,421,468,456,424,440,458,392,390,332]},
+{"id":"3-5-11","vol":3,"parte":5,"parteTitulo":"Sistemas idealistas pós-kantianos","cap":11,"titulo":"Hegel (3)","ini":678,"fim":699,"palavrasPorPagina":[379,426,473,481,450,444,436,448,443,453,456,426,443,460,456,433,434,445,415,412,359,90]},
+{"id":"3-6-1","vol":3,"parte":6,"parteTitulo":"A reação contra o idealismo metafísico","cap":1,"titulo":"Primeiros oponentes e críticos","ini":701,"fim":713,"palavrasPorPagina":[336,420,413,437,440,427,443,412,425,438,434,451,234]},
+{"id":"3-6-2","vol":3,"parte":6,"parteTitulo":"A reação contra o idealismo metafísico","cap":2,"titulo":"Schopenhauer (1)","ini":714,"fim":730,"palavrasPorPagina":[331,442,419,421,430,434,432,420,415,412,450,402,450,446,451,346,74]},
+{"id":"3-6-3","vol":3,"parte":6,"parteTitulo":"A reação contra o idealismo metafísico","cap":3,"titulo":"Schopenhauer (2)","ini":731,"fim":746,"palavrasPorPagina":[349,448,437,438,467,446,448,440,448,472,451,422,420,433,348,26]},
+{"id":"3-6-4","vol":3,"parte":6,"parteTitulo":"A reação contra o idealismo metafísico","cap":4,"titulo":"A transformação do idealismo (1)","ini":747,"fim":758,"palavrasPorPagina":[316,438,436,465,457,425,439,468,441,473,375,179]},
+{"id":"3-6-5","vol":3,"parte":6,"parteTitulo":"A reação contra o idealismo metafísico","cap":5,"titulo":"A transformação do idealismo (2)","ini":759,"fim":788,"palavrasPorPagina":[351,462,474,451,449,444,432,446,437,447,448,451,436,425,455,411,431,404,413,441,424,433,436,456,434,406,475,396,374,45]},
+{"id":"3-6-6","vol":3,"parte":6,"parteTitulo":"A reação contra o idealismo metafísico","cap":6,"titulo":"Kierkegaard","ini":789,"fim":806,"palavrasPorPagina":[325,470,446,407,445,451,447,464,482,461,444,440,435,437,438,358,301,57]},
+{"id":"3-7-1","vol":3,"parte":7,"parteTitulo":"Correntes de pensamento tardias","cap":1,"titulo":"O materialismo não-dialético","ini":808,"fim":816,"palavrasPorPagina":[323,413,432,430,421,425,413,324,141]},
+{"id":"3-7-2","vol":3,"parte":7,"parteTitulo":"Correntes de pensamento tardias","cap":2,"titulo":"O movimento neokantiano","ini":817,"fim":830,"palavrasPorPagina":[315,432,396,427,413,418,419,407,426,420,419,394,440,66]},
+{"id":"3-7-3","vol":3,"parte":7,"parteTitulo":"Correntes de pensamento tardias","cap":3,"titulo":"O ressurgimento da metafísica","ini":831,"fim":846,"palavrasPorPagina":[331,413,435,439,442,458,412,433,418,416,426,417,445,386,369,216]},
+{"id":"3-7-4","vol":3,"parte":7,"parteTitulo":"Correntes de pensamento tardias","cap":4,"titulo":"Nietzsche (1)","ini":847,"fim":863,"palavrasPorPagina":[351,421,433,435,445,443,458,466,450,440,430,427,433,468,438,397,403]},
+{"id":"3-7-5","vol":3,"parte":7,"parteTitulo":"Correntes de pensamento tardias","cap":5,"titulo":"Nietzsche (2)","ini":864,"fim":877,"palavrasPorPagina":[358,428,406,434,443,436,455,450,429,444,427,465,318,390]},
+{"id":"3-7-6","vol":3,"parte":7,"parteTitulo":"Correntes de pensamento tardias","cap":6,"titulo":"Retrospecto e prospecto","ini":878,"fim":898,"palavrasPorPagina":[334,451,408,425,424,392,455,432,432,370,422,405,405,418,408,452,435,440,391,316,1]},
+{"id":"4-1-1","vol":4,"parte":1,"parteTitulo":"O empirismo britânico","cap":1,"titulo":"O movimento utilitarista (1)","ini":14,"fim":36,"palavrasPorPagina":[368,435,434,439,439,431,425,437,466,473,483,408,435,464,400,415,428,429,421,408,429,434,20]},
+{"id":"4-1-2","vol":4,"parte":1,"parteTitulo":"O empirismo britânico","cap":2,"titulo":"O movimento utilitarista (2)","ini":37,"fim":60,"palavrasPorPagina":[345,424,408,425,406,435,452,462,398,453,427,445,434,415,411,442,458,433,431,428,446,455,477,50]},
+{"id":"4-1-3","vol":4,"parte":1,"parteTitulo":"O empirismo britânico","cap":3,"titulo":"J. S. Mill: a lógica e o empirismo","ini":61,"fim":101,"palavrasPorPagina":[383,395,408,442,452,439,416,385,412,406,407,424,410,465,434,415,422,454,404,438,424,411,423,372,431,430,414,425,427,434,410,438,392,436,445,383,451,435,440,449,330]},
+{"id":"4-1-4","vol":4,"parte":1,"parteTitulo":"O empirismo britânico","cap":4,"titulo":"Empiristas, agnósticos e positivistas","ini":102,"fim":127,"palavrasPorPagina":[350,427,421,395,442,416,418,437,430,437,408,433,421,417,401,395,427,418,440,388,439,391,423,418,429,410]},
+{"id":"4-1-5","vol":4,"parte":1,"parteTitulo":"O empirismo britânico","cap":5,"titulo":"A filosofia de Herbert Spencer","ini":128,"fim":152,"palavrasPorPagina":[367,448,447,375,416,392,394,387,415,418,453,434,416,434,466,420,432,434,451,433,432,409,425,445,21]},
+{"id":"4-2-1","vol":4,"parte":2,"parteTitulo":"O movimento idealista na Grã-Bretanha","cap":1,"titulo":"Os primórdios do movimento","ini":154,"fim":171,"palavrasPorPagina":[333,416,422,445,429,417,413,418,443,427,411,419,434,426,440,423,423,71]},
+{"id":"4-2-2","vol":4,"parte":2,"parteTitulo":"O movimento idealista na Grã-Bretanha","cap":2,"titulo":"O desenvolvimento do idealismo","ini":172,"fim":192,"palavrasPorPagina":[372,398,424,433,407,407,432,447,406,438,393,450,451,407,450,432,472,419,433,400,179]},
+{"id":"4-2-3","vol":4,"parte":2,"parteTitulo":"O movimento idealista na Grã-Bretanha","cap":3,"titulo":"O idealismo absoluto: Bradley","ini":193,"fim":223,"palavrasPorPagina":[359,414,404,435,426,419,467,456,437,438,459,422,407,440,431,451,418,438,443,409,424,412,429,431,446,423,414,441,421,443,421]},
+{"id":"4-2-4","vol":4,"parte":2,"parteTitulo":"O movimento idealista na Grã-Bretanha","cap":4,"titulo":"O idealismo absoluto: Bosanquet","ini":224,"fim":241,"palavrasPorPagina":[353,417,411,426,440,455,447,395,466,439,418,437,427,433,414,410,447,83]},
+{"id":"4-2-5","vol":4,"parte":2,"parteTitulo":"O movimento idealista na Grã-Bretanha","cap":5,"titulo":"A guinada em direção ao idealismo pessoal","ini":242,"fim":257,"palavrasPorPagina":[329,391,426,422,417,402,408,383,405,420,417,411,430,446,432,88]},
+{"id":"4-3-1","vol":4,"parte":3,"parteTitulo":"O idealismo na América","cap":1,"titulo":"Introdução","ini":259,"fim":271,"palavrasPorPagina":[325,433,436,449,449,422,444,422,424,411,428,396,213]},
+{"id":"4-3-2","vol":4,"parte":3,"parteTitulo":"O idealismo na América","cap":2,"titulo":"A filosofia de Royce","ini":272,"fim":291,"palavrasPorPagina":[364,459,464,433,400,441,423,442,407,454,469,460,427,474,424,434,452,457,462,423]},
+{"id":"4-3-3","vol":4,"parte":3,"parteTitulo":"O idealismo na América","cap":3,"titulo":"O idealismo pessoal e outras tendências","ini":292,"fim":304,"palavrasPorPagina":[373,458,419,442,425,406,415,412,434,435,413,423,381]},
+{"id":"4-4-1","vol":4,"parte":4,"parteTitulo":"O movimento pragmatista","cap":1,"titulo":"A filosofia de C. S. Peirce","ini":306,"fim":330,"palavrasPorPagina":[346,419,401,413,419,435,444,439,419,426,426,420,476,453,438,388,422,429,436,431,442,443,434,426,281]},
+{"id":"4-4-2","vol":4,"parte":4,"parteTitulo":"O movimento pragmatista","cap":2,"titulo":"O pragmatismo de James e Schiller","ini":331,"fim":351,"palavrasPorPagina":[354,425,426,420,417,424,426,423,436,460,406,437,412,423,418,410,420,440,436,431,368]},
+{"id":"4-4-3","vol":4,"parte":4,"parteTitulo":"O movimento pragmatista","cap":3,"titulo":"O experimentalismo de John Dewey","ini":352,"fim":378,"palavrasPorPagina":[328,419,422,413,450,431,455,440,410,426,436,415,405,450,408,418,425,403,421,444,440,434,418,441,447,407,428]},
+{"id":"4-5-1","vol":4,"parte":5,"parteTitulo":"A revolta contra o idealismo","cap":1,"titulo":"O realismo na Grã-Bretanha e na América","ini":380,"fim":400,"palavrasPorPagina":[351,438,440,402,440,449,426,424,416,409,395,410,416,441,428,428,432,444,438,430,162]},
+{"id":"4-5-2","vol":4,"parte":5,"parteTitulo":"A revolta contra o idealismo","cap":2,"titulo":"G. E. Moore e a análise","ini":401,"fim":423,"palavrasPorPagina":[359,448,445,467,455,444,438,454,458,416,447,457,443,428,444,456,444,460,454,489,448,428,15]},
+{"id":"4-5-3","vol":4,"parte":5,"parteTitulo":"A revolta contra o idealismo","cap":3,"titulo":"Bertrand Russell (1)","ini":424,"fim":450,"palavrasPorPagina":[360,406,428,452,471,424,421,451,457,440,421,408,411,463,420,434,430,419,409,418,426,423,429,411,403,412,388]},
+{"id":"4-5-4","vol":4,"parte":5,"parteTitulo":"A revolta contra o idealismo","cap":4,"titulo":"Bertrand Russell (2)","ini":451,"fim":465,"palavrasPorPagina":[330,402,396,437,391,400,424,386,418,421,419,416,430,416,391]},
+{"id":"4-5-5","vol":4,"parte":5,"parteTitulo":"A revolta contra o idealismo","cap":5,"titulo":"Bertrand Russell (3)","ini":466,"fim":488,"palavrasPorPagina":[377,427,443,433,409,434,451,440,482,439,455,459,407,450,425,420,438,439,442,429,439,419,82]},
+{"id":"4-6-1","vol":4,"parte":6,"parteTitulo":"Da revolução a Auguste Comte","cap":1,"titulo":"A reação tradicionalista à revolução","ini":529,"fim":544,"palavrasPorPagina":[317,414,401,420,425,400,399,444,409,438,428,428,431,439,430,209]},
+{"id":"4-6-2","vol":4,"parte":6,"parteTitulo":"Da revolução a Auguste Comte","cap":2,"titulo":"Os ideólogos e Maine de Biran","ini":545,"fim":560,"palavrasPorPagina":[316,416,428,423,440,435,432,458,406,471,445,447,438,432,400,295]},
+{"id":"4-6-3","vol":4,"parte":6,"parteTitulo":"Da revolução a Auguste Comte","cap":3,"titulo":"Ecletismo","ini":561,"fim":572,"palavrasPorPagina":[338,442,401,420,430,423,417,433,420,432,406,381]},
+{"id":"4-6-4","vol":4,"parte":6,"parteTitulo":"Da revolução a Auguste Comte","cap":4,"titulo":"Filosofia social na França","ini":573,"fim":593,"palavrasPorPagina":[313,405,421,411,400,425,429,430,403,435,418,402,407,406,437,430,402,426,425,426,73]},
+{"id":"4-6-5","vol":4,"parte":6,"parteTitulo":"Da revolução a Auguste Comte","cap":5,"titulo":"Auguste Comte","ini":594,"fim":616,"palavrasPorPagina":[350,428,388,444,445,425,429,402,454,415,438,380,432,407,392,375,455,435,442,386,416,425,74]},
+{"id":"4-7-1","vol":4,"parte":7,"parteTitulo":"De Auguste Comte a Henri Bergson","cap":1,"titulo":"Positivismo na França","ini":618,"fim":646,"palavrasPorPagina":[343,411,440,422,412,413,423,445,450,436,423,429,423,408,423,451,439,400,442,447,433,439,427,437,443,419,422,433,142]},
+{"id":"4-7-2","vol":4,"parte":7,"parteTitulo":"De Auguste Comte a Henri Bergson","cap":2,"titulo":"Neocriticismo e idealismo","ini":647,"fim":667,"palavrasPorPagina":[336,415,446,409,418,451,403,408,443,464,445,453,392,441,448,409,413,431,449,419,63]},
+{"id":"4-7-3","vol":4,"parte":7,"parteTitulo":"De Auguste Comte a Henri Bergson","cap":3,"titulo":"O movimento espiritualista","ini":668,"fim":689,"palavrasPorPagina":[341,438,429,438,415,406,417,433,419,436,416,399,435,403,400,422,450,439,429,448,429,47]},
+{"id":"4-7-4","vol":4,"parte":7,"parteTitulo":"De Auguste Comte a Henri Bergson","cap":4,"titulo":"Henri Bergson (1)","ini":690,"fim":711,"palavrasPorPagina":[320,433,433,445,456,438,438,414,439,451,428,431,427,458,430,417,403,447,424,430,388,13]},
+{"id":"4-7-5","vol":4,"parte":7,"parteTitulo":"De Auguste Comte a Henri Bergson","cap":5,"titulo":"Henri Bergson (2)","ini":712,"fim":724,"palavrasPorPagina":[352,447,442,425,447,431,428,426,412,407,443,428,35]},
+{"id":"4-8-1","vol":4,"parte":8,"parteTitulo":"De Bergson a Sartre","cap":1,"titulo":"Filosofia e apologética cristã","ini":726,"fim":755,"palavrasPorPagina":[342,401,414,441,433,417,393,425,423,416,454,476,456,444,436,406,438,447,410,415,452,449,442,448,427,430,392,449,440,334]},
+{"id":"4-8-2","vol":4,"parte":8,"parteTitulo":"De Bergson a Sartre","cap":2,"titulo":"O tomismo na França","ini":756,"fim":773,"palavrasPorPagina":[364,419,406,406,421,450,414,450,399,407,425,455,444,425,445,414,393,200]},
+{"id":"4-8-3","vol":4,"parte":8,"parteTitulo":"De Bergson a Sartre","cap":3,"titulo":"Filosofia da ciência","ini":774,"fim":793,"palavrasPorPagina":[318,443,427,398,429,405,428,414,458,430,446,452,415,437,431,443,430,415,420,245]},
+{"id":"4-8-4","vol":4,"parte":8,"parteTitulo":"De Bergson a Sartre","cap":4,"titulo":"Filosofia dos valores, metafísica e personalismo","ini":794,"fim":816,"palavrasPorPagina":[340,445,416,445,442,424,435,412,473,452,456,405,443,497,481,456,409,397,429,442,425,409,30]},
+{"id":"4-8-5","vol":4,"parte":8,"parteTitulo":"De Bergson a Sartre","cap":5,"titulo":"Dois pensadores religiosos","ini":817,"fim":836,"palavrasPorPagina":[339,424,467,450,446,425,473,441,453,435,441,446,429,455,429,449,423,434,437,100]},
+{"id":"4-8-6","vol":4,"parte":8,"parteTitulo":"De Bergson a Sartre","cap":6,"titulo":"O existencialismo de Sartre (1)","ini":837,"fim":861,"palavrasPorPagina":[326,410,429,451,440,410,461,465,465,443,486,463,469,469,471,499,466,452,459,434,431,463,476,443,125]},
+{"id":"4-8-7","vol":4,"parte":8,"parteTitulo":"De Bergson a Sartre","cap":7,"titulo":"O existencialismo de Sartre (2)","ini":862,"fim":881,"palavrasPorPagina":[336,419,403,442,417,463,450,434,445,467,395,467,441,446,457,448,465,435,449,311]},
+{"id":"4-8-8","vol":4,"parte":8,"parteTitulo":"De Bergson a Sartre","cap":8,"titulo":"A fenomenologia de Merleau-Ponty","ini":882,"fim":908,"palavrasPorPagina":[352,406,459,470,424,438,441,400,452,421,428,436,436,436,449,451,460,424,486,428,388,393,421,429,429,170,1]},
+{"id":"5-1-1","vol":5,"parte":1,"parteTitulo":"Filosofia russa","cap":1,"titulo":"Introdução","ini":12,"fim":36,"palavrasPorPagina":[342,404,445,404,443,421,448,438,427,447,417,436,410,412,409,440,432,421,426,414,419,407,399,396,33]},
+{"id":"5-1-2","vol":5,"parte":1,"parteTitulo":"Filosofia russa","cap":2,"titulo":"Chaadaev: a Rússia e o Ocidente","ini":37,"fim":55,"palavrasPorPagina":[347,411,429,436,436,429,451,433,434,435,429,426,416,441,453,443,433,394,94]},
+{"id":"5-1-3","vol":5,"parte":1,"parteTitulo":"Filosofia russa","cap":3,"titulo":"Ivã Kireevsky e o conhecimento integral","ini":56,"fim":87,"palavrasPorPagina":[349,410,435,427,423,427,465,415,438,447,427,420,456,413,418,407,434,442,429,428,420,428,442,417,394,451,441,454,443,423,421,181]},
+{"id":"5-1-4","vol":5,"parte":1,"parteTitulo":"Filosofia russa","cap":4,"titulo":"Da reconciliação com a Realidade à Revolução","ini":88,"fim":110,"palavrasPorPagina":[320,428,410,431,417,428,411,457,431,423,430,424,420,410,418,415,448,430,407,426,450,437,215]},
+{"id":"5-1-5","vol":5,"parte":1,"parteTitulo":"Filosofia russa","cap":5,"titulo":"Os “novos homens”","ini":111,"fim":129,"palavrasPorPagina":[301,458,440,425,430,456,457,444,435,436,404,438,450,454,453,429,435,403,327]},
+{"id":"5-1-6","vol":5,"parte":1,"parteTitulo":"Filosofia russa","cap":6,"titulo":"Peter Lavrov e o método subjetivo","ini":130,"fim":152,"palavrasPorPagina":[327,419,414,386,401,429,433,423,425,430,438,462,422,427,420,425,436,420,421,460,422,430,322]},
+{"id":"5-1-7","vol":5,"parte":1,"parteTitulo":"Filosofia russa","cap":7,"titulo":"Dostoiévski e a filosofia","ini":153,"fim":178,"palavrasPorPagina":[312,399,426,440,431,429,426,424,434,431,396,429,450,444,457,423,428,417,463,413,444,444,417,443,420,93]},
+{"id":"5-1-8","vol":5,"parte":1,"parteTitulo":"Filosofia russa","cap":8,"titulo":"O sentido na vida e na história","ini":179,"fim":212,"palavrasPorPagina":[359,460,453,460,467,458,449,438,439,436,445,457,455,417,436,433,443,435,426,443,420,424,412,429,404,428,446,421,407,428,437,423,452,14]},
+{"id":"5-1-9","vol":5,"parte":1,"parteTitulo":"Filosofia russa","cap":9,"titulo":"Religião e filosofia: Vladimir Solovyev","ini":213,"fim":252,"palavrasPorPagina":[319,427,412,412,421,430,420,444,431,434,422,425,441,420,424,439,415,430,403,406,435,444,462,434,446,446,459,420,474,477,448,438,457,426,442,460,441,440,416,286]},
+{"id":"5-1-10","vol":5,"parte":1,"parteTitulo":"Filosofia russa","cap":10,"titulo":"O marxismo na Rússia Imperial (1): Plekhanov","ini":253,"fim":294,"palavrasPorPagina":[329,422,434,407,404,394,412,404,407,423,412,419,421,445,395,427,419,415,419,394,395,433,437,433,442,425,435,429,420,403,418,439,447,453,459,433,411,429,416,437,407,274]},
+{"id":"5-1-11","vol":5,"parte":1,"parteTitulo":"Filosofia russa","cap":11,"titulo":"O marxismo na Rússia Imperial (2): Lênin","ini":295,"fim":322,"palavrasPorPagina":[304,398,400,448,443,417,429,423,404,418,401,423,398,411,431,422,423,440,418,444,438,439,407,454,423,401,428,221]},
+{"id":"5-1-12","vol":5,"parte":1,"parteTitulo":"Filosofia russa","cap":12,"titulo":"O marxismo na União Soviética","ini":323,"fim":361,"palavrasPorPagina":[335,442,417,428,423,388,416,429,405,411,423,398,434,447,414,440,417,418,432,420,457,425,442,421,427,393,425,429,425,406,423,403,433,414,427,417,412,430,136]},
+{"id":"5-1-13","vol":5,"parte":1,"parteTitulo":"Filosofia russa","cap":13,"titulo":"Filósofos no exílio (1)","ini":362,"fim":379,"palavrasPorPagina":[337,419,411,394,439,467,443,445,482,476,439,418,405,429,451,428,440,315]},
+{"id":"5-1-14","vol":5,"parte":1,"parteTitulo":"Filosofia russa","cap":14,"titulo":"Filósofos no exílio (2)","ini":380,"fim":405,"palavrasPorPagina":[321,432,428,426,457,430,453,460,415,435,430,418,439,429,426,446,437,425,423,426,429,428,440,430,425,396]},
+{"id":"5-2-1","vol":5,"parte":2,"parteTitulo":"Positivismo lógico e existencialismo","cap":1,"titulo":"A filosofia britânica contemporânea","ini":436,"fim":453,"palavrasPorPagina":[295,363,406,405,403,385,413,426,428,451,401,365,436,421,375,427,392,319]},
+{"id":"5-2-2","vol":5,"parte":2,"parteTitulo":"Positivismo lógico e existencialismo","cap":2,"titulo":"Algumas reflexões sobre o positivismo lógico","ini":454,"fim":468,"palavrasPorPagina":[336,448,411,459,446,437,450,458,461,449,432,478,414,468,419]},
+{"id":"5-2-3","vol":5,"parte":2,"parteTitulo":"Positivismo lógico e existencialismo","cap":3,"titulo":"Uma nota sobre a verificação","ini":469,"fim":476,"palavrasPorPagina":[320,363,460,450,413,418,408,254]},
+{"id":"5-2-4","vol":5,"parte":2,"parteTitulo":"Positivismo lógico e existencialismo","cap":4,"titulo":"Uma nota adicional sobre a verificação","ini":477,"fim":483,"palavrasPorPagina":[259,355,483,355,399,416,12]},
+{"id":"5-2-5","vol":5,"parte":2,"parteTitulo":"Positivismo lógico e existencialismo","cap":5,"titulo":"A função da metafísica","ini":484,"fim":497,"palavrasPorPagina":[324,361,435,425,421,385,420,439,400,453,448,456,454,242]},
+{"id":"5-2-6","vol":5,"parte":2,"parteTitulo":"Positivismo lógico e existencialismo","cap":6,"titulo":"Sobre ver e perceber","ini":498,"fim":505,"palavrasPorPagina":[338,404,490,499,411,478,412,397]},
+{"id":"5-2-7","vol":5,"parte":2,"parteTitulo":"Positivismo lógico e existencialismo","cap":7,"titulo":"O sentido dos termos predicados de Deus","ini":506,"fim":518,"palavrasPorPagina":[315,473,449,452,429,465,451,450,441,450,481,441,181]},
+{"id":"5-2-8","vol":5,"parte":2,"parteTitulo":"Positivismo lógico e existencialismo","cap":8,"titulo":"A pessoa humana na filosofia contemporânea","ini":519,"fim":536,"palavrasPorPagina":[310,428,370,433,431,376,416,449,354,422,397,430,444,388,455,351,445,405]},
+{"id":"5-2-9","vol":5,"parte":2,"parteTitulo":"Positivismo lógico e existencialismo","cap":9,"titulo":"Introdução ao existencialismo","ini":537,"fim":555,"palavrasPorPagina":[310,451,415,461,455,469,460,464,452,454,454,441,429,454,466,445,430,448,249]},
+{"id":"5-2-10","vol":5,"parte":2,"parteTitulo":"Positivismo lógico e existencialismo","cap":10,"titulo":"O existencialismo teísta","ini":556,"fim":577,"palavrasPorPagina":[328,443,458,485,454,465,439,386,472,458,450,477,436,458,395,446,450,448,458,458,412,405]},
+{"id":"5-2-11","vol":5,"parte":2,"parteTitulo":"Positivismo lógico e existencialismo","cap":11,"titulo":"O existencialismo ateu","ini":578,"fim":599,"palavrasPorPagina":[345,403,491,463,455,461,466,430,464,475,461,473,486,462,471,456,463,412,461,480,405,149]},
+{"id":"5-2-12","vol":5,"parte":2,"parteTitulo":"Positivismo lógico e existencialismo","cap":12,"titulo":"Uma avaliação crítica do existencialismo","ini":600,"fim":621,"palavrasPorPagina":[340,437,455,487,477,455,453,435,430,478,472,452,440,402,464,482,465,389,428,459,452,355]}
+];
+</script>
+<script>
+// Capítulos de cada rota. A rota completa usa todos.
+globalThis.Guia = globalThis.Guia || {};
+Guia.rotas = {
+  essencial: `
+    1-1-2 1-1-4 1-1-5 1-2-1 1-2-3 1-3-3 1-3-4 1-3-6 1-3-7 1-4-2 1-4-3 1-4-5 1-4-6
+    1-5-2 1-5-3 1-5-11 1-6-3 1-6-4 1-6-7 1-8-1 1-8-2 1-10-10 1-10-13 1-10-16 1-10-17 1-10-18
+    2-1-4 2-1-5 2-2-7 2-2-8 2-4-2 2-4-3 2-4-7 2-4-11 2-4-12 2-4-16 2-4-17
+    2-5-2 2-5-4 2-5-5 2-5-7 2-5-12 2-5-14 2-5-15 2-5-16
+    3-1-3 3-1-4 3-4-2 3-4-3 3-4-4 3-4-5 3-5-1 3-5-9 3-5-10 3-5-11
+    3-6-2 3-6-3 3-6-5 3-6-6 3-7-4 3-7-5
+    4-1-2 4-4-2 4-5-2 4-5-3 4-6-5 4-7-4 4-8-6 4-8-8
+    5-2-2 5-2-9 5-2-11`.trim().split(/\s+/),
+  aprofundamento: `
+    1-1-6 1-1-7 1-1-8 1-1-9 1-2-2 1-3-5 1-3-9 1-4-4 1-4-7 1-4-8 1-5-6 1-6-5 1-6-8 1-9-1
+    1-10-11 1-10-24 1-10-26
+    2-1-3 2-2-1 2-4-4 2-4-9 2-4-10 2-4-13 2-5-1 2-5-6 2-5-17
+    3-1-1 3-2-3 3-4-6 3-4-8 3-5-2 3-5-5 3-7-2
+    4-1-1 4-4-1 4-5-5 4-8-7
+    5-1-7 5-2-10`.trim().split(/\s+/),
+};
+</script>
+<script>
+// Filósofos das partes I a IV do volume I. Anos a.C. são negativos.
+// Datas aproximadas quando as fontes antigas não permitem precisão.
+(function () {
+  const G = (globalThis.Guia = globalThis.Guia || {});
+  const f = (id, nome, nasc, morte, aproximado, capIds, influenciadoPor = [], critica = []) =>
+    ({ id, nome, nasc, morte, aproximado, capIds, influenciadoPor, critica });
+  G.mapa = [
+    f('tales', 'Tales', -624, -546, true, ['1-1-2']),
+    f('anaximandro', 'Anaximandro', -610, -546, true, ['1-1-2'], ['tales'], ['tales']),
+    f('anaximenes', 'Anaxímenes', -585, -528, true, ['1-1-2'], ['anaximandro']),
+    f('pitagoras', 'Pitágoras', -570, -495, true, ['1-1-3']),
+    f('heraclito', 'Heráclito', -535, -475, true, ['1-1-4'], [], ['pitagoras']),
+    f('parmenides', 'Parmênides', -515, -450, true, ['1-1-5'], ['pitagoras'], ['heraclito', 'pitagoras']),
+    f('zenao', 'Zenão de Eleia', -490, -430, true, ['1-1-6'], ['parmenides'], ['pitagoras']),
+    f('anaxagoras', 'Anaxágoras', -500, -428, true, ['1-1-8'], ['parmenides']),
+    f('empedocles', 'Empédocles', -492, -432, true, ['1-1-7'], ['parmenides', 'pitagoras']),
+    f('protagoras', 'Protágoras', -481, -411, true, ['1-2-1', '1-2-2']),
+    f('gorgias', 'Górgias', -483, -375, true, ['1-2-1', '1-2-2']),
+    f('socrates', 'Sócrates', -470, -399, true, ['1-2-3'], ['anaxagoras'], ['anaxagoras']),
+    f('democrito', 'Demócrito', -460, -370, true, ['1-1-9', '1-2-5'], ['parmenides', 'empedocles'], ['protagoras']),
+    f('platao', 'Platão', -428, -348, true, ['1-3-1', '1-3-2', '1-3-3', '1-3-4', '1-3-5', '1-3-6', '1-3-7', '1-3-8', '1-3-9'], ['socrates', 'pitagoras', 'parmenides', 'heraclito'], ['protagoras']),
+    f('aristoteles', 'Aristóteles', -384, -322, true, ['1-4-1', '1-4-2', '1-4-3', '1-4-4', '1-4-5', '1-4-6', '1-4-7', '1-4-8'], ['platao', 'socrates'], ['platao', 'parmenides', 'socrates']),
+  ];
+  if (typeof module !== 'undefined') module.exports = G.mapa;
+})();
+</script>
+<script>
+// Funções usadas pelos arquivos de conteúdo.
+globalThis.Guia = globalThis.Guia || {};
+Guia.conteudo = Guia.conteudo || {};
+// termos: [termo, definição, página]; ligacoes: [capítulo, texto]; revisao: [pergunta, resposta, página]
+// perguntasGuia: [pergunta, primeira e última página em que o capítulo a responde]
+// página: um número ou [primeira, última]
+Guia.guia = function (capId, g) {
+  const paginas = (p) => (Array.isArray(p) ? { pagina: p[0], paginaFim: p[1] } : { pagina: p });
+  Guia.conteudo[capId] = {
+    ...g,
+    tipo: 'guia',
+    perguntasGuia: g.perguntasGuia.map(([texto, ini, fim]) => ({ texto, ini, fim })),
+    termos: g.termos.map(([termo, definicao, pagina]) => ({ termo, definicao, ...paginas(pagina) })),
+    ligacoes: g.ligacoes.map(([id, texto]) => ({ capId: id, texto })),
+    revisao: g.revisao.map(([pergunta, resposta, pagina], i) => ({ id: `${capId}#${i + 1}`, pergunta, resposta, ...paginas(pagina) })),
+  };
+};
+Guia.resumo = function (capId, paginas, texto) {
+  Guia.conteudo[capId] = { tipo: 'resumo', paginas, texto };
+};
+</script>
+<script>
+// Volume I, parte I: Filosofia pré-socrática
+Guia.resumo('1-1-1', [31, 39], `A filosofia grega começa na Jônia, costa da Ásia Menor, numa sociedade urbana já madura. Copleston rejeita a tese de que ela tenha sido importada do Oriente: egípcios e babilônios forneceram técnicas de medição e observações dos astros, mas a busca do conhecimento por si mesmo seria criação grega. A passagem do mito à filosofia foi gradual, não uma ruptura.
+
+O que provocou a reflexão foi a mudança: nascer, crescer, morrer. Se algo muda, deve haver algo que permanece por baixo da mudança. Os jônicos procuraram esse elemento primitivo, que Copleston chama de Urstoff. Todos o imaginaram material, mas não eram materialistas no sentido atual, porque ainda não distinguiam matéria e espírito. O que os torna filósofos é ultrapassar as aparências pela razão e supor um universo governado por lei.
+
+O capítulo também lembra o lado sombrio da cultura grega, com seu desejo de poder, em tensão com o ideal de medida.`);
+
+Guia.guia('1-1-2', {
+  contexto: 'Mileto, século VI a.C. Três pensadores ligados a uma cidade de comerciantes e navegadores tentam explicar de que o mundo é feito sem recorrer aos mitos. Quase nada do que escreveram sobreviveu: nós os conhecemos sobretudo por Aristóteles e Teofrasto, que viveram bem depois.',
+  ideiaCentral: 'O mais importante nos milésios não é a resposta, e sim a pergunta. Tales, Anaximandro e Anaxímenes supõem que a diversidade das coisas tem por trás uma realidade única. Cada um avança um passo: Tales propõe a unidade (água); Anaximandro percebe que o princípio não pode ser um dos elementos em conflito (o ilimitado); Anaxímenes explica como uma coisa vira outra (o ar que se condensa e se rarefaz).',
+  termos: [
+    ['Urstoff', 'Palavra alemã para “matéria primeira”: o elemento de que todas as coisas seriam formas variadas.', 42],
+    ['Unidade na diferença', 'A ideia de que coisas muito diversas são manifestações de uma só realidade. Copleston a considera o mérito de Tales.', 41],
+    ['Arché (ἀρχή)', 'Princípio ou origem de todas as coisas, aquilo de que tudo surge.', 43],
+    ['Ápeiron (τὸ ἄπειρον)', 'O sem limites, indeterminado. Para Anaximandro, é anterior aos opostos, que dele surgem e a ele retornam.', 43],
+    ['Condensação e rarefação', 'Processo pelo qual o ar de Anaxímenes se torna fogo, quando se dilata, ou vento, nuvem, água, terra e pedra, quando se comprime.', 44],
+  ],
+  ligacoes: [
+    ['1-1-4', 'Anaximandro vê o conflito dos opostos como injustiça. Heráclito dirá que sem conflito não há mundo.'],
+    ['1-1-5', 'Parmênides levará a unidade ao extremo e negará a própria mudança.'],
+    ['1-4-3', 'Aristóteles lerá os milésios como os descobridores da causa material.'],
+  ],
+  textoOriginal: { obra: 'Aristóteles, Metafísica', trecho: 'Livro I, capítulo 3 (983b)', motivo: 'É a principal fonte sobre Tales, e permite ver como Aristóteles organiza os antecessores conforme as próprias categorias.' },
+  perguntasGuia: [
+    ['Por que levantar a pergunta sobre a natureza última do mundo conta mais do que responder “água”?', 40, 41],
+    ['Que problema da resposta de Tales Anaximandro tenta resolver?', 42, 43],
+    ['Anaxímenes volta a um elemento determinado. Em que sentido, ainda assim, ele avança?', 44, 45],
+  ],
+  revisao: [
+    ['Por que Copleston considera Tales o primeiro filósofo grego?', 'Porque foi o primeiro a conceber as coisas como formas variadas de um único elemento, isto é, a unidade na diferença.', 41],
+    ['Por que, para Anaximandro, o princípio não pode ser a água?', 'Porque a água é um dos opostos em conflito. Se tudo fosse água, seria difícil explicar por que ela ainda não absorveu os demais.', 42],
+    ['O que é o ápeiron?', 'O ilimitado e indeterminado, anterior aos opostos, do qual todos os mundos surgem.', 43],
+    ['Qual é a contribuição própria de Anaxímenes?', 'Explicar a transformação do ar por condensação e rarefação, fundando a qualidade na quantidade.', 44],
+    ['Os milésios eram materialistas?', 'Só no sentido de explicarem tudo por um elemento material. Não negavam o espírito, porque a distinção ainda não tinha sido formulada.', 45],
+  ],
+  ressalvas: 'Nas páginas 41 e 42, Copleston interrompe a exposição para dizer que o problema do Um e do múltiplo só se resolve com a “analogia do ser”. Essa é uma tese da filosofia escolástica, não dos milésios.',
+});
+
+Guia.resumo('1-1-3', [47, 56], `Os pitagóricos formavam uma comunidade religiosa, fundada por Pitágoras em Crotona, no sul da Itália, na segunda metade do século VI a.C. Praticavam a purificação e acreditavam na transmigração das almas, em proximidade com o orfismo. O silêncio, a música e a matemática serviam ao cuidado da alma. É difícil separar o que veio do fundador e o que veio dos discípulos.
+
+Ao descobrir que os intervalos musicais correspondem a proporções numéricas, concluíram que a ordem do universo também depende do número. Foram além: as coisas são números. A afirmação fica menos estranha quando se sabe que pensavam o número no espaço, com um como ponto, dois como linha, três como superfície e quatro como sólido. Ao ilimitado de Anaximandro somaram a noção de limite, que dá forma.
+
+Ensinaram ainda que a Terra é esférica e não ocupa o centro do universo. Sua importância maior está na influência sobre Platão, tanto na matemática quanto na concepção da alma.`);
+
+Guia.guia('1-1-4', {
+  contexto: 'Heráclito, nobre de Éfeso, viveu por volta de 500 a.C. Escreveu em sentenças curtas e enigmáticas, o que lhe rendeu o apelido de “obscuro”. Restam fragmentos, citados por autores posteriores.',
+  ideiaCentral: 'Heráclito é lembrado por “tudo flui”, frase que provavelmente não é dele. Para Copleston, o centro de seu pensamento é outro: a realidade é una, mas sua unidade consiste na tensão entre opostos. O conflito não estraga o mundo; ele o constitui, como a tensão que faz o arco e a lira funcionarem. O fogo, que só existe consumindo e transformando, é a imagem dessa unidade. Uma razão universal, o Logos, dá medida à mudança.',
+  termos: [
+    ['Tudo flui (πάντα ῥεῖ)', 'Fórmula tradicional da mudança constante. Expressa um aspecto da doutrina, não o seu núcleo.', 58],
+    ['Tensão dos opostos', 'Relação de luta e dependência entre contrários, sem a qual o Um não existiria.', 59],
+    ['Fogo', 'Essência de todas as coisas. Vive de consumir o que é diferente dele.', 60],
+    ['Via ascendente e via descendente', 'Os dois sentidos da transformação: do fogo à água e à terra, e da terra de volta ao fogo.', 60],
+    ['Medida', 'O fogo se acende e se apaga em proporção. Isso explica por que as coisas parecem estáveis.', 60],
+    ['Logos (Λόγος)', 'Razão ou lei universal presente em tudo, da qual a razão humana participa.', 62],
+    ['Panteísmo', 'Identificação de Deus com a unidade do mundo, e não com um ser pessoal separado dele.', 62],
+  ],
+  ligacoes: [
+    ['1-1-2', 'Compare com Anaximandro: os opostos que se invadem cometem injustiça. Em Heráclito, “a luta é justiça”.'],
+    ['1-1-5', 'Parmênides defenderá o oposto: a mudança é ilusão.'],
+    ['1-3-3', 'Platão aceitará o fluxo de Heráclito para o mundo sensível, e só para ele.'],
+    ['1-5-2', 'Os estoicos herdarão o fogo e a razão universal.'],
+  ],
+  textoOriginal: { obra: 'Heráclito, Fragmentos', trecho: 'Numeração Diels-Kranz: 1, 12, 30, 50, 51, 53, 54, 60, 80 e 91', motivo: 'São frases curtas. Vale ler devagar e tentar interpretar cada uma antes de consultar comentários.' },
+  perguntasGuia: [
+    ['Se “tudo flui” não é o centro da filosofia de Heráclito, qual é?', 58, 59],
+    ['Por que o fogo serve melhor a essa ideia do que a água ou o ar?', 60, 60],
+    ['Se tudo muda sem parar, por que as coisas parecem estáveis?', 60, 61],
+  ],
+  revisao: [
+    ['Qual é, segundo Copleston, a contribuição original de Heráclito?', 'A concepção da unidade na diversidade: o Um existe na tensão dos opostos.', 58],
+    ['Em que Heráclito discorda de Anaximandro sobre os opostos?', 'Para Anaximandro, o conflito é uma desordem a ser reparada. Para Heráclito, é essencial à existência do Um.', 59],
+    ['Por que o fogo?', 'Porque só existe consumindo e transformando outras coisas: depende da luta e da tensão.', 60],
+    ['O que é o Logos?', 'A razão ou lei universal, imanente a todas as coisas, que ordena a mudança.', 62],
+    ['Por que Copleston duvida de que Heráclito ensinasse uma conflagração universal periódica?', 'Porque, se tudo virasse puro fogo, a tensão dos opostos acabaria, e com ela o próprio Um. Parece ter sido leitura dos estoicos.', 63],
+  ],
+  ressalvas: 'Nas páginas 63 a 65, Copleston passa a defender a unidade na diferença com exemplos da teologia cristã. É reflexão dele, não exposição de Heráclito. O sentido do fluxo e do Logos nos fragmentos continua em discussão entre os especialistas.',
+});
+
+Guia.guia('1-1-5', {
+  contexto: 'Eleia, sul da Itália. Parmênides nasceu por volta do fim do século VI a.C. e expôs seu pensamento num poema dividido entre o caminho da verdade e o caminho da opinião. Melisso, de Samos, foi seu discípulo.',
+  ideiaCentral: 'O ser é, e o não-ser não é. Se algo passasse a existir, viria do ser (e então já existia) ou do não-ser (e do nada nada vem). Logo, nascimento, mudança e multiplicidade são ilusões dos sentidos: só a razão alcança a realidade, que é una, eterna e imóvel. Toda a filosofia grega posterior terá de responder a esse argumento.',
+  termos: [
+    ['Ser', 'Aquilo que é. Para Parmênides, uno, completo, sem começo, sem fim e imóvel.', 70],
+    ['Vir a ser', 'Passagem do não-ser ao ser. Impossível, segundo Parmênides.', 68],
+    ['Caminho da verdade e caminho da opinião', 'As duas vias do poema: a da razão, que chega ao ser, e a das crenças apoiadas na aparência.', 68],
+    ['Monismo', 'Doutrina de que a realidade é uma só.', 67],
+    ['Idealismo', 'Doutrina de que a realidade última é pensamento ou ideia. Copleston nega que Parmênides seja idealista.', 69],
+    ['Potencialidade', 'Noção com que Aristóteles responderá ao dilema: algo pode ser uma coisa em ato e outra em potência.', 72],
+  ],
+  ligacoes: [
+    ['1-1-4', 'Heráclito destaca o vir a ser; Parmênides, o ser. É o contraste que organiza este período.'],
+    ['1-1-6', 'Zenão defenderá Parmênides mostrando os absurdos da posição contrária.'],
+    ['1-3-4', 'As formas de Platão são imutáveis como o ser de Parmênides, mas imateriais e múltiplas.'],
+    ['1-4-3', 'Ato e potência são a resposta de Aristóteles.'],
+  ],
+  textoOriginal: { obra: 'Parmênides, Da natureza', trecho: 'Fragmentos 2, 3, 6, 7 e 8 (numeração Diels-Kranz)', motivo: 'O fragmento 8 contém quase todo o argumento. Leia procurando cada característica do ser e a razão dada para ela.' },
+  perguntasGuia: [
+    ['Você consegue refazer, passo a passo, o argumento contra o vir a ser?', 68, 69],
+    ['Que papel têm os sentidos, se a razão os contradiz?', 68, 72],
+    ['Por que Copleston insiste que o ser de Parmênides é material?', 69, 71],
+  ],
+  revisao: [
+    ['Resuma o argumento de Parmênides contra o vir a ser.', 'O que surge vem do ser ou do não-ser. Se vem do ser, já existia; se vem do não-ser, vem do nada, o que é impossível.', 68],
+    ['Que distinção Parmênides foi o primeiro a enfatizar?', 'A distinção entre razão e sensação, ou verdade e aparência.', 68],
+    ['Por que Copleston entende que o Um de Parmênides é material?', 'Entre outras razões, porque é espacialmente finito e descrito como uma esfera.', 70],
+    ['Como Parmênides pode ser chamado de pai do idealismo e, também, ancestral dos materialistas?', 'Platão retomou a imutabilidade do ser nas formas; Demócrito a retomou na matéria indestrutível.', 71],
+    ['Em que Melisso corrige Parmênides?', 'Sustenta que o ser é espacialmente infinito, pois, se fosse limitado, seria limitado pelo nada.', 72],
+  ],
+  ressalvas: 'A leitura materialista de Parmênides, que Copleston toma de Burnet, é uma entre várias. Muitos intérpretes entendem que o poema trata do que pode ser pensado e dito, e que a esfera é uma comparação.',
+});
+
+Guia.resumo('1-1-6', [74, 81], `Zenão de Eleia, discípulo de Parmênides, não queria apenas criar enigmas. Seu objetivo era defender o mestre mostrando que a posição contrária, a dos pitagóricos, para quem a realidade se compõe de muitas unidades, leva a absurdos ainda maiores.
+
+Se as unidades têm tamanho, tudo seria infinitamente grande; se não têm, tudo seria infinitamente pequeno. Quanto ao movimento, quem atravessa um estádio teria de passar por infinitos pontos em tempo finito. Aquiles nunca alcançaria a tartaruga, porque sempre chegaria aonde ela já esteve. A flecha, ocupando a cada momento uma posição determinada, estaria em repouso enquanto voa.
+
+Para Copleston, o resultado não é provar que tudo é um, e sim mostrar que espaço e movimento não podem ser entendidos como somas de pontos separados: é preciso pensar a quantidade contínua. O capítulo termina com uma nota que prefere chamar os primeiros pré-socráticos de monistas, não de panteístas.`);
+
+Guia.resumo('1-1-7', [82, 86], `Empédocles, de Agrigento, na Sicília, procurou conciliar seus antecessores. Aceitou de Parmênides que o ser não surge nem desaparece, mas recusou tratar a mudança como ilusão. A saída foi supor partículas materiais eternas de quatro tipos: terra, ar, fogo e água, que ele chama de “raízes de tudo”. Nenhuma se transforma em outra. As coisas nascem quando as partículas se misturam e deixam de existir quando se separam.
+
+Para explicar por que se misturam e se separam, introduziu duas forças, o amor e o ódio, entendidas como forças físicas de atração e separação. O mundo passa por ciclos sem começo nem fim, em que ora uma, ora outra predomina.
+
+Também ensinou a transmigração das almas, doutrina que Copleston julga difícil de harmonizar com sua física. A percepção ocorreria pelo encontro entre elementos semelhantes, em nós e nas coisas. O limite de Empédocles, segundo o autor, foi recorrer a forças míticas para explicar o processo da natureza.`);
+
+Guia.resumo('1-1-8', [87, 92], `Anaxágoras, nascido em Clazômenas por volta de 500 a.C., foi o primeiro filósofo a se estabelecer em Atenas, onde esteve próximo de Péricles e acabou processado por impiedade. Como Empédocles, aceita que nada surge nem desaparece: há apenas mistura e separação. Discorda, porém, dos quatro elementos. Para ele, são últimas todas as coisas cujas partes têm a mesma qualidade do todo, como o ouro. Em tudo há uma porção de tudo, e cada objeto recebe o nome daquilo que nele predomina. Assim ele explica como o alimento pode se tornar carne.
+
+Sua novidade é o Nous, a mente, que põe em movimento a massa inicial e a ordena. Copleston vê aí o primeiro princípio intelectual da filosofia grega, embora Anaxágoras ainda o descreva em termos materiais. A decepção de Sócrates ficou célebre: depois de anunciar a mente, Anaxágoras quase não a utiliza e volta a explicar tudo por causas mecânicas.`);
+
+Guia.resumo('1-1-9', [93, 96], `Leucipo de Mileto fundou o atomismo, desenvolvido por Demócrito; não é possível separar com segurança a obra de um e a do outro. A teoria leva a proposta de Empédocles à sua conclusão. Existem infinitos átomos, indivisíveis e pequenos demais para serem percebidos, que diferem apenas em tamanho e forma e se movem no vazio. Este não é corpo, mas é tão real quanto os corpos.
+
+Os átomos colidem, prendem-se uns aos outros e formam turbilhões, dos quais nascem inúmeros mundos. Não há amor e ódio, nem mente ordenadora: o movimento é eterno e, para os atomistas, dispensa explicação, omissão que Aristóteles criticará. Cada átomo se parece com o ser de Parmênides, pois é pleno e imutável.
+
+É a primeira explicação inteiramente mecânica do mundo. Copleston a considera brilhante, mas insuficiente para dar conta da riqueza da realidade.`);
+
+Guia.resumo('1-1-10', [97, 101], `Balanço da primeira parte. O fio condutor é o problema do Um e do múltiplo: como reconhecer uma unidade por trás das coisas sem negar que elas são muitas e mudam? Tales, Anaxímenes e Heráclito afirmam a unidade; Parmênides sacrifica a mudança; Empédocles, Anaxágoras e os atomistas salvam a pluralidade e afrouxam a unidade. Nenhum resolve a questão, que passará a Platão e Aristóteles.
+
+O que distingue os pré-socráticos é o interesse pelo mundo exterior: são cosmólogos, e o homem aparece como parte do cosmos, não como sujeito que conhece e age. Ainda assim, já surge com Parmênides a tensão entre razão e sentidos.
+
+Copleston insiste que essa etapa já é filosofia, não mera preparação, e aponta sementes do que virá: idealismo em Parmênides, teísmo em Anaxágoras, materialismo nos atomistas. É um bom capítulo para revisar o conjunto antes de Sócrates.`);
+</script>
+<script>
+// Volume I, parte II: O período socrático
+Guia.guia('1-2-1', {
+  contexto: 'Atenas, século V a.C., depois das Guerras Persas. Na democracia, quem quer influência precisa falar bem em público. Ao mesmo tempo, as teorias opostas sobre o cosmos geram desconfiança, e o contato com outros povos levanta a dúvida: nossos costumes são naturais ou inventados?',
+  ideiaCentral: 'Com os sofistas, a filosofia passa do cosmos ao ser humano, à cultura e à vida em sociedade. Eram professores itinerantes, não uma escola: ensinavam a viver e, sobretudo, a persuadir. Copleston recusa condená-los em bloco. Eles educaram a Grécia e levantaram problemas decisivos, mas não tinham como resolvê-los, e o relativismo que difundiram será o alvo de Sócrates e Platão.',
+  termos: [
+    ['Nómos e phýsis', 'Convenção, isto é, o que os homens criam e podem mudar, em contraste com a natureza.', 104],
+    ['Método empírico-indutivo', 'Reunir muitas observações e fatos para depois tirar conclusões, em vez de deduzir tudo de um princípio.', 104],
+    ['Retórica', 'Arte de falar e persuadir, indispensável na política da cidade grega.', 105],
+    ['Erística', 'Técnica de vencer disputas, sobretudo nos tribunais, com risco de fazer o injusto parecer justo.', 105],
+    ['Pan-helenismo', 'Ideia de que os gregos formam uma só comunidade, acima das rivalidades entre cidades.', 106],
+    ['Sofista', 'A princípio, sábio ou mestre. O sentido pejorativo se deve em grande parte à oposição de Sócrates e Platão.', 107],
+  ],
+  ligacoes: [
+    ['1-1-10', 'A passagem do objeto ao sujeito nasce do impasse das cosmologias anteriores.'],
+    ['1-2-2', 'O capítulo seguinte apresenta Protágoras, Górgias e outros. Leia ao menos o resumo.'],
+    ['1-2-3', 'Sócrates partilha o interesse pelo homem, mas busca definições válidas para todos.'],
+  ],
+  textoOriginal: { obra: 'Platão, Protágoras', trecho: 'Do início até 328d', motivo: 'Mostra o prestígio dos sofistas e traz o grande discurso de Protágoras sobre a virtude. Lembre que o retrato é feito por um adversário.' },
+  perguntasGuia: [
+    ['Que circunstâncias, na filosofia e na política, explicam o surgimento dos sofistas?', 103, 105],
+    ['Em que os sofistas diferem dos pré-socráticos quanto ao assunto, ao método e ao objetivo?', 104, 104],
+    ['O que Copleston reconhece de positivo neles, e o que critica?', 105, 107],
+  ],
+  revisao: [
+    ['Em que três aspectos os sofistas diferem da filosofia anterior?', 'No assunto (o homem e a cultura), no método (partir de fatos acumulados) e no objetivo (prático, não especulativo).', 104],
+    ['Por que a retórica era tão procurada em Atenas?', 'Porque ninguém se destacava na vida política sem falar bem, e os sofistas ofereciam esse treino.', 105],
+    ['Por que Platão desconfiava dos sofistas?', 'Pela cobrança de pagamento, pelo ceticismo e pelo risco de usarem a persuasão sem compromisso com a verdade.', 106],
+    ['“Sofista” sempre foi um termo negativo?', 'Não. Já foi aplicado a Sólon, Pitágoras e ao próprio Sócrates; o sentido depreciativo veio depois.', 107],
+  ],
+  ressalvas: 'Quase tudo o que sabemos dos sofistas passou por seus críticos. Desde meados do século XX, muitos estudiosos lhes dão mais valor filosófico do que Copleston, que os trata como etapa de transição para Platão e Aristóteles.',
+});
+
+Guia.resumo('1-2-2', [109, 118], `Protágoras é o autor da frase “o homem é a medida de todas as coisas”. Copleston segue o Teeteto de Platão e a entende em sentido individual para as sensações: o vento é frio para quem o sente frio. Quanto às leis, elas seriam relativas a cada cidade; nenhuma é mais verdadeira, embora uma possa ser mais útil. A consequência é conservadora: convém respeitar a tradição da própria comunidade. Sobre os deuses, Protágoras declara não poder saber se existem.
+
+Pródico explica a origem da religião pelo culto ao que é útil. Hípias, conhecedor de quase tudo, opõe a lei, que tiraniza, à natureza. Górgias defende três teses: nada existe; se existisse, não poderia ser conhecido; se fosse conhecido, não poderia ser comunicado. Depois se dedicou à retórica. Trasímaco aparece na República como defensor do direito do mais forte, e Antifonte afirma a igualdade entre gregos e bárbaros.
+
+O perigo, conclui o autor, não estava nas perguntas, mas na falta de respostas.`);
+
+Guia.guia('1-2-3', {
+  contexto: 'Sócrates nasceu em Atenas por volta de 470 a.C. e foi executado em 399 a.C. Não deixou escritos. Nós o conhecemos por Platão, Xenofonte, Aristófanes e Aristóteles, que não concordam entre si. Decidir quanto do personagem de Platão é o Sócrates real é um problema ainda em aberto.',
+  ideiaCentral: 'Contra o relativismo, Sócrates procura definições universais: o que é a coragem, a justiça, a piedade em qualquer caso? Seu método é a conversa, que expõe a falsa certeza e conduz a ideias mais claras. O objetivo não é teórico: é preciso saber o que é o bem para viver bem e cuidar da alma. Daí a tese que o caracteriza: virtude é conhecimento, e ninguém faz o mal sabendo que é mal para si.',
+  termos: [
+    ['Problema de Sócrates', 'Dificuldade de saber o que ele de fato ensinou, dado que as fontes divergem.', 122],
+    ['Definição universal', 'Conceito que vale para todos os casos e permanece fixo, enquanto os exemplos variam.', 126],
+    ['Argumento indutivo', 'Passagem de casos particulares, ou de definições imperfeitas, a uma definição mais adequada.', 128],
+    ['Dialética', 'Em Sócrates, a conversa conduzida por perguntas que testam e corrigem definições.', 128],
+    ['Ironia', 'Declaração de ignorância. Copleston a considera sincera, não um truque.', 129],
+    ['Maiêutica', 'Arte da parteira: ajudar o outro a dar à luz as próprias ideias verdadeiras.', 129],
+    ['Intelectualismo ético', 'Tese de que quem sabe o que é certo fará o que é certo.', 131],
+    ['Eudaimonia (εὐδαιμονία)', 'Felicidade como realização verdadeira da pessoa, não como prazer do momento.', 131],
+  ],
+  ligacoes: [
+    ['1-2-1', 'Sócrates e os sofistas falam do mesmo assunto, mas ele busca o que vale para todos.'],
+    ['1-3-4', 'As definições universais abrem caminho para as formas de Platão, que lhes dará existência própria.'],
+    ['1-4-5', 'Aristóteles criticará a identificação entre virtude e conhecimento.'],
+    ['1-2-4', 'As escolas socráticas menores desenvolvem cada uma um lado do mestre.'],
+  ],
+  textoOriginal: { obra: 'Platão, Apologia de Sócrates', trecho: 'Texto completo (é curto)', motivo: 'É a melhor porta de entrada para Sócrates e, talvez, para a filosofia. Traz o oráculo de Delfos, a missão e a defesa no tribunal.' },
+  perguntasGuia: [
+    ['Em quais fontes Copleston decide confiar para reconstruir Sócrates, e por quê?', 122, 125],
+    ['Por que uma definição universal seria uma resposta aos sofistas?', 126, 128],
+    ['Você concorda que ninguém erra sabendo que erra? O que Aristóteles objetaria?', 131, 132],
+    ['Por que Sócrates foi condenado, e que razão deu para não fugir?', 136, 137],
+  ],
+  revisao: [
+    ['Que posição Copleston assume no problema de Sócrates?', 'A tradicional: aceita o testemunho de Aristóteles e entende que a teoria das formas é de Platão, não de Sócrates.', 125],
+    ['Que avanços Aristóteles atribui a Sócrates?', 'Os argumentos indutivos e as definições universais.', 126],
+    ['O que Sócrates entendeu da resposta do oráculo de Delfos?', 'Que era o mais sábio por reconhecer a própria ignorância, e que sua missão era buscar a verdade com os outros.', 121],
+    ['O que quer dizer “virtude é conhecimento”?', 'Que quem conhece o verdadeiro bem age conforme ele; o mal vem da ignorância do próprio bem.', 131],
+    ['Que objeção Aristóteles faz a essa tese?', 'Ela esquece as partes irracionais da alma e a fraqueza moral, que nos leva a fazer o que sabemos ser errado.', 131],
+    ['Quais foram as acusações contra Sócrates?', 'Não cultuar os deuses da cidade, introduzindo práticas religiosas novas, e corromper a juventude.', 136],
+  ],
+  ressalvas: 'Nas páginas 132 e 133, Copleston avalia a ética socrática como incompleta por não se fundar em Deus. É o ponto de vista dele. Quanto ao problema de Sócrates, há hoje estudiosos bem mais céticos sobre a possibilidade de reconstruir o personagem histórico.',
+});
+
+Guia.resumo('1-2-4', [140, 148], `Sócrates não fundou escola, mas vários pensadores desenvolveram aspectos isolados de seu ensino. Euclides de Mégara uniu o Um dos eleatas ao Bem socrático, e seus seguidores ficaram conhecidos por paradoxos, como o do monte de grãos. A escola de Élis e Erétria, sobre a qual pouco se sabe, dedicou-se à dialética e à ética.
+
+Os cínicos partiram da independência de Sócrates e fizeram dela um fim em si mesma. Para Antístenes, a virtude basta à felicidade e consiste em libertar-se dos desejos. Diógenes de Sinope levou a ideia ao extremo, com vida ascética e desprezo público pelas convenções.
+
+Os cirenaicos, a partir de Aristipo, tomaram o caminho oposto: se só as sensações são certas, o fim da vida é o prazer, positivo e presente, embora o sábio deva escolher com juízo e não se deixar escravizar. Copleston vê em todos o exagero de uma parte do mestre. Essas correntes prepararam o estoicismo e o epicurismo.`);
+
+Guia.resumo('1-2-5', [149, 152], `Demócrito já apareceu com os atomistas; aqui interessam suas ideias sobre conhecimento e conduta. As sensações se explicam mecanicamente: os objetos emitem imagens feitas de átomos, que entram pelos órgãos dos sentidos e se imprimem na alma, também composta de átomos. Doce, amargo, quente e cor existem por convenção; na realidade, há apenas átomos e vazio. Por isso ele distingue um conhecimento “bastardo”, o dos sentidos, de outro legítimo. Reconhece, porém, a dificuldade: é dos sentidos que a mente tira as provas com que os desacredita.
+
+Na ética, o fim da vida é a felicidade, entendida como serenidade ou alegria da alma, alcançada pela medida e pela escolha criteriosa entre os prazeres. A civilização teria surgido da necessidade e da imitação da natureza.
+
+Copleston reconhece que Demócrito percebeu o desafio lançado por Protágoras, mas considera sua resposta insuficiente. Uma tentativa mais completa virá com Platão.`);
+</script>
+<script>
+// Volume I, parte III: Platão
+Guia.resumo('1-3-1', [154, 159], `Platão nasceu em 428 ou 427 a.C., provavelmente em Atenas, em família aristocrática ligada à política. Pensou em seguir carreira pública, mas desistiu depois de ver a violência da Oligarquia e, em seguida, a condenação de Sócrates pela democracia restaurada. Na juventude, aprendeu com Crátilo que o mundo sensível está em fluxo; com Sócrates, que o conhecimento seguro se alcança nos conceitos.
+
+Por volta de 388 a.C., visitou a Itália e a Sicília, onde conheceu o pitagórico Arquitas e Díon. De volta, fundou a Academia, que Copleston chama de primeira universidade europeia. Ali se estudavam matemática e astronomia antes da filosofia, com a convicção de que a busca desinteressada da ciência forma melhores estadistas. Outras duas viagens a Siracusa, para educar Dioniso II, fracassaram. Morreu em 348 ou 347.
+
+Um ponto para guardar: temos os diálogos de Platão, escritos para o público, mas não suas aulas. Com Aristóteles ocorre o contrário. Por isso, comparar o estilo dos dois exige cuidado.`);
+
+Guia.resumo('1-3-2', [160, 168], `Quais obras são mesmo de Platão, e em que ordem foram escritas? A tradição transmitiu 36 títulos. Para Copleston, 24 são sem dúvida autênticos, seis costumam ser rejeitados e seis são discutidos. A ordem se estabelece sobretudo pelo estilo da linguagem, que muda sem o autor perceber, com apoio de testemunhos antigos e de referências entre os diálogos.
+
+O resultado são quatro períodos. No socrático estão a Apologia, o Críton e diálogos curtos que terminam sem conclusão. No de transição, o Górgias e o Mênon. No da maturidade, o Banquete, o Fédon, a República e o Fedro, em que a teoria das ideias aparece plenamente. Na velhice, o Teeteto, o Parmênides, o Sofista, o Timeu e as Leis, que revisam dificuldades e tratam da natureza e da política possível.
+
+Platão nunca publicou um sistema acabado. Copleston organiza o pensamento por temas, mas convida o leitor a ir aos diálogos. A lista das páginas 166 e 167 serve de roteiro: vale deixá-la marcada.`);
+
+Guia.guia('1-3-3', {
+  contexto: 'Platão recebe de Sócrates a convicção de que há conhecimento válido para todos, e de Heráclito a ideia de que as coisas sensíveis mudam sem parar. Precisa mostrar, contra Protágoras, o que é conhecer. O capítulo segue dois diálogos: o Teeteto, que derruba respostas erradas, e a República, que apresenta a resposta positiva.',
+  ideiaCentral: 'Conhecimento, para Platão, tem de ser infalível e ter por objeto o que é, não o que apenas aparece e muda. A sensação não cumpre essas condições, nem a opinião verdadeira, mesmo com uma explicação acrescentada. O objeto do conhecimento é, portanto, o universal, estável e definível. A linha dividida e a caverna mostram o caminho: da sombra à coisa, da coisa ao raciocínio matemático, e deste aos primeiros princípios.',
+  termos: [
+    ['Dóxa (δόξα)', 'Opinião: estado de quem conhece só imagens e exemplos particulares.', 179],
+    ['Epistéme (ἐπιστήμη)', 'Conhecimento propriamente dito, voltado ao universal e ao permanente.', 179],
+    ['Eikasía (εἰκασία)', 'O grau mais baixo: tomar sombras e imitações pela realidade.', 180],
+    ['Pístis (πίστις)', 'Crença nas coisas sensíveis, sem perceber que são cópias imperfeitas.', 180],
+    ['Diánoia (διάνοια)', 'Raciocínio que parte de hipóteses e usa figuras, como na geometria.', 181],
+    ['Nóesis (νόησις)', 'O grau mais alto: a razão sobe aos primeiros princípios, sem recorrer a imagens.', [185, 186]],
+    ['Alegoria da caverna', 'Imagem da educação como passagem difícil das sombras à luz do bem.', 186],
+  ],
+  ligacoes: [
+    ['1-1-4', 'De Heráclito vem o fluxo das coisas sensíveis, que Platão aceita só para esse domínio.'],
+    ['1-2-2', 'O alvo do Teeteto é a tese de Protágoras, explicada ali.'],
+    ['1-3-4', 'O próximo capítulo pergunta o que são os universais que conhecemos.'],
+  ],
+  textoOriginal: { obra: 'Platão, República', trecho: 'Livro VI, 509d–511e, e livro VII, 514a–518d', motivo: 'São a linha dividida e a caverna, duas passagens curtas que resumem o capítulo.' },
+  perguntasGuia: [
+    ['Quais são as duas exigências que Platão faz ao conhecimento? Aplique-as à sensação.', 169, 174],
+    ['Por que acertar por sorte ou por persuasão não é conhecer?', 174, 174],
+    ['O que separa opinião e conhecimento na imagem da linha dividida?', 179, 183],
+    ['Que etapa da caverna corresponde a cada parte da linha?', 186, 188],
+  ],
+  revisao: [
+    ['Que duas características o conhecimento deve ter, segundo Platão?', 'Ser infalível e ser conhecimento do que é, isto é, do real.', 170],
+    ['Por que o juízo verdadeiro não basta?', 'Porque alguém pode acertar por palpite ou por ter sido persuadido, como um júri, sem de fato saber.', 174],
+    ['O que a doutrina das formas afirma, em essência, segundo Copleston?', 'Que a cada verdadeiro conceito universal corresponde uma realidade objetiva.', 178],
+    ['O que separa a diánoia da nóesis?', 'A diánoia conclui a partir de hipóteses, com ajuda de figuras; a nóesis vai além das hipóteses até os primeiros princípios, sem imagens.', [185, 186]],
+    ['O que representam os prisioneiros da caverna?', 'A maioria das pessoas, que toma sombras por realidade.', 187],
+    ['Por que Platão dá tanta importância à educação?', 'Porque a subida exige esforço e disciplina, e governantes que ficam nas sombras arruínam o Estado.', [188, 189]],
+  ],
+  ressalvas: 'O estatuto dos objetos matemáticos, nas páginas 182 a 185, é um debate de especialistas. Na primeira leitura, basta saber que ficam entre as coisas sensíveis e as formas. Há também leituras do Teeteto diferentes da de Copleston, para quem o diálogo aponta indiretamente para as formas.',
+});
+
+Guia.guia('1-3-4', {
+  contexto: 'Se o conhecimento verdadeiro é do universal, que tipo de realidade tem o universal? É a pergunta mais famosa do platonismo. Copleston percorre os diálogos em ordem, do Fédon ao Timeu, e recorre a Aristóteles, que conheceu as aulas da Academia. É o capítulo mais longo da parte III. Divida-o em vários dias.',
+  ideiaCentral: 'As formas, ou ideias, não são pensamentos na nossa cabeça: são essências objetivas, que descobrimos e não inventamos. Existem de modo independente das coisas sensíveis, mas isso não quer dizer que ocupem outro lugar. Elas se ordenam em uma hierarquia, cujo princípio é o Bem, identificado com o Um. Permanece um problema que o próprio Platão percebeu e, para Copleston, não resolveu: como as coisas particulares se relacionam com as formas.',
+  termos: [
+    ['Forma ou ideia (εἶδος, ἰδέα)', 'Essência objetiva a que se refere um conceito universal, como a beleza em si.', 192],
+    ['Reminiscência', 'Aprender seria recordar essências que a alma contemplou antes de se unir ao corpo.', 199],
+    ['Ideia do Bem', 'Princípio mais alto, comparado ao sol: dá às demais formas o ser e a possibilidade de serem conhecidas.', 203],
+    ['Participação (μέθεξις)', 'Modo de dizer que a coisa particular tem parte na forma.', 209],
+    ['Imitação (μίμησις)', 'Modo de dizer que a coisa particular copia a forma, que é seu modelo.', 209],
+    ['Separação (χωρισμός)', 'Distância entre formas e coisas sensíveis, alvo da crítica de Aristóteles.', 206],
+    ['Divisão (διαίρεσις)', 'Método de definir repartindo um gênero em espécies até chegar à forma que já não se divide.', 211],
+    ['Demiurgo', 'No Timeu, o artífice que ordena o mundo tomando as formas como modelo.', 215],
+  ],
+  ligacoes: [
+    ['1-3-3', 'A teoria das formas é o lado “do ser” daquilo que a linha dividida mostra sobre o conhecer.'],
+    ['1-1-5', 'Do eleatismo vem a exigência de um ser estável, que Platão une ao mundo em mudança.'],
+    ['1-4-3', 'Aristóteles critica a separação e propõe a forma como parte da própria coisa.'],
+    ['1-3-8', 'O papel do Demiurgo e do receptáculo será tratado na física de Platão.'],
+  ],
+  textoOriginal: { obra: 'Platão, Fédon', trecho: '72e–77a e 99d–102b', motivo: 'O primeiro trecho traz a reminiscência; o segundo apresenta as formas como hipótese. Depois, se quiser ver Platão criticar a si mesmo, leia Parmênides 130a–135c.' },
+  perguntasGuia: [
+    ['O que significa dizer que as formas existem “à parte”, se não ocupam lugar algum?', 194, 197],
+    ['Que lugar o Bem ocupa em relação às outras formas?', 203, 205],
+    ['Que objeções o Parmênides levanta contra a participação e a imitação?', 208, 211],
+    ['Que papel tem o Demiurgo, e como ele se relaciona com as formas?', 215, 218],
+    ['Para Copleston, onde Platão avança em relação a seus antecessores e onde sua teoria é insatisfatória?', 226, 228],
+  ],
+  revisao: [
+    ['O que Platão quer dizer com “ideia”?', 'Não um pensamento subjetivo, mas a essência objetiva captada pelo conceito universal.', 193],
+    ['Como se deve entender que as formas são “separadas”?', 'Como independentes das coisas sensíveis, não como situadas em outro espaço.', 196],
+    ['Com que Platão identifica o Bem, segundo Aristóteles?', 'Com o Um, princípio de unidade das formas.', 204],
+    ['Quais são os dois modos de descrever a relação entre coisa e forma?', 'Participação e imitação.', 209],
+    ['O que o Sofista ensina sobre as relações entre as formas?', 'Que elas se combinam em uma hierarquia: uma forma pode ser una e, ao mesmo tempo, conter muitas.', 212],
+    ['Que dificuldade continua aberta?', 'A separação entre o mundo inteligível e o puramente sensível.', 227],
+  ],
+  ressalvas: 'Copleston defende uma leitura unitária e favorável, com o Um no topo, e admite não ter certeza sobre a relação entre Deus, a razão divina e as formas (páginas 216 a 219). Esse uso das doutrinas não escritas de Platão é discutido. As páginas 219 a 222, sobre números, são muito técnicas e podem ser puladas na primeira leitura.',
+});
+
+Guia.resumo('1-3-5', [235, 244], `Para Platão, a alma é distinta do corpo, superior a ele e fonte de movimento. Isso não o impede de reconhecer que hábitos físicos, herança e má educação afetam a alma.
+
+Na República, ela tem três “partes”, que convém entender como funções: a racional, a irascível, ligada à coragem, e a apetitiva, ligada aos desejos do corpo. A razão deve governar. O Fedro ilustra isso com um cocheiro e dois cavalos, um dócil e outro rebelde. A teoria parte de um fato conhecido, o conflito interior, mas Platão não explica bem como as três funções formam uma só consciência.
+
+O Fédon, a República e o Fedro oferecem vários argumentos a favor da imortalidade: a sucessão dos contrários, a reminiscência, o parentesco da alma com as formas e sua condição de princípio do movimento. Copleston examina cada um e aponta limites. Não fica claro se sobrevive a alma inteira ou só a parte racional. Os mitos sobre o além não pretendem ser literais, mas expressam a convicção de que a conduta nesta vida tem consequências.`);
+
+Guia.guia('1-3-6', {
+  contexto: 'Sócrates ligou a virtude ao conhecimento do bem. Platão conserva essa tese e a apoia na teoria da alma e nas formas. Ele responde a dois adversários: quem identifica o bem com o prazer e quem, como Cálicles, diz que a justiça é uma invenção dos fracos para conter os fortes.',
+  ideiaCentral: 'A ética de Platão busca a felicidade, entendida como a alma no estado em que deve estar. A vida boa é uma mistura bem medida: conhecimento em primeiro lugar e, com ele, os prazeres puros e moderados. A virtude não é só o meio para ser feliz, é parte da felicidade. Quatro virtudes a compõem, e a justiça é a harmonia entre todas. Por isso, cometer injustiça é pior do que sofrê-la.',
+  termos: [
+    ['Ética eudemonista', 'Ética voltada para o bem mais alto do ser humano, em que consiste a felicidade.', 245],
+    ['Vida mista', 'Vida que combina conhecimento e prazer na proporção certa.', 245],
+    ['Sabedoria', 'Virtude da parte racional da alma.', 249],
+    ['Coragem', 'Virtude da parte irascível, chamada “espiritual” na tradução.', 249],
+    ['Temperança', 'União das partes irascível e apetitiva sob o governo da razão.', 249],
+    ['Justiça', 'Virtude geral: cada parte da alma cumpre seu papel em harmonia com as outras.', 249],
+  ],
+  ligacoes: [
+    ['1-2-3', 'A tese de que virtude é conhecimento vem de Sócrates.'],
+    ['1-3-5', 'As quatro virtudes dependem das três partes da alma. Leia ao menos o resumo.'],
+    ['1-3-7', 'A mesma estrutura aparece ampliada no Estado.'],
+    ['1-4-5', 'Aristóteles também parte da felicidade, mas dá maior peso ao hábito.'],
+  ],
+  textoOriginal: { obra: 'Platão, Górgias', trecho: '481b–527e', motivo: 'É o confronto entre Sócrates e Cálicles, o melhor desafio à ideia de que vale a pena ser justo.' },
+  perguntasGuia: [
+    ['Por que nem o puro prazer nem a pura inteligência bastam para uma vida humana boa?', 245, 247],
+    ['Como Platão pode dizer que ninguém escolhe o mal sabendo que é mal?', 248, 249],
+    ['Qual é o argumento de Cálicles, e em que ponto Sócrates o faz recuar?', 249, 250],
+  ],
+  revisao: [
+    ['Em que consiste a felicidade, para Platão?', 'No bem-estar harmonioso da alma racional e moral, quando ela está no estado em que deve estar.', 245],
+    ['Por que a vida só de prazer não serve?', 'Porque, sem mente, memória ou conhecimento, seria a vida de uma ostra, não de um ser humano.', 245],
+    ['Quais são as quatro virtudes principais?', 'Sabedoria, coragem, temperança e justiça.', 249],
+    ['Por que cometer injustiça é pior do que sofrê-la?', 'Porque torna pior a alma de quem a comete.', 249],
+    ['Por que Platão rejeita a regra de fazer mal aos inimigos?', 'Porque prejudicar alguém é torná-lo pior e menos justo, o que não pode ser tarefa do justo.', 251],
+  ],
+  ressalvas: 'Quando Copleston afirma, na página 247, que as formas são ideias de Deus, usa uma interpretação que ele mesmo tratou como incerta no capítulo sobre as formas. A aproximação com linguagem religiosa cristã é, em boa parte, dele.',
+});
+
+Guia.guia('1-3-7', {
+  contexto: 'Para um grego, viver bem fora da cidade era impensável. Platão viu a oligarquia praticar violência e a democracia executar Sócrates, e concluiu que governar exige conhecimento. Este capítulo percorre três obras: a República, que desenha o Estado ideal, e o Político e as Leis, mais atentos ao que é possível.',
+  ideiaCentral: 'O Estado existe para tornar possível a vida boa, e a justiça é a mesma para a cidade e para o indivíduo. Na República, três classes correspondem às três partes da alma, e há justiça quando cada uma cumpre sua tarefa. O governo cabe a quem conhece o bem, o filósofo, depois de longa educação. Nas obras tardias, como esse governante é raro, a lei toma o lugar dele.',
+  termos: [
+    ['Pólis (πόλις)', 'A cidade-estado grega, comunidade em que se dá a vida humana completa.', 269],
+    ['Guardiões', 'Os governantes, escolhidos entre os melhores da classe que defende a cidade.', 257],
+    ['Auxiliares', 'A classe militar, que apoia as decisões dos governantes.', 257],
+    ['Justiça no Estado', 'Cada classe cumpre a própria tarefa sem interferir na das outras.', 257],
+    ['Rei-filósofo', 'Governante que tem conhecimento da verdade e age segundo ele.', 259],
+    ['Timocracia', 'Regime em que predomina o elemento irascível; primeira degeneração do Estado perfeito.', 261],
+    ['Conselho Noturno', 'Nas Leis, grupo de homens experientes que zela pela constituição.', 267],
+  ],
+  ligacoes: [
+    ['1-3-6', 'As virtudes do indivíduo reaparecem como virtudes da cidade.'],
+    ['1-3-3', 'A educação do governante é a subida da linha e da caverna.'],
+    ['1-4-6', 'Aristóteles critica a comunidade de bens e de famílias proposta aqui.'],
+  ],
+  textoOriginal: { obra: 'Platão, República', trecho: 'Livro IV, 427d–445e; se puder, também o livro VIII', motivo: 'O livro IV define a justiça na cidade e na alma. O VIII descreve como os regimes se corrompem.' },
+  perguntasGuia: [
+    ['Por que Platão procura a justiça primeiro na cidade e só depois no indivíduo?', 253, 253],
+    ['Que argumento ele usa contra a democracia? O que se pode responder?', 259, 261],
+    ['O que muda da República para o Político e as Leis?', 261, 267],
+  ],
+  revisao: [
+    ['Por que surge a cidade, segundo a República?', 'Porque ninguém se basta: precisamos da cooperação e da divisão do trabalho.', 254],
+    ['Quais são as três classes do Estado ideal?', 'Artesãos, auxiliares e guardiões.', 257],
+    ['O que é a justiça no Estado?', 'Cada classe cuidar de sua tarefa sem se intrometer na das outras.', 257],
+    ['A quem se aplica a abolição da propriedade privada e da família?', 'Somente às duas classes mais altas, não aos artesãos.', 258],
+    ['Em que ordem os regimes se degradam?', 'Aristocracia, timocracia, oligarquia, democracia e tirania.', 261],
+    ['Qual é a segunda melhor solução, no Político?', 'O governo segundo a lei, já que o governante com saber perfeito seria quase divino.', 262],
+  ],
+  ressalvas: 'O capítulo mistura exposição e julgamento. Copleston condena as propostas eugênicas (páginas 258 e 259), mas aprova em princípio a censura moral das artes (256) e termina defendendo os direitos da Igreja (271). São posições dele. No século XX houve forte debate sobre o caráter autoritário da República; Karl Popper é o crítico mais conhecido. O capítulo não trata dele.',
+});
+
+Guia.resumo('1-3-8', [274, 283], `O Timeu é a obra de Platão sobre a natureza. Ele avisa que uma explicação do mundo material só pode ser provável, pois trata do que muda. Isso não quer dizer que tudo ali seja mito.
+
+O mundo é obra da inteligência. O Demiurgo, artífice bom, toma um material preexistente e desordenado e lhe dá ordem segundo o modelo das formas. Não é um criador a partir do nada, e talvez seja só um símbolo da razão que age no universo. A razão tem de “persuadir” a necessidade, isto é, aquilo que não segue propósito. Provavelmente Platão também não pensava em um caos que tivesse existido em certo momento.
+
+As qualidades surgem em um receptáculo, o espaço. Os quatro elementos recebem formas geométricas: cubo para a terra, pirâmide para o fogo, octaedro para o ar e icosaedro para a água, todos construídos com triângulos. O universo é um ser vivo, dotado de alma. O tempo é uma imagem móvel da eternidade.
+
+O texto teve enorme influência posterior, sobretudo entre os neoplatônicos.`);
+
+Guia.resumo('1-3-9', [284, 294], `Platão baniu quase todos os poetas da República, mas não por falta de sensibilidade: ele próprio era um grande escritor e admitia o encanto de Homero. Suas razões eram morais e metafísicas.
+
+A beleza, para ele, é real e objetiva. As coisas são belas em graus diversos porque participam da beleza em si, que não é material. Platão ensaia várias definições; a mais promissora, no Filebo, a liga à medida e à simetria. Falta, porém, uma definição que sirva bem tanto para a beleza sensível quanto para a que está além dos sentidos.
+
+A arte é imitação. Se o objeto natural já imita a forma, a pintura do objeto fica a dois graus de distância da verdade. Nas Leis, o tom é mais favorável: a arte pode oferecer prazer inocente e educar, desde que supervisionada.
+
+O capítulo termina com uma nota sobre a influência de Platão em Aristóteles, no neoplatonismo, em Agostinho, no Renascimento e no pensamento moderno. Mais que um sistema fechado, ele deixou um modo de filosofar.`);
+
+Guia.resumo('1-3-10', [295, 297], `Depois da morte de Platão, a escola que ele fundou passou por fases. A velha Academia manteve em linhas gerais a doutrina do mestre, com destaque para o lado matemático, de inspiração pitagórica. Mais tarde viriam uma fase cética e, depois, um retorno a doutrinas positivas, com elementos de várias escolas.
+
+Espeusipo, sobrinho e sucessor imediato de Platão, trocou as formas por números matemáticos e pôs o bem no fim do processo, não no princípio. Xenócrates, que veio a seguir, identificou as ideias com os números e povoou o mundo de demônios bons e maus. Heráclides do Ponto defendeu a rotação diária da Terra. Eudoxo, grande matemático, considerava o prazer o bem mais elevado.
+
+Um ponto útil para estudar o Timeu: Espeusipo, Xenócrates e Crantor entendiam a criação narrada no diálogo como forma de exposição, não como um acontecimento no tempo. Quase tudo se conhece por fragmentos e relatos, e por isso o capítulo é breve.`);
+</script>
+<script>
+// Volume I, parte IV: Aristóteles
+Guia.resumo('1-4-1', [299, 309], `Aristóteles nasceu em Estagira em 384 ou 383 a.C., filho de um médico da corte macedônia. Aos 17 anos entrou na Academia e lá ficou cerca de vinte, até a morte de Platão. Depois ensinou em Assos e em Mitilene, foi preceptor do futuro Alexandre, o Grande, e em 335 ou 334 fundou em Atenas sua própria escola, o Liceu. Com a morte de Alexandre, foi acusado de impiedade, deixou a cidade e morreu em 322 ou 321.
+
+Copleston distingue três períodos: um próximo de Platão, um de transição e crítica, e o do Liceu, em que cresce a pesquisa empírica. O que temos são textos ligados às aulas, reunidos depois por outros, o que explica repetições e saltos. Os diálogos publicados, elogiados pelo estilo, se perderam quase por completo.
+
+As obras cobrem lógica (o Organon), metafísica, física, biologia, psicologia, ética, política, retórica e poética.
+
+A mensagem principal é que Aristóteles não é o oposto de Platão. Seu pensamento desenvolve e corrige o do mestre, e os dois se completam. A divisão exata em períodos, apoiada em Jaeger, é discutida hoje.`);
+
+Guia.guia('1-4-2', {
+  contexto: 'Na Academia já se praticava a arte de dividir e definir conceitos. Aristóteles faz da análise do raciocínio uma ciência à parte, que chama de Analítica. O capítulo é técnico. Leia com papel ao lado e monte seus próprios exemplos.',
+  ideiaCentral: 'Aristóteles estuda as formas do raciocínio, mas para conhecer a realidade, não como um jogo de símbolos. Suas categorias são modos de pensar e também modos de ser. A forma básica da inferência é o silogismo: de duas premissas segue-se necessariamente uma conclusão. Como não se pode demonstrar tudo, a ciência se apoia em princípios evidentes, e chegamos aos universais partindo da experiência, por indução.',
+  termos: [
+    ['Categorias', 'Tipos fundamentais de predicado: substância, quantidade, qualidade, relação, lugar, tempo e outros.', 311],
+    ['Predicáveis', 'Relações possíveis entre predicado e sujeito: gênero, espécie, diferença, propriedade e acidente.', 312],
+    ['Ciência demonstrativa', 'Conhecimento do fato pela sua causa, com a consciência de que não poderia ser de outro modo.', 313],
+    ['Indução (ἐπαγωγή)', 'Passagem dos casos particulares ao universal.', 314],
+    ['Silogismo', 'Raciocínio em que, postas certas afirmações, outra se segue necessariamente delas.', 315],
+    ['Termo médio', 'Termo que aparece nas duas premissas e liga os outros dois.', 315],
+    ['Princípio de contradição', 'A mesma coisa não pode pertencer e não pertencer ao mesmo sujeito, ao mesmo tempo e no mesmo sentido.', 316],
+  ],
+  ligacoes: [
+    ['1-2-3', 'Indução e definição universal, creditadas a Sócrates, ganham aqui tratamento sistemático.'],
+    ['1-3-4', 'O método platônico da divisão prepara a definição por gênero e diferença.'],
+    ['1-4-3', 'A categoria de substância é a ponte entre a lógica e a metafísica.'],
+  ],
+  textoOriginal: { obra: 'Aristóteles, Categorias', trecho: 'Capítulos 1 a 5', motivo: 'São poucas páginas e apresentam as categorias e a noção de substância primeira, que você usará no próximo capítulo.' },
+  perguntasGuia: [
+    ['Por que Copleston diz que essa lógica não é “apenas formal”?', 310, 312],
+    ['Que papel têm a dedução e a indução no conhecimento científico?', 313, 315],
+    ['Por que nem tudo pode ser demonstrado?', 315, 316],
+  ],
+  revisao: [
+    ['Como Aristóteles divide a filosofia?', 'Em teorética (física, matemática, metafísica), prática (sobretudo política) e poética (produção e arte).', 310],
+    ['As categorias são só modos de pensar?', 'Não. São também modos como as coisas existem fora da mente.', 311],
+    ['O que é um silogismo?', 'Um raciocínio em que, de certas afirmações, outra se segue necessariamente.', 315],
+    ['Qual é a diferença entre raciocínio demonstrativo e dialético?', 'O demonstrativo parte de premissas verdadeiras e primárias; o dialético, de opiniões geralmente aceitas.', 315],
+    ['Por que há princípios sem demonstração?', 'Porque, se tudo precisasse de prova, iríamos ao infinito e nada seria provado.', 315],
+    ['Qual foi a grande contribuição de Aristóteles para a lógica?', 'Constituí-la como ciência separada e analisar o silogismo.', 316],
+  ],
+  ressalvas: 'Copleston reconhece que a lógica aristotélica é incompleta e que a lógica simbólica moderna a ampliou (página 318). Se o seu curso tiver lógica, as notações serão diferentes destas.',
+});
+
+Guia.guia('1-4-3', {
+  contexto: 'A Metafísica é uma reunião de aulas de épocas diferentes, e sua dificuldade é famosa. Aristóteles revê os filósofos anteriores, critica as formas de Platão e constrói sua própria resposta à pergunta “o que é ser?”. Este é um dos capítulos mais importantes do volume. Vá devagar.',
+  ideiaCentral: 'A metafísica estuda o ser enquanto ser, e o ser no sentido principal é a substância: a coisa individual, composta de matéria e forma. A essência não está separada das coisas, como em Platão, mas nelas. A mudança, que Parmênides julgava impossível, se explica como passagem da potência ao ato. E, como toda passagem ao ato requer algo já em ato, deve haver um primeiro motor imóvel, ato puro, que move o mundo como objeto de desejo.',
+  termos: [
+    ['Substância (οὐσία)', 'O que existe por si. Em sentido primário, o indivíduo; em sentido secundário, a espécie.', 335],
+    ['Quatro causas', 'Os fatores que explicam uma coisa: essência ou forma, matéria, origem do movimento e finalidade.', 322],
+    ['Matéria e forma', 'Aquilo de que a coisa é feita e aquilo que a torna o que ela é.', 340],
+    ['Matéria-prima', 'Substrato último da mudança, sem características próprias; nunca existe sem forma.', 339],
+    ['Privação (στέρησις)', 'Falta de uma forma que a coisa pode vir a ter.', 340],
+    ['Potência e ato', 'O que a coisa pode ser e o que ela já é efetivamente.', 341],
+    ['Primeiro motor imóvel', 'Ato puro e imaterial, fonte eterna do movimento eterno.', 346],
+    ['Pensamento do pensamento', 'Definição de Deus: atividade intelectual que tem a si mesma por objeto.', 348],
+  ],
+  ligacoes: [
+    ['1-3-4', 'A crítica às formas supõe este capítulo. Releia a ideia central antes de começar.'],
+    ['1-1-5', 'Potência e ato são a resposta ao argumento de Parmênides contra a mudança.'],
+    ['1-4-4', 'Matéria e forma voltam na explicação da alma.'],
+    ['1-4-8', 'O capítulo final compara as duas metafísicas.'],
+  ],
+  textoOriginal: { obra: 'Aristóteles, Metafísica', trecho: 'Livro I (A), capítulos 1 a 3; depois livro XII (Λ), capítulos 6, 7 e 9', motivo: 'O começo explica o que é sabedoria e apresenta as causas. O livro XII traz o motor imóvel. São os trechos mais acessíveis.' },
+  perguntasGuia: [
+    ['Quais são as principais objeções de Aristóteles às formas? Quais delas Copleston considera injustas?', 325, 333],
+    ['Se só existem indivíduos, como pode haver ciência do universal?', 334, 336],
+    ['Como as noções de potência e ato respondem a Parmênides? Use um exemplo seu.', 341, 343],
+    ['Em que o Deus de Aristóteles difere de um Deus criador?', 346, 350],
+  ],
+  revisao: [
+    ['O que a metafísica estuda?', 'O ser enquanto ser, sobretudo a substância.', 324],
+    ['Quais são as quatro causas?', 'Essência ou forma, matéria, causa eficiente e causa final.', 322],
+    ['Onde está o universal, para Aristóteles?', 'Nas próprias coisas, como essência; só na mente ele existe separado.', 334],
+    ['Quais são os três pressupostos da mudança?', 'Matéria, forma e privação.', 340],
+    ['Como Aristóteles responde a Parmênides?', 'A coisa não vem do nada, mas de algo que já pode se tornar essa coisa, embora ainda não seja.', 343],
+    ['Como o primeiro motor move o mundo?', 'Como causa final, isto é, por atração, sendo objeto de desejo.', 346],
+  ],
+  ressalvas: 'Copleston compara tudo com Tomás de Aquino. Quando diz que a noção aristotélica de Deus é pouco satisfatória (página 350) ou que as formas devem ser situadas em Deus (330 e 331), avalia a partir da filosofia cristã. As páginas 329 e 330, sobre números, podem ser puladas na primeira leitura.',
+});
+
+Guia.resumo('1-4-4', [354, 366], `A natureza é o conjunto das coisas materiais que têm em si uma tendência a mudar. A mudança pode ser de qualidade, de quantidade ou de lugar. Lugar é o limite imóvel do que contém um corpo; tempo é a medida do movimento segundo o antes e o depois. O infinito só existe em potência: uma linha pode ser dividida sem fim, mas nunca está infinitamente dividida.
+
+Tudo na natureza tende a um fim. A Terra, esférica e imóvel, ocupa o centro; ao redor giram as esferas celestes. As espécies são eternas, sem evolução no sentido moderno.
+
+A alma é a forma, ou ato, de um corpo que tem vida em potência. Não é, portanto, uma coisa presa ao corpo, como em Platão: os dois compõem uma só substância. Há graus: alma vegetativa nas plantas, sensitiva nos animais e racional no ser humano, cada uma incluindo as anteriores.
+
+Resta um enigma. Aristóteles diz que o intelecto ativo é separável e imortal. É individual ou comum a todos? O texto não decide, e a questão dividirá os medievais.`);
+
+Guia.guia('1-4-5', {
+  contexto: 'Aristóteles não procura uma regra moral pura, mas o que leva o ser humano a viver bem. Parte das opiniões das pessoas sensatas e avisa que, neste assunto, não se deve exigir a exatidão da matemática. O texto principal é a Ética a Nicômaco, dos livros mais lidos da filosofia.',
+  ideiaCentral: 'Tudo o que fazemos visa a algum bem, e o bem último é a felicidade. Ela não é prazer, riqueza nem honra: é uma vida de atividade conforme a virtude. A virtude moral se adquire pela prática, como um hábito, e consiste em um meio-termo entre excesso e falta, avaliado com prudência em cada situação. A felicidade mais alta está na contemplação, embora também dependa de amigos e de bens externos em medida moderada.',
+  termos: [
+    ['Ética teleológica', 'Ética em que a ação é certa quando conduz ao bem, ou fim, do ser humano.', 367],
+    ['Felicidade (eudaimonia)', 'Atividade segundo a virtude ao longo da vida, não um sentimento passageiro.', 369],
+    ['Virtude moral', 'Disposição de escolher, formada pela prática, que encontra o meio-termo relativo a nós.', 371],
+    ['Meio-termo', 'Ponto certo entre dois vícios, um por excesso e outro por falta. A coragem fica entre a imprudência e a covardia.', 371],
+    ['Escolha (προαίρεσις)', 'Desejo deliberado de algo que está ao nosso alcance.', 374],
+    ['Justiça distributiva e corretiva', 'A primeira reparte bens segundo o mérito; a segunda corrige trocas e danos.', 376],
+    ['Prudência (φρόνησις)', 'Sabedoria prática: perceber o que é bom fazer na situação concreta.', 377],
+    ['Contemplação', 'Exercício da razão pelo conhecimento em si, a atividade humana mais elevada.', 382],
+  ],
+  ligacoes: [
+    ['1-2-3', 'Aristóteles rejeita a tese socrática de que basta conhecer o bem para praticá-lo.'],
+    ['1-3-6', 'Compare com a “vida mista” de Platão: há mais em comum do que parece.'],
+    ['1-4-6', 'A ética é parte da política. Só na cidade a vida boa se completa.'],
+  ],
+  textoOriginal: { obra: 'Aristóteles, Ética a Nicômaco', trecho: 'Livros I e II; depois livro X, capítulos 6 a 8', motivo: 'Os dois primeiros tratam da felicidade e do meio-termo. O livro X apresenta a vida contemplativa.' },
+  perguntasGuia: [
+    ['Por que prazer e honra não podem ser o fim último da vida?', 369, 369],
+    ['O meio-termo é o mesmo que mediocridade? Explique com um exemplo.', 371, 372],
+    ['Como alguém se torna virtuoso praticando atos virtuosos, se ainda não é virtuoso?', 370, 370],
+    ['Por que não há virtude sem prudência, e em que a prudência difere da astúcia?', 378, 379],
+    ['Por que Aristóteles põe a contemplação acima da vida prática?', 382, 383],
+  ],
+  revisao: [
+    ['O que é a felicidade, para Aristóteles?', 'Atividade segundo a virtude, exercida ao longo da vida.', 369],
+    ['Como se adquire a virtude moral?', 'Pela prática: atos bons repetidos formam a disposição de agir bem.', 370],
+    ['Entre quais extremos fica a coragem?', 'Entre a imprudência, por excesso, e a covardia, por falta.', 371],
+    ['Em que Sócrates estava certo e em que estava errado, segundo Aristóteles?', 'Certo: não há virtude sem prudência. Errado: nem toda virtude é uma forma de prudência.', 378],
+    ['Qual é o lugar do prazer?', 'Ele acompanha a atividade realizada sem impedimento. Não é o bem supremo, mas também não é mau em si.', 379],
+    ['Quais são os três tipos de amizade?', 'Por utilidade, por prazer e pelo bem. Só a última é perfeita e duradoura.', [381, 382]],
+  ],
+  ressalvas: 'Copleston sente falta de uma noção clara de dever e de um fundamento em Deus (páginas 368 e 374). É uma crítica feita a partir da ética cristã. Hoje, a “ética das virtudes” retoma Aristóteles e considera esse foco no caráter uma vantagem.',
+});
+
+Guia.guia('1-4-6', {
+  contexto: 'A Política continua a Ética: trata da comunidade em que a vida boa é possível. Aristóteles escreve pensando na cidade-estado, no momento em que ela perde força diante da Macedônia. Conhece muitas constituições reais e desconfia de reformas radicais como as da República.',
+  ideiaCentral: 'O Estado é natural, porque só nele o ser humano pode viver plenamente. Nasce para garantir a vida, mas existe para a vida boa. Por isso, seu trabalho principal é educar. Os governos se dividem conforme busquem o bem comum ou o de quem governa. Na prática, Aristóteles prefere um governo constitucional apoiado na classe média. O capítulo também mostra os limites de seu tempo: a defesa da escravidão e a cidadania negada aos trabalhadores.',
+  termos: [
+    ['Animal político', 'O ser humano é feito, por natureza, para viver na cidade.', 388],
+    ['Autossuficiência', 'Característica do Estado: ter em si o necessário para a vida boa.', 388],
+    ['Usura', 'Ganhar dinheiro com o próprio dinheiro, uso que Aristóteles considera não natural.', 390],
+    ['Cidadão', 'Quem participa da assembleia e da administração da justiça.', 391],
+    ['Formas corretas e desviantes', 'Monarquia, aristocracia e governo constitucional; seus desvios são tirania, oligarquia e democracia.', 392],
+    ['Governo constitucional', 'Governo de muitos, próximo da classe média, entre oligarquia e democracia.', 392],
+  ],
+  ligacoes: [
+    ['1-4-5', 'A finalidade do Estado é a mesma da ética: a vida boa.'],
+    ['1-3-7', 'Compare com a República. Aristóteles recusa a comunidade de filhos e de bens.'],
+    ['1-2-1', 'Contra os sofistas, o Estado não é mera convenção.'],
+  ],
+  textoOriginal: { obra: 'Aristóteles, Política', trecho: 'Livro I, capítulos 1 e 2; livro III, capítulos 6 a 9', motivo: 'O primeiro trecho traz o “animal político”; o segundo, a classificação dos governos.' },
+  perguntasGuia: [
+    ['Em que sentido o Estado vem “antes” do indivíduo?', 388, 388],
+    ['Como Aristóteles justifica a escravidão, e onde essa justificativa falha?', 389, 390],
+    ['Por que ele confia na classe média? O argumento convence hoje?', 392, 392],
+  ],
+  revisao: [
+    ['Qual é a finalidade do Estado?', 'O bem supremo do ser humano: a vida moral e intelectual.', 388],
+    ['Que argumento liga a fala à vida política?', 'O dom da fala mostra que a natureza nos destinou à vida social.', 388],
+    ['Por que Aristóteles rejeita a comunidade de filhos?', 'Porque quem é filho de todos acaba não sendo filho de ninguém.', 391],
+    ['Quais são as três formas corretas de governo?', 'Monarquia, aristocracia e governo constitucional.', 392],
+    ['Por que ele valoriza a classe média?', 'Porque ela dá estabilidade: ricos e pobres confiam mais nela do que uns nos outros.', 392],
+    ['Qual deve ser o foco da educação?', 'A formação moral, que prepara bons cidadãos.', 394],
+  ],
+  ressalvas: 'Copleston chama a justificação da escravidão de lamentável, mas tende a tratá-la como acidente histórico (páginas 389 e 390). Muitos leitores atuais acham essa avaliação branda demais. Note também que o capítulo quase não comenta a exclusão política das mulheres. “Democracia” aqui é um termo técnico, o governo dos pobres em interesse próprio, e não o sentido moderno.',
+});
+
+Guia.resumo('1-4-7', [397, 409], `A beleza, para Aristóteles, não se confunde com o que apenas agrada: envolve ordem, simetria e precisão. A arte é imitação, mas sem o desprezo de Platão. O artista não copia uma cópia; ele mostra o que há de universal nas coisas. Por isso a poesia é mais filosófica do que a história: esta conta o que aconteceu, aquela, o que poderia acontecer.
+
+A Poética, que chegou incompleta, concentra-se na tragédia. Ela imita uma ação séria e completa, e o enredo é seu elemento mais importante. O herói ideal não é perfeito nem perverso: cai por um erro. A tragédia desperta piedade e temor e realiza a catarse dessas emoções. O que isso significa? Uns entendem purificação, outros, alívio, como na medicina. Copleston considera a segunda leitura mais provável.
+
+A exigência das famosas três unidades não está em Aristóteles: ele só pede a unidade do enredo.
+
+Uma nota final apresenta os primeiros peripatéticos, como Teofrasto, estudioso das plantas, que deram continuidade à pesquisa empírica.`);
+
+Guia.resumo('1-4-8', [410, 416], `Este balanço fecha a parte sobre os dois maiores filósofos gregos. Vale lê-lo por inteiro: são poucas páginas.
+
+Copleston propõe uma simplificação, e avisa que é uma simplificação: Platão é o filósofo do ser permanente; Aristóteles, o do vir a ser. Platão partiu dos valores morais, que não mudam, e chegou às formas. Com isso, porém, deixou um abismo entre elas e as coisas sensíveis. Aristóteles pôs a essência dentro das próprias coisas, como princípio que as leva a se realizar, e assim devolveu sentido ao mundo em mudança.
+
+A correção teve um preço. Aristóteles abandonou ideias valiosas, como a de um modelo ideal das coisas e a de uma razão divina que cuida do mundo. Os dois, conclui o autor, se completam, e quem estuda filosofia não precisa escolher um contra o outro.
+
+A síntese será tentada pelo neoplatonismo e pelos pensadores cristãos. Aqui aparece com clareza a perspectiva do autor, que vê nessa síntese cristã o melhor destino das duas filosofias.`);
+</script>
+<script>
+(function () {
+  const G = (globalThis.Guia = globalThis.Guia || {});
+  const soma = (l) => l.reduce((a, b) => a + b, 0);
+
+  function somarDias(data, n) {
+    const d = new Date(data + 'T00:00:00Z');
+    d.setUTCDate(d.getUTCDate() + n);
+    return d.toISOString().slice(0, 10);
+  }
+  function hojeLocal(d = new Date()) {
+    return [d.getFullYear(), String(d.getMonth() + 1).padStart(2, '0'), String(d.getDate()).padStart(2, '0')].join('-');
+  }
+  function capitulo(id) {
+    return G.capitulos.find((c) => c.id === id);
+  }
+  function idsDaRota(rota) {
+    if (rota === 'completa') return G.capitulos.map((c) => c.id);
+    const s = new Set(G.rotas.essencial);
+    if (rota === 'aprofundada') G.rotas.aprofundamento.forEach((id) => s.add(id));
+    return G.capitulos.filter((c) => s.has(c.id)).map((c) => c.id);
+  }
+  function lido(estado, c) {
+    return estado.lidoAte[c.id] >= c.fim;
+  }
+  // Páginas inteiras até alcançar o ritmo; uma sobra menor que 30% entra no mesmo trecho.
+  function trechoEm(c, ini, ritmo) {
+    const pp = c.palavrasPorPagina;
+    let i = ini - c.ini, palavras = 0;
+    do palavras += pp[i++]; while (i < pp.length && palavras < ritmo);
+    const resto = soma(pp.slice(i));
+    if (resto < ritmo * 0.3) { palavras += resto; i = pp.length; }
+    return { capId: c.id, ini, fim: c.ini + i - 1, palavras, ultimoDoCapitulo: i === pp.length };
+  }
+  function trechoDoCapitulo(estado, id) {
+    const c = capitulo(id);
+    if (lido(estado, c)) return null;
+    return trechoEm(c, Math.max(c.ini, (estado.lidoAte[id] || 0) + 1), estado.palavrasPorDia);
+  }
+  function proximoTrecho(estado) {
+    for (const id of idsDaRota(estado.rota)) {
+      const t = trechoDoCapitulo(estado, id);
+      if (t) return t;
+    }
+    return null;
+  }
+  function previsao(estado, hoje) {
+    let n = 0;
+    for (const id of idsDaRota(estado.rota)) {
+      const c = capitulo(id);
+      let pag = Math.max(c.ini, (estado.lidoAte[id] || 0) + 1);
+      while (pag <= c.fim) { pag = trechoEm(c, pag, estado.palavrasPorDia).fim + 1; n++; }
+    }
+    return { trechosRestantes: n, dataFim: n ? somarDias(hoje, Math.ceil((n * 7) / estado.diasPorSemana) - 1) : null };
+  }
+
+  G.plano = { idsDaRota, proximoTrecho, trechoDoCapitulo, previsao, somarDias, hojeLocal, capitulo, lido };
+  if (typeof module !== 'undefined') module.exports = G.plano;
+})();
+</script>
+<script>
+(function () {
+  const G = (globalThis.Guia = globalThis.Guia || {});
+  const INTERVALOS = [1, 3, 7, 16, 35, 90];
+  function depois(data, n) {
+    const d = new Date(data + 'T00:00:00Z');
+    d.setUTCDate(d.getUTCDate() + n);
+    return d.toISOString().slice(0, 10);
+  }
+  function novo(id, hoje) {
+    return { id, nivel: 0, proxima: depois(hoje, INTERVALOS[0]) };
+  }
+  function responder(cartao, acertou, hoje) {
+    const nivel = acertou ? Math.min(cartao.nivel + 1, INTERVALOS.length - 1) : 0;
+    return { ...cartao, nivel, proxima: depois(hoje, INTERVALOS[nivel]) };
+  }
+  function devidas(cartoes, hoje, limite = 10) {
+    return cartoes.filter((c) => c.proxima <= hoje).sort((a, b) => a.proxima.localeCompare(b.proxima)).slice(0, limite);
+  }
+  G.revisao = { INTERVALOS, novo, responder, devidas };
+  if (typeof module !== 'undefined') module.exports = G.revisao;
+})();
+</script>
+<script>
+(function () {
+  const G = (globalThis.Guia = globalThis.Guia || {});
+  const CHAVE = 'guia-copleston';
+  const RECUPERACAO = 'guia-copleston-recuperacao';
+
+  function padrao() {
+    return { versao: 1, rota: 'essencial', palavrasPorDia: 3000, diasPorSemana: 5, lidoAte: {}, notas: [], cartoes: [], sinteses: [], diasEstudados: [], ultimaCopia: null, revisoesDoDia: null, rascunhoSintese: '' };
+  }
+  const obj = (x) => x !== null && typeof x === 'object' && !Array.isArray(x);
+  const txt = (x) => typeof x === 'string';
+  const data = (x) => {
+    if (!txt(x) || !/^\d{4}-\d{2}-\d{2}$/.test(x)) return false;
+    const d = new Date(x + 'T00:00:00Z');
+    return !Number.isNaN(d.getTime()) && d.toISOString().slice(0, 10) === x;
+  };
+  const lista = (x, f) => Array.isArray(x) && x.every(f);
+  function valido(e) {
+    return obj(e) && e.versao === 1 &&
+      ['essencial', 'aprofundada', 'completa'].includes(e.rota) &&
+      Number.isFinite(e.palavrasPorDia) && e.palavrasPorDia >= 500 &&
+      Number.isInteger(e.diasPorSemana) && e.diasPorSemana >= 1 && e.diasPorSemana <= 7 &&
+      obj(e.lidoAte) && Object.values(e.lidoAte).every(Number.isInteger) &&
+      lista(e.notas, (n) => obj(n) && txt(n.id) && txt(n.capId) && data(n.data) && txt(n.texto) && lista(n.filosofos, txt) && lista(n.temas, txt) &&
+        (n.paginas === undefined || (lista(n.paginas, Number.isInteger) && n.paginas.length === 2))) &&
+      lista(e.cartoes, (c) => obj(c) && txt(c.id) && Number.isInteger(c.nivel) && c.nivel >= 0 && data(c.proxima)) &&
+      lista(e.sinteses, (s) => obj(s) && data(s.data) && txt(s.texto) && (s.notas === undefined || lista(s.notas, txt))) &&
+      lista(e.diasEstudados, data) && (e.ultimaCopia === null || data(e.ultimaCopia)) &&
+      (e.revisoesDoDia == null || (obj(e.revisoesDoDia) && data(e.revisoesDoDia.data) && Number.isInteger(e.revisoesDoDia.restam))) &&
+      (e.rascunhoSintese === undefined || txt(e.rascunhoSintese));
+  }
+
+  function criar(storage) {
+    let bloqueado = null;
+    function carregar() {
+      let bruto;
+      try {
+        bruto = storage.getItem(CHAVE);
+      } catch {
+        return { estado: padrao(), aviso: 'O navegador não permitiu ler os dados salvos. O que você fizer agora pode não ficar guardado.' };
+      }
+      if (bruto === null) return { estado: padrao(), aviso: null };
+      try {
+        const e = JSON.parse(bruto);
+        if (valido(e)) return { estado: { ...padrao(), ...e }, aviso: null };
+      } catch { /* tratado abaixo */ }
+      try {
+        const antigo = storage.getItem(RECUPERACAO);
+        storage.setItem(antigo === null || antigo === bruto ? RECUPERACAO : `${RECUPERACAO}-${Date.now()}`, bruto);
+      } catch {
+        bloqueado = 'Os dados antigos estão ilegíveis e não puderam ser guardados à parte. Para não perdê-los, nada novo será gravado.';
+        return { estado: padrao(), aviso: bloqueado, original: bruto };
+      }
+      return { estado: padrao(), aviso: 'Os dados salvos estavam ilegíveis. O original foi guardado à parte; restaure sua última cópia em Ajustes.', original: bruto };
+    }
+    function salvar(estado) {
+      if (bloqueado) return { ok: false, erro: bloqueado };
+      try {
+        storage.setItem(CHAVE, JSON.stringify(estado));
+        return { ok: true };
+      } catch {
+        return { ok: false, erro: 'Não foi possível gravar neste navegador. Baixe uma cópia em Ajustes para não perder suas anotações.' };
+      }
+    }
+    function exportar(estado) {
+      return JSON.stringify({ programa: CHAVE, ...estado }, null, 2);
+    }
+    function importar(texto) {
+      let e;
+      try { e = JSON.parse(texto); } catch { return { ok: false, erro: 'Este arquivo não é uma cópia do guia. Nada foi alterado.' }; }
+      if (!obj(e) || e.programa !== CHAVE) return { ok: false, erro: 'Este arquivo não é uma cópia do guia. Nada foi alterado.' };
+      const { programa, ...estado } = e;
+      if (!valido(estado)) return { ok: false, erro: 'A cópia está incompleta ou é de outra versão. Nada foi alterado.' };
+      return { ok: true, estado: { ...padrao(), ...estado } };
+    }
+    // Só chamar depois que a pessoa confirmar a substituição.
+    function liberar() { bloqueado = null; }
+    return { carregar, salvar, exportar, importar, liberar };
+  }
+
+  function fonte(n, capitulos) {
+    const c = capitulos.find((x) => x.id === n.capId);
+    if (!c) return '';
+    const [a, b] = n.paginas || [c.ini, c.fim];
+    return `Copleston, vol. ${c.vol}, parte ${c.parte}, cap. ${c.cap}, “${c.titulo}”, páginas ${a} a ${b} do PDF`;
+  }
+  function cadernoMarkdown(estado, capitulos) {
+    const grupos = new Map();
+    for (const n of estado.notas) {
+      if (!n.texto.trim()) continue;
+      for (const f of n.filosofos.length ? n.filosofos : ['Outras anotações']) {
+        if (!grupos.has(f)) grupos.set(f, []);
+        grupos.get(f).push(n);
+      }
+    }
+    const p = ['# Caderno de filosofia', ''];
+    for (const [f, ns] of [...grupos].sort((a, b) => a[0].localeCompare(b[0], 'pt'))) {
+      p.push(`## ${f}`, '');
+      for (const n of ns) {
+        p.push(n.texto.trim(), '', `Fonte: ${fonte(n, capitulos)}. Anotado em ${n.data}.${n.temas.length ? ` Temas: ${n.temas.join(', ')}.` : ''}`, '');
+      }
+    }
+    if (estado.sinteses.length) {
+      p.push('## Sínteses semanais', '');
+      for (const s of estado.sinteses) p.push(`### ${s.data}`, '', s.texto.trim(), '');
+    }
+    return p.join('\n');
+  }
+
+  G.armazenamento = { CHAVE, padrao, criar, cadernoMarkdown, fonte };
+  if (typeof module !== 'undefined') module.exports = G.armazenamento;
+})();
+</script>
+<script>
+// Ações do estudo diário. Cada função recebe o estado e devolve outro, sem alterar o original.
+(function () {
+  const G = (globalThis.Guia = globalThis.Guia || {});
+  const POR_DIA = 10;
+  const DIAS_SINTESE = 5;
+  const DIAS_COPIA = 14;
+
+  const lista = (t) => [...new Set(t.split(',').map((x) => x.trim()).filter(Boolean))];
+  const idNota = (capId, ini) => `${capId}@${ini}`;
+
+  const idGeral = (capId) => `${capId}@geral`;
+
+  function concluir(estado, trecho, hoje, contaDia = true) {
+    const { capId, fim } = trecho;
+    const antes = estado.lidoAte[capId];
+    const k = (G.conteudo || {})[capId];
+    const terminou = fim >= G.plano.capitulo(capId).fim;
+    const tem = new Set(estado.cartoes.map((c) => c.id));
+    const novos = terminou && k && k.revisao ? k.revisao.filter((r) => !tem.has(r.id)).map((r) => G.revisao.novo(r.id, hoje)) : [];
+    const diaNovo = contaDia && !estado.diasEstudados.includes(hoje);
+    return {
+      estado: {
+        ...estado,
+        lidoAte: { ...estado.lidoAte, [capId]: fim },
+        cartoes: [...estado.cartoes, ...novos],
+        diasEstudados: diaNovo ? [...estado.diasEstudados, hoje] : estado.diasEstudados,
+      },
+      registro: { capId, ini: trecho.ini, fim, antes, cartoes: novos.map((c) => c.id), dia: diaNovo ? hoje : null },
+    };
+  }
+  function desfazer(estado, r) {
+    const lidoAte = { ...estado.lidoAte };
+    if (r.antes === undefined) delete lidoAte[r.capId]; else lidoAte[r.capId] = r.antes;
+    return {
+      ...estado, lidoAte,
+      cartoes: estado.cartoes.filter((c) => !r.cartoes.includes(c.id)),
+      diasEstudados: estado.diasEstudados.filter((d) => d !== r.dia),
+    };
+  }
+  // As perguntas ficam guardadas com seu nível e só voltam quando o capítulo estiver lido de novo.
+  function corrigirPagina(estado, capId, pagina) {
+    const c = G.plano.capitulo(capId);
+    const lidoAte = { ...estado.lidoAte };
+    if (pagina < c.ini) delete lidoAte[capId]; else lidoAte[capId] = Math.min(pagina, c.fim);
+    return { ...estado, lidoAte };
+  }
+
+  function guardarNota(estado, { id, capId, ini, fim, texto, filosofos, temas }, hoje) {
+    const chave = id || idNota(capId, ini);
+    const campos = { texto, filosofos: lista(filosofos), temas: lista(temas) };
+    if (estado.notas.some((n) => n.id === chave)) {
+      return { ...estado, notas: estado.notas.map((n) => (n.id === chave ? { ...n, ...campos, ...(fim ? { paginas: [ini, fim] } : {}) } : n)) };
+    }
+    return { ...estado, notas: [...estado.notas, { id: chave, capId, data: hoje, paginas: [ini, fim], ...campos }] };
+  }
+
+  function pergunta(id) {
+    const k = (G.conteudo || {})[id.split('#')[0]];
+    return k && k.revisao ? k.revisao.find((r) => r.id === id) : undefined;
+  }
+  function ativos(estado, existe) {
+    const padrao = (id) => pergunta(id) && G.plano.lido(estado, G.plano.capitulo(id.split('#')[0]));
+    return estado.cartoes.filter((c) => (existe || padrao)(c.id));
+  }
+  function restam(estado, hoje) {
+    const r = estado.revisoesDoDia;
+    return r && r.data === hoje ? r.restam : POR_DIA;
+  }
+  function revisoesDeHoje(estado, hoje, existe) {
+    return G.revisao.devidas(ativos(estado, existe), hoje, Math.max(0, restam(estado, hoje)));
+  }
+  function vencidas(estado, hoje, existe) {
+    return G.revisao.devidas(ativos(estado, existe), hoje, Infinity).length;
+  }
+  function responder(estado, id, acertou, hoje) {
+    return {
+      ...estado,
+      cartoes: estado.cartoes.map((c) => (c.id === id ? G.revisao.responder(c, acertou, hoje) : c)),
+      revisoesDoDia: { data: hoje, restam: restam(estado, hoje) - 1 },
+    };
+  }
+  const maisRevisoes = (estado, hoje) => ({ ...estado, revisoesDoDia: { data: hoje, restam: POR_DIA } });
+
+  const ultimaSintese = (estado) => estado.sinteses.reduce((m, s) => (s.data > m ? s.data : m), '');
+  // Anotações que ainda não entraram em nenhuma síntese.
+  function notasDoPeriodo(estado) {
+    const usadas = new Set(estado.sinteses.flatMap((s) => s.notas || []));
+    const antigas = estado.sinteses.filter((s) => !s.notas).reduce((m, s) => (s.data > m ? s.data : m), '');
+    return estado.notas.filter((n) => n.texto.trim() && !usadas.has(n.id) && n.data > antigas);
+  }
+  const pedeSintese = (estado) => estado.diasEstudados.filter((d) => d > ultimaSintese(estado)).length >= DIAS_SINTESE;
+  const guardarSintese = (estado, texto, hoje) => ({ ...estado, sinteses: [...estado.sinteses, { data: hoje, texto, notas: notasDoPeriodo(estado).map((n) => n.id) }], rascunhoSintese: '' });
+
+  function lembrarCopia(estado, hoje) {
+    const datas = [...estado.diasEstudados, ...estado.notas.map((n) => n.data), ...estado.sinteses.map((s) => s.data)].sort();
+    if (!datas.length) return false;
+    return G.plano.somarDias(estado.ultimaCopia || datas[0], DIAS_COPIA) < hoje;
+  }
+
+  // Une duas cópias (computador e celular) sem descartar o que foi feito em nenhuma.
+  function juntar(aqui, copia) {
+    if (!aqui.notas.length && !aqui.diasEstudados.length && !Object.keys(aqui.lidoAte).length) return copia;
+    const uniao = (a, b) => [...new Set([...a, ...b])];
+    const lidoAte = { ...aqui.lidoAte };
+    for (const [id, p] of Object.entries(copia.lidoAte)) lidoAte[id] = Math.max(p, lidoAte[id] || 0);
+    const notas = new Map(aqui.notas.map((n) => [n.id, n]));
+    for (const n of copia.notas) {
+      const m = notas.get(n.id);
+      if (!m) { notas.set(n.id, n); continue; }
+      const texto = m.texto.includes(n.texto) ? m.texto : n.texto.includes(m.texto) ? n.texto : `${m.texto}\n\n${n.texto}`;
+      notas.set(n.id, { ...m, texto, filosofos: uniao(m.filosofos, n.filosofos), temas: uniao(m.temas, n.temas) });
+    }
+    // Em perguntas repetidas, vale a resposta mais recente.
+    const respondida = (c) => G.plano.somarDias(c.proxima, -(G.revisao.INTERVALOS[c.nivel] || 0));
+    const cartoes = new Map(aqui.cartoes.map((c) => [c.id, c]));
+    for (const c of copia.cartoes) if (!cartoes.has(c.id) || respondida(c) > respondida(cartoes.get(c.id))) cartoes.set(c.id, c);
+    const sinteses = new Map([...aqui.sinteses, ...copia.sinteses].map((s) => [`${s.data} ${s.texto}`, s]));
+    return {
+      ...aqui, lidoAte, notas: [...notas.values()], cartoes: [...cartoes.values()],
+      sinteses: [...sinteses.values()].sort((a, b) => a.data.localeCompare(b.data)),
+      diasEstudados: uniao(aqui.diasEstudados, copia.diasEstudados).sort(),
+      rascunhoSintese: aqui.rascunhoSintese || copia.rascunhoSintese || '',
+    };
+  }
+
+  // Capítulos fora da rota que ficam entre o capítulo dado e o anterior da rota.
+  function pulados(rota, capId) {
+    const ids = new Set(G.plano.idsDaRota(rota));
+    const i = G.capitulos.findIndex((c) => c.id === capId);
+    let j = i;
+    while (j > 0 && !ids.has(G.capitulos[j - 1].id)) j--;
+    return G.capitulos.slice(j, i);
+  }
+
+  G.estudo = { idNota, idGeral, concluir, desfazer, corrigirPagina, ativos, guardarNota, pergunta, revisoesDeHoje, vencidas, responder, maisRevisoes, ultimaSintese, pedeSintese, guardarSintese, lembrarCopia, notasDoPeriodo, juntar, pulados };
+  if (typeof module !== 'undefined') module.exports = G.estudo;
+})();
+</script>
+<script>
+// Telas: recebem o estado e devolvem HTML. Todo texto variável passa por escapar().
+(function () {
+  const G = (globalThis.Guia = globalThis.Guia || {});
+  const ROMANOS = ['', 'I', 'II', 'III', 'IV', 'V'];
+  const PALAVRAS_POR_MINUTO = 150;
+  const RITMOS = [1500, 3000, 4500, 6000];
+  const NOMES_ROTA = { essencial: 'Essencial', aprofundada: 'Essencial com aprofundamentos', completa: 'Obra completa' };
+
+  const escapar = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  const x = escapar;
+  const num = (n) => Math.round(n).toLocaleString('pt-BR');
+  const plural = (n, um, varios) => `${num(n)} ${n === 1 ? um : varios}`;
+  const minutos = (palavras) => Math.max(5, Math.round(palavras / PALAVRAS_POR_MINUTO / 5) * 5);
+  const paginas = (a, b) => (a === b ? `página ${a}` : `páginas ${a} a ${b}`);
+  const dataLonga = (d) => new Date(d + 'T12:00:00').toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', year: 'numeric' });
+  const mesAno = (d) => new Date(d + 'T12:00:00').toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' });
+  const paragrafos = (t) => t.trim().split(/\n\s*\n/).map((p) => `<p>${x(p.trim())}</p>`).join('');
+  const simples = (t) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  const soma = (l) => l.reduce((a, b) => a + b, 0);
+
+  function linkPdf(vol, pagina) {
+    return `${encodeURIComponent(G.volumes.find((v) => v.num === vol).arquivo)}#page=${pagina}`;
+  }
+  // No celular os PDFs não acompanham o guia: em vez do link, só a indicação da página.
+  const abrePdf = (vol, pagina, texto, classe = '') => (G.celular ? `<span>${x(texto)}</span>` : `<a class="${classe}" href="${linkPdf(vol, pagina)}" target="_blank" rel="noopener">${x(texto)}</a>`);
+  const botaoLivro = (vol, ini, fim, classe) => (G.celular ? `<strong class="onde-ler">${maiuscula(paginas(ini, fim))} do PDF, volume ${ROMANOS[vol]}</strong>` : abrePdf(vol, ini, `Abrir o livro na página ${ini}`, classe));
+  const rotuloPagina = (m) => (m.paginaFim ? paginas(m.pagina, m.paginaFim) : paginas(m.pagina, m.pagina));
+  const maiuscula = (s) => s[0].toUpperCase() + s.slice(1);
+  const lugar = (c) => `Volume ${ROMANOS[c.vol]}, parte ${c.parte}, capítulo ${c.cap}`;
+  const conteudo = (id) => (G.conteudo || {})[id];
+  const linkCap = (c, texto) => `<a href="#capitulo/${c.id}">${x(texto || c.titulo)}</a>`;
+
+  function progresso(estado) {
+    const ids = G.plano.idsDaRota(estado.rota);
+    return { total: ids.length, lidos: ids.filter((id) => G.plano.lido(estado, G.plano.capitulo(id))).length };
+  }
+
+  // O corte do livro: cada capítulo é uma fatia, com largura proporcional ao texto.
+  function corte(estado, { vol, atual } = {}) {
+    const rota = new Set(G.plano.idsDaRota(estado.rota));
+    const blocos = G.volumes.filter((v) => !vol || v.num === vol).map((v) => {
+      const caps = G.capitulos.filter((c) => c.vol === v.num);
+      const fatias = caps.map((c) => {
+        const ate = estado.lidoAte[c.id] || 0;
+        const pct = Math.round((100 * Math.min(Math.max(0, ate - c.ini + 1), c.fim - c.ini + 1)) / (c.fim - c.ini + 1));
+        const classe = `fatia${rota.has(c.id) ? ' na-rota' : ''}${pct === 100 ? ' lida' : ''}`;
+        const meio = pct > 0 && pct < 100 ? ` style="flex-grow:${soma(c.palavrasPorPagina)};--lido:${pct}%"` : ` style="flex-grow:${soma(c.palavrasPorPagina)}"`;
+        return `<i class="${classe}${pct > 0 && pct < 100 ? ' parcial' : ''}"${meio}>${c.id === atual ? '<b class="fita"></b>' : ''}</i>`;
+      }).join('');
+      const peso = soma(caps.map((c) => soma(c.palavrasPorPagina)));
+      return `<div class="tomo" style="flex-grow:${peso}"><div class="folhas">${fatias}</div>${vol ? '' : `<span class="tomo-nome">${ROMANOS[v.num]}</span>`}</div>`;
+    }).join('');
+    return `<div class="corte${vol ? ' corte-baixo' : ''}" aria-hidden="true">${blocos}</div>`;
+  }
+
+  function filosofosDoCapitulo(capId) {
+    return (G.mapa || []).filter((f) => f.capIds.includes(capId)).map((f) => f.nome);
+  }
+  function camposNota({ id: dado, capId, ini, fim, nota, rotulo }) {
+    const id = dado || (nota ? nota.id : G.estudo.idNota(capId, ini));
+    const n = nota || { texto: '', filosofos: filosofosDoCapitulo(capId), temas: [] };
+    const d = `n-${id.replace(/[^\w-]/g, '_')}`;
+    return `<div class="nota-campos" data-nota="${x(id)}" data-cap="${x(capId)}" data-ini="${ini}" data-fim="${fim}">
+      <label for="${d}-t">${x(rotulo)}</label>
+      <textarea id="${d}-t" data-campo="texto" rows="6">${x(n.texto)}</textarea>
+      <div class="dupla">
+        <div><label for="${d}-f">Filósofos</label><input id="${d}-f" data-campo="filosofos" list="lista-filosofos" value="${x(n.filosofos.join(', '))}" autocomplete="off"></div>
+        <div><label for="${d}-m">Temas</label><input id="${d}-m" data-campo="temas" value="${x(n.temas.join(', '))}" placeholder="ser, mudança" autocomplete="off"></div>
+      </div>
+      <p class="ajuda" data-situacao>Fica guardado enquanto você digita. Separe nomes e temas com vírgulas.</p>
+    </div>`;
+  }
+  const notaDe = (estado, capId, ini) => estado.notas.find((n) => n.id === G.estudo.idNota(capId, ini));
+
+  function perguntasDoTrecho(c, trecho) {
+    const k = conteudo(c.id);
+    const l = k && k.perguntasGuia ? k.perguntasGuia.filter((p) => p.ini <= trecho.fim && p.fim >= trecho.ini).map((p) => p.texto) : [];
+    return l.length ? l : ['Que problema o autor discute nestas páginas, e que resposta ele apresenta?'];
+  }
+  function leitura(estado, trecho) {
+    const c = G.plano.capitulo(trecho.capId);
+    return `<div class="pergunta-guia"><h3>Leia procurando responder</h3>${perguntasDoTrecho(c, trecho).map((p) => `<p>${x(p)}</p>`).join('')}</div>
+      ${camposNota({ capId: c.id, ini: trecho.ini, fim: trecho.fim, nota: notaDe(estado, c.id, trecho.ini), rotulo: 'O que você entendeu, com suas palavras' })}
+      <button class="principal" data-acao="concluir" data-cap="${c.id}">Concluir leitura</button>`;
+  }
+  function concluida(estado, r) {
+    const c = G.plano.capitulo(r.capId);
+    const acabou = r.fim >= c.fim;
+    const perguntas = r.cartoes.length ? ` As ${r.cartoes.length} perguntas de revisão dele começam amanhã.` : '';
+    return `<section class="concluida" aria-labelledby="t-concluida">
+      <h2 id="t-concluida" tabindex="-1" data-foco>Leitura concluída</h2>
+      <p>${acabou ? `Você terminou “${x(c.titulo)}”.${perguntas}` : `Você leu até a página ${r.fim} de “${x(c.titulo)}”.`}</p>
+      ${camposNota({ capId: c.id, ini: r.ini, fim: r.fim, nota: notaDe(estado, c.id, r.ini), rotulo: 'Sua anotação sobre esta leitura' })}
+      <button data-acao="desfazer">Desfazer conclusão</button>
+    </section>`;
+  }
+
+  function blocoRevisao(estado, ui, hoje) {
+    const fila = G.estudo.revisoesDeHoje(estado, hoje);
+    const total = G.estudo.vencidas(estado, hoje);
+    if (!fila.length) {
+      if (total) return `<p>As perguntas de hoje acabaram. Ainda há ${plural(total, 'pergunta', 'perguntas')}, sem pressa.</p><button data-acao="mais-revisoes">Responder mais algumas</button>`;
+      const prox = G.estudo.ativos(estado).map((c) => c.proxima).sort()[0];
+      return `<p>${prox ? `Nada para revisar hoje. A próxima revisão será em ${dataLonga(prox)}.` : 'As perguntas aparecem aqui no dia seguinte ao término de um capítulo com guia.'}</p>`;
+    }
+    const r = G.estudo.pergunta(fila[0].id);
+    const c = G.plano.capitulo(r.id.split('#')[0]);
+    const aberta = ui.respostaVisivel === r.id;
+    return `<p class="ajuda">${fila.length === 1 ? 'Última pergunta de hoje' : `${fila.length} perguntas para hoje`}. Capítulo: ${x(c.titulo)}.</p>
+      <p class="cartao-pergunta" tabindex="-1" data-foco-revisao>${x(r.pergunta)}</p>
+      ${aberta ? `<div class="cartao-resposta" tabindex="-1"><p>${x(r.resposta)}</p><p>${abrePdf(c.vol, r.pagina, `Conferir: ${rotuloPagina(r)}${G.celular ? ` do volume ${ROMANOS[c.vol]}` : ''}`)}</p></div>
+        <div class="acoes"><button data-acao="responder" data-id="${r.id}" data-acertou="1">Eu sabia</button><button data-acao="responder" data-id="${r.id}">Ainda não sabia</button></div>`
+    : `<button data-acao="mostrar-resposta" data-id="${r.id}">Mostrar resposta</button>`}`;
+  }
+  function blocoSintese(estado) {
+    const notas = G.estudo.notasDoPeriodo(estado);
+    return `<section class="sintese"><h2>Hora de juntar as ideias</h2>
+      <p>Você estudou cinco dias desde a última síntese. Escreva um parágrafo: qual foi o problema principal, quem discordou de quem, e o que ainda não ficou claro?</p>
+      ${notas.length ? `<details><summary>Rever as anotações do período (${notas.length})</summary>${notas.map((n) => `<blockquote><p class="ajuda">${x(G.plano.capitulo(n.capId)?.titulo || '')}</p>${paragrafos(n.texto)}</blockquote>`).join('')}</details>` : ''}
+      <label for="sintese">Síntese da semana</label>
+      <textarea id="sintese" data-rascunho rows="7">${x(estado.rascunhoSintese || '')}</textarea>
+      <button data-acao="guardar-sintese">Guardar síntese</button></section>`;
+  }
+  function blocoPulados(estado, c) {
+    const l = G.estudo.pulados(estado.rota, c.id);
+    if (!l.length) return '';
+    return `<section class="pulados"><h2>Entre a leitura anterior e esta</h2>
+      <p>${l.length === 1 ? 'Um capítulo ficou' : `${l.length} capítulos ficaram`} fora da sua rota. ${l.length === 1 ? 'O resumo mantém' : 'Os resumos mantêm'} o fio da história.</p>
+      ${l.map((p) => { const k = conteudo(p.id); return `<details><summary>${x(p.titulo)}</summary>${k ? (k.texto ? paragrafos(k.texto) : `<p>${x(k.ideiaCentral)}</p>`) : '<p>Resumo em preparação.</p>'}<p>${linkCap(p, 'Abrir a página do capítulo')}</p></details>`; }).join('')}</section>`;
+  }
+
+  function hoje(estado, ui, dia) {
+    const trecho = G.plano.proximoTrecho(estado);
+    const p = progresso(estado);
+    const prev = G.plano.previsao(estado, dia);
+    const c = trecho && G.plano.capitulo(trecho.capId);
+    const resumoRota = `${plural(p.lidos, 'capítulo lido', 'capítulos lidos')} de ${p.total} da rota ${NOMES_ROTA[estado.rota].toLowerCase()}`;
+    const jaLeu = estado.diasEstudados.includes(dia);
+    let corpo;
+    if (!trecho) {
+      corpo = `<h1 tabindex="-1">Você concluiu a rota ${x(NOMES_ROTA[estado.rota].toLowerCase())}</h1><p>Continue com as revisões, releia seu caderno ou escolha uma rota mais longa em <a href="#ajustes">Ajustes</a>. O que você já leu continua contando.</p>`;
+    } else {
+      const k = conteudo(c.id);
+      const comeco = trecho.ini === c.ini;
+      corpo = `<article class="trecho">
+        ${ui.concluido ? '<p class="proximo">Se quiser continuar, este é o próximo trecho. Senão, ele espera por você.</p>' : jaLeu ? '<p class="proximo">Você já leu hoje. Se quiser continuar, este é o próximo trecho. Para anotar algo que já leu, abra o capítulo em <a href="#obra">Obra</a>.</p>' : ''}
+        <h1 tabindex="-1">${x(c.titulo)}</h1>
+        <p class="lugar">${lugar(c)}. ${G.celular ? `Cerca de ${minutos(trecho.palavras)} minutos.` : `${comeco ? 'Leia' : 'Continue nas'} ${comeco && trecho.ini !== trecho.fim ? 'as ' : comeco ? 'a ' : ''}${paginas(trecho.ini, trecho.fim)} do PDF, cerca de ${minutos(trecho.palavras)} minutos.`}</p>
+        <p class="botoes">${botaoLivro(c.vol, trecho.ini, trecho.fim, 'botao principal')} ${linkCap(c, k ? (k.tipo === 'guia' ? 'Ver o guia do capítulo' : 'Ver o resumo do capítulo') : 'Ver a página do capítulo')}</p>
+        ${comeco && k && k.contexto ? `<div class="contexto"><h3>Antes de começar</h3><p>${x(k.contexto)}</p></div>` : ''}
+        ${!k ? '<p class="ajuda">Guia em preparação. Você pode ler, anotar e concluir normalmente.</p>' : ''}
+        ${leitura(estado, trecho)}
+      </article>${comeco ? blocoPulados(estado, c) : ''}`;
+      corpo = corpo.replace('Continue nas página ', 'Continue na página ');
+    }
+    return `<div class="topo-corte">${corte(estado, { atual: c && c.id })}
+        <p class="legenda-corte">${resumoRota}. <a href="#obra">Ver a obra</a></p></div>
+      ${ui.mensagem ? `<p role="status" class="situacao-ajustes">${x(ui.mensagem)}</p>` : ''}
+      ${G.estudo.lembrarCopia(estado, dia) ? '<p class="aviso">Faz mais de 14 dias que suas anotações não têm uma cópia nova. <button data-acao="baixar-copia">Baixar cópia agora</button></p>' : ''}
+      <div class="colunas"><div>${ui.concluido ? concluida(estado, ui.concluido) : ''}${G.estudo.pedeSintese(estado) ? blocoSintese(estado) : ''}${corpo}</div>
+      <aside><section id="revisao"><h2>Revisão</h2>${blocoRevisao(estado, ui, dia)}</section>
+      ${prev.dataFim ? `<section><h2>Ritmo</h2><p>Faltam ${plural(prev.trechosRestantes, 'leitura', 'leituras')}. Com ${plural(estado.diasPorSemana, 'dia', 'dias')} por semana, você termina por volta de ${mesAno(prev.dataFim)}.</p><p>Se parar por uns dias, a data se ajusta e a leitura continua de onde ficou. <a href="#ajustes">Mudar o ritmo</a></p></section>` : ''}</aside></div>`;
+  }
+
+  function situacao(estado, c) {
+    if (G.plano.lido(estado, c)) return 'Lido';
+    const ate = estado.lidoAte[c.id];
+    return ate ? `Lido até a página ${ate}` : '';
+  }
+  function obra(estado) {
+    const rota = new Set(G.plano.idsDaRota(estado.rota));
+    const atual = G.plano.proximoTrecho(estado);
+    const volAtual = atual ? G.plano.capitulo(atual.capId).vol : 1;
+    return `<h1 tabindex="-1">Obra</h1><p>Os ${G.capitulos.length} capítulos dos cinco volumes. Os que fazem parte da sua rota estão em negrito; os outros têm um resumo ou podem ser lidos à parte.</p>
+      ${G.volumes.map((v) => {
+    const caps = G.capitulos.filter((c) => c.vol === v.num);
+    const partes = [...new Set(caps.map((c) => c.parte))];
+    const naRota = caps.filter((c) => rota.has(c.id));
+    return `<details class="volume"${v.num === volAtual ? ' open' : ''}><summary><h2>Volume ${ROMANOS[v.num]}: ${x(v.titulo)}</h2><span>${naRota.filter((c) => G.plano.lido(estado, c)).length} de ${naRota.length} da rota</span></summary>
+        ${corte(estado, { vol: v.num, atual: atual && atual.capId })}
+        ${partes.map((p) => { const l = caps.filter((c) => c.parte === p); return `<h3>${x(l[0].parteTitulo ? `Parte ${p}: ${l[0].parteTitulo}` : `Parte ${p}`)}</h3><ol class="capitulos">${l.map((c) => { const k = conteudo(c.id); return `<li value="${c.cap}" class="${rota.has(c.id) ? 'na-rota' : ''}">${linkCap(c)} <span class="ajuda">${[k ? (k.tipo === 'guia' ? 'Guia' : 'Resumo') : 'Guia em preparação', situacao(estado, c)].filter(Boolean).join('. ')}.</span></li>`; }).join('')}</ol>`; }).join('')}</details>`;
+  }).join('')}`;
+  }
+
+  function jaLido(estado, c, ate) {
+    const id = G.estudo.idGeral(c.id);
+    const nota = estado.notas.find((n) => n.id === id);
+    return `<section class="leitura-capitulo"><h2>O que você já leu</h2>
+      ${camposNota({ id, capId: c.id, ini: c.ini, fim: ate, nota, rotulo: 'Anotação geral sobre o capítulo' })}
+      <label for="ultima-pagina">Última página lida</label>
+      <div class="corrigir"><input id="ultima-pagina" type="number" min="${c.ini - 1}" max="${c.fim}" value="${ate}"><button data-acao="corrigir-pagina" data-cap="${c.id}">Corrigir página</button><button data-acao="desmarcar" data-cap="${c.id}">Marcar como não lido</button></div>
+      <p class="ajuda">Use se concluiu por engano. Suas anotações e o histórico de revisão são mantidos.</p></section>`;
+  }
+  function capitulo(estado, ui, dia, id) {
+    const c = G.plano.capitulo(id);
+    if (!c) return '<h1 tabindex="-1">Capítulo não encontrado</h1><p>Escolha um capítulo em <a href="#obra">Obra</a>.</p>';
+    const k = conteudo(id);
+    const i = G.capitulos.indexOf(c);
+    const t = G.plano.trechoDoCapitulo(estado, id);
+    const ate = estado.lidoAte[id];
+    const concluidaAqui = ui.concluido && ui.concluido.capId === id ? ui.concluido : null;
+    // Notas que já têm um campo aberto nesta página não se repetem na lista.
+    const noAlto = [t && G.estudo.idNota(id, t.ini), concluidaAqui && G.estudo.idNota(id, concluidaAqui.ini), ate && G.estudo.idGeral(id)];
+    const notas = estado.notas.filter((n) => n.capId === id && n.texto.trim() && !noAlto.includes(n.id));
+    let corpo = '<p>Guia em preparação. Você já pode ler o capítulo, anotar e marcar a leitura.</p>';
+    if (k && k.tipo === 'resumo') corpo = `<h2>Resumo</h2>${paragrafos(k.texto)}<p class="ajuda">Escrito a partir da leitura das ${paginas(...k.paginas)} do PDF.</p>`;
+    if (k && k.tipo === 'guia') {
+      corpo = `<h2>Contexto</h2><p>${x(k.contexto)}</p><h2>Ideia central</h2><p>${x(k.ideiaCentral)}</p>
+        <h2>Termos</h2><dl class="termos">${k.termos.map((m) => `<dt>${x(m.termo)}</dt><dd>${x(m.definicao)} ${abrePdf(c.vol, m.pagina, maiuscula(rotuloPagina(m)))}</dd>`).join('')}</dl>
+        <h2>Perguntas para orientar a leitura</h2><ul>${k.perguntasGuia.map((p) => `<li>${x(p.texto)}</li>`).join('')}</ul>
+        <h2>Ligações com outros capítulos</h2><ul>${k.ligacoes.map((l) => { const d = G.plano.capitulo(l.capId); return `<li>${linkCap(d)}: ${x(l.texto)}</li>`; }).join('')}</ul>
+        <h2>Texto original para experimentar</h2><p><strong>${x(k.textoOriginal.obra)}.</strong> ${x(k.textoOriginal.trecho)}. ${x(k.textoOriginal.motivo)}</p>
+        ${k.ressalvas ? `<div class="ressalva"><h2>Atenção à perspectiva</h2><p>${x(k.ressalvas)}</p></div>` : ''}`;
+    }
+    const vizinho = (v, rotulo) => (v ? `<p>${rotulo}: ${linkCap(v)}</p>` : '');
+    return `<article class="pagina-capitulo"><h1 tabindex="-1">${x(c.titulo)}</h1>
+      <p class="lugar">${lugar(c)}. ${G.celular ? '' : `${maiuscula(paginas(c.ini, c.fim))} do PDF. `}${situacao(estado, c)}</p>
+      <p class="botoes">${botaoLivro(c.vol, c.ini, c.fim, 'botao')}</p>
+      ${corpo}
+      ${concluidaAqui ? concluida(estado, concluidaAqui) : ''}
+      ${t ? `<section class="leitura-capitulo"><h2>Ler ${paginas(t.ini, t.fim)}</h2>${leitura(estado, t)} <button data-acao="ler-tudo" data-cap="${id}">Já li o capítulo inteiro</button></section>` : ''}
+      ${ate ? jaLido(estado, c, ate) : ''}
+      ${notas.length ? `<h2>Suas anotações</h2>${notas.map((n) => cartaoNota(n, ui)).join('')}` : ''}
+      <nav class="vizinhos" aria-label="Capítulos vizinhos">${vizinho(G.capitulos[i - 1], 'Anterior')}${vizinho(G.capitulos[i + 1], 'Seguinte')}</nav></article>`;
+  }
+
+  function cartaoNota(n, ui) {
+    const c = G.plano.capitulo(n.capId);
+    const [a, b] = n.paginas || (c ? [c.ini, c.fim] : [0, 0]);
+    if (ui.editando === n.id) return `<article class="nota">${camposNota({ capId: n.capId, ini: a, fim: b, nota: n, rotulo: 'Editar anotação' })}<button data-acao="fechar-edicao">Pronto</button></article>`;
+    return `<article class="nota">${paragrafos(n.texto)}<p class="ajuda">${c ? `${linkCap(c)}, ${abrePdf(c.vol, a, paginas(a, b))}. ` : ''}${dataLonga(n.data)}. ${x([...n.filosofos, ...n.temas].join(', '))}</p>
+      <div class="acoes"><button data-acao="editar-nota" data-id="${x(n.id)}">Editar</button><button data-acao="excluir-nota" data-id="${x(n.id)}">Excluir</button></div></article>`;
+  }
+  function notasFiltradas(estado, ui) {
+    const b = simples(ui.busca || '').trim();
+    return estado.notas.filter((n) => n.id === ui.editando || (n.texto.trim() &&
+      (!ui.filosofo || n.filosofos.includes(ui.filosofo)) && (!ui.tema || n.temas.includes(ui.tema)) &&
+      (!b || simples([n.texto, ...n.filosofos, ...n.temas, G.plano.capitulo(n.capId)?.titulo || ''].join(' ')).includes(b))))
+      .sort((p, q) => q.data.localeCompare(p.data));
+  }
+  function listaNotas(estado, ui) {
+    const l = notasFiltradas(estado, ui);
+    if (l.length) return l.map((n) => cartaoNota(n, ui)).join('');
+    return estado.notas.some((n) => n.texto.trim()) ? '<p>Nenhuma anotação corresponde à busca. Tente outra palavra ou retire os filtros.</p>'
+      : '<p>Suas anotações aparecem aqui assim que você escrever a primeira em <a href="#hoje">Hoje</a>.</p>';
+  }
+  function caderno(estado, ui) {
+    const valores = (campo) => [...new Set(estado.notas.filter((n) => n.texto.trim()).flatMap((n) => n[campo]))].sort((a, b) => a.localeCompare(b, 'pt'));
+    const seletor = (id, rotulo, campo, atual) => `<div><label for="${id}">${rotulo}</label><select id="${id}" data-filtro="${id}"><option value="">Todos</option>${valores(campo).map((v) => `<option${v === atual ? ' selected' : ''}>${x(v)}</option>`).join('')}</select></div>`;
+    return `<h1 tabindex="-1">Caderno</h1>
+      <div class="filtros"><div><label for="busca">Buscar nas anotações</label><input id="busca" type="search" data-filtro="busca" value="${x(ui.busca || '')}"></div>${seletor('filosofo', 'Filósofo', 'filosofos', ui.filosofo)}${seletor('tema', 'Tema', 'temas', ui.tema)}</div>
+      <p><button data-acao="exportar-caderno">Exportar caderno em texto</button></p>
+      <div id="lista-notas">${listaNotas(estado, ui)}</div>
+      ${estado.sinteses.length ? `<h2>Sínteses semanais</h2>${[...estado.sinteses].reverse().map((s) => `<article class="nota">${paragrafos(s.texto)}<p class="ajuda">${dataLonga(s.data)}</p></article>`).join('')}` : ''}`;
+  }
+
+  function mapa(estado, ui, dia, id) {
+    const F = G.mapa;
+    const por = new Map(F.map((f) => [f.id, f]));
+    const s = por.get(id);
+    const [de, ate] = [-640, -310];
+    const pos = (a) => (100 * (a - de)) / (ate - de);
+    const criticos = s ? F.filter((f) => f.critica.includes(s.id)) : [];
+    const influenciados = s ? F.filter((f) => f.influenciadoPor.includes(s.id)) : [];
+    const relacao = (f) => {
+      if (!s || f === s) return '';
+      return [s.influenciadoPor.includes(f.id) && `influenciou ${s.nome}`, influenciados.includes(f) && `influenciado por ${s.nome}`, criticos.includes(f) && `criticou ${s.nome}`, s.critica.includes(f.id) && `criticado por ${s.nome}`].filter(Boolean).join('; ');
+    };
+    const nomes = (l) => (l.length ? l.map((f) => `<a href="#mapa/${f.id}">${x(f.nome)}</a>`).join(', ') : 'ninguém registrado neste mapa');
+    const marcas = [600, 500, 400];
+    const anos = (f) => `${f.aproximado ? 'cerca de ' : ''}${-f.nasc} a ${-f.morte} a.C.`;
+    return `<h1 tabindex="-1">Mapa</h1><p>Quem viveu quando e quem respondeu a quem. Escolha um nome para ver as relações. Por enquanto, o mapa vai dos primeiros filósofos a Aristóteles; as datas são as tradicionais, quase todas aproximadas.</p>
+      <div class="mapa-colunas"><div class="linha-tempo"><div class="eixo" aria-hidden="true"><span></span><div>${marcas.map((m) => `<span style="left:${pos(-m)}%">${m} a.C.</span>`).join('')}</div></div>
+      <ul>${F.map((f) => { const r = relacao(f); return `<li class="${f === s ? 'escolhido' : r ? 'relacionado' : s ? 'apagado' : ''}"><a href="#mapa/${f.id}"${f === s ? ' aria-current="true"' : ''}>${x(f.nome)}</a><div class="trilho"><span class="vida" style="left:${pos(f.nasc)}%;width:${pos(f.morte) - pos(f.nasc)}%"></span></div>${r ? `<small>${x(r)}</small>` : ''}</li>`; }).join('')}</ul></div>
+      ${s ? `<section class="ficha"><h2 tabindex="-1" data-foco-ficha>${x(s.nome)}</h2><p>${anos(s)}</p><dl><dt>Recebeu influência de</dt><dd>${nomes(s.influenciadoPor.map((i) => por.get(i)))}</dd><dt>Influenciou</dt><dd>${nomes(influenciados)}</dd><dt>Criticou</dt><dd>${nomes(s.critica.map((i) => por.get(i)))}</dd><dt>Foi criticado por</dt><dd>${nomes(criticos)}</dd></dl>
+        <h3>Onde ler</h3><ul>${s.capIds.map((i) => { const c = G.plano.capitulo(i); const st = situacao(estado, c); return `<li>${linkCap(c)}${st ? ` <span class="ajuda">${st}</span>` : ''}</li>`; }).join('')}</ul></section>` : ''}</div>`;
+  }
+
+  function ajustes(estado, ui, dia) {
+    const opcao = (r, desc) => { const e = { ...estado, rota: r }; const p = G.plano.previsao(e, dia); return `<label class="opcao"><input type="radio" name="rota" value="${r}"${estado.rota === r ? ' checked' : ''}><span><strong>${NOMES_ROTA[r]}</strong><br>${desc} ${G.plano.idsDaRota(r).length} capítulos. ${p.dataFim ? `Término por volta de ${mesAno(p.dataFim)}.` : 'Concluída.'}</span></label>`; };
+    const ritmos = [...new Set([...RITMOS, estado.palavrasPorDia])].sort((a, b) => a - b);
+    return `<h1 tabindex="-1">Ajustes</h1>
+      <p role="status" class="situacao-ajustes">${x(ui.mensagem || '')}</p>
+      <fieldset><legend>Rota</legend>${opcao('essencial', 'Os capítulos que sustentam o curso, com resumo dos demais.')}${opcao('aprofundada', 'Acrescenta capítulos ligados diretamente aos essenciais.')}${opcao('completa', 'Os cinco volumes, na ordem.')}<p class="ajuda">Você pode trocar quando quiser. O que já leu continua lido.</p></fieldset>
+      <fieldset><legend>Ritmo</legend><div class="dupla"><div><label for="ritmo">Leitura por dia</label><select id="ritmo" data-ajuste="palavrasPorDia">${ritmos.map((r) => `<option value="${r}"${r === estado.palavrasPorDia ? ' selected' : ''}>cerca de ${minutos(r)} minutos (${num(r)} palavras)</option>`).join('')}</select></div>
+      <div><label for="dias">Dias por semana</label><select id="dias" data-ajuste="diasPorSemana">${[1, 2, 3, 4, 5, 6, 7].map((d) => `<option${d === estado.diasPorSemana ? ' selected' : ''}>${d}</option>`).join('')}</select></div></div>
+      <p class="ajuda">Reserve mais uns 10 minutos para anotar e revisar.</p></fieldset>
+      <fieldset><legend>Cópia de segurança</legend><p>Progresso e anotações ficam só neste navegador, neste ${G.celular ? 'celular' : 'computador'}. Se você limpar os dados do navegador, eles se perdem. ${estado.ultimaCopia ? `Última cópia: ${dataLonga(estado.ultimaCopia)}.` : 'Você ainda não baixou nenhuma cópia.'}</p>
+      <p class="acoes"><button data-acao="baixar-copia">Baixar cópia</button></p>
+      ${ui.copia ? `<div class="concluida"><h2>O que fazer com esta cópia?</h2><p>Ela tem ${plural(ui.copia.notas.length, 'anotação', 'anotações')} e ${plural(ui.copia.diasEstudados.length, 'dia de estudo', 'dias de estudo')}. Juntar mantém o que está aqui e acrescenta o que está na cópia. Substituir apaga o que está aqui.</p>
+      <div class="acoes"><button class="principal" data-acao="juntar-copia">Juntar</button><button data-acao="substituir-copia">Substituir</button><button data-acao="cancelar-copia">Cancelar</button></div></div>`
+    : `<label for="restaurar">Usar uma cópia</label><input id="restaurar" type="file" accept=".json,application/json,text/plain" data-restaurar><p class="ajuda">Serve para recuperar seus dados ou para levar o estudo ${G.celular ? 'do computador para o celular' : 'do celular para o computador'}. Depois de escolher o arquivo, você decide se quer juntar ou substituir.</p>`}</fieldset>
+      <p><a href="#sobre">Sobre a obra e este guia</a></p>`;
+  }
+
+  function sobre() {
+    return `<h1 tabindex="-1">Sobre a obra</h1><div class="texto">
+      <p>Frederick Copleston foi um padre jesuíta inglês. Esta história nasceu como livro-texto para seminários católicos e se tornou uma das mais usadas em língua inglesa, por expor cada filósofo com cuidado antes de avaliá-lo.</p>
+      <h2>De onde o autor fala</h2>
+      <p>No prefácio, ele declara que escreve “segundo a perspectiva do filósofo escolástico” e defende que assumir um ponto de vista é uma vantagem. ${abrePdf(1, 14, G.celular ? 'Está na página 14 do volume I.' : 'Ler na página 14 do volume I')}</p>
+      <p>Na prática, Tomás de Aquino costuma ser a medida das comparações. Ao ler, separe duas coisas: o que o filósofo disse e o que Copleston acha disso. Os guias avisam quando a segunda aparece, na seção “Atenção à perspectiva”.</p>
+      <h2>O que a obra não cobre</h2>
+      <p>A cobertura do século XX é parcial. Para a pós-graduação, você precisará de outras fontes sobre temas como a filosofia analítica posterior a Wittgenstein, a Escola de Frankfurt, Foucault, Derrida, Rawls, a filosofia feminista, a filosofia da mente recente e o pensamento latino-americano, africano e asiático.</p>
+      <p>Os estudos históricos também avançaram desde então. Quando uma interpretação é hoje discutida, o guia procura avisar.</p>
+      <h2>Como este guia foi feito</h2>
+      <p>Os resumos e guias foram escritos por uma inteligência artificial a partir da leitura dos capítulos nos PDFs dos cinco volumes, com as páginas indicadas para você conferir. Eles preparam a leitura; não a substituem. As sugestões de textos originais, as relações do mapa e parte das ressalvas são complementos, não palavras de Copleston.</p>
+      <p>Nesta etapa, têm conteúdo os capítulos dos pré-socráticos a Aristóteles. Os demais já podem ser lidos e concluídos.</p></div>`;
+  }
+
+  G.telas = { escapar, linkPdf, hoje, obra, capitulo, mapa, caderno, listaNotas, ajustes, sobre };
+  if (typeof module !== 'undefined') module.exports = G.telas;
+})();
+</script>
+<script>
+// Liga as telas ao navegador: rotas, eventos e gravação.
+(function () {
+  const { telas, estudo, plano, armazenamento, mapa } = Guia;
+  const principal = document.getElementById('principal');
+  const alerta = document.getElementById('alerta');
+  const TITULOS = { hoje: 'Hoje', obra: 'Obra', capitulo: 'Capítulo', mapa: 'Mapa', caderno: 'Caderno', ajustes: 'Ajustes', sobre: 'Sobre a obra' };
+  const hoje = () => plano.hojeLocal();
+
+  // Alguns navegadores lançam erro só de tocar em localStorage.
+  let guardado;
+  try { guardado = window.localStorage; } catch { guardado = { getItem() { throw new Error('bloqueado'); }, setItem() { throw new Error('bloqueado'); } }; }
+  const dados = armazenamento.criar(guardado);
+  const inicio = dados.carregar();
+  let estado = inicio.estado;
+  let ui = {};
+  let diaMostrado = hoje();
+  let telaAtual = '';
+
+  function avisar(texto) {
+    alerta.textContent = texto || '';
+    alerta.hidden = !texto;
+  }
+  function gravar(novo) {
+    estado = novo;
+    const r = dados.salvar(estado);
+    avisar(r.ok ? '' : r.erro);
+    return r.ok;
+  }
+  function rota() {
+    const [t, id] = decodeURIComponent(location.hash.slice(1) || 'hoje').split('/');
+    return { tela: Object.hasOwn(TITULOS, t) ? t : 'hoje', id };
+  }
+  function desenhar(foco) {
+    const { tela, id } = rota();
+    diaMostrado = hoje();
+    principal.innerHTML = telas[tela](estado, ui, diaMostrado, id);
+    document.title = `${TITULOS[tela]} | Guia Copleston`;
+    document.querySelectorAll('#menu a').forEach((a) => {
+      const ativo = a.hash === `#${tela}` || (tela === 'capitulo' && a.hash === '#obra');
+      if (ativo) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+    const alvo = foco && principal.querySelector(foco);
+    if (alvo) alvo.focus();
+  }
+  function baixar(nome, texto, tipo) {
+    // No iPhone, com o guia na tela inicial, o caminho confiável é a folha de compartilhar.
+    const arquivo = navigator.standalone && new File([texto], nome, { type: tipo });
+    if (arquivo && navigator.canShare && navigator.canShare({ files: [arquivo] })) {
+      navigator.share({ files: [arquivo] }).catch((e) => { if (e.name !== 'AbortError') baixarArquivo(nome, texto, tipo); });
+    } else baixarArquivo(nome, texto, tipo);
+  }
+  function baixarArquivo(nome, texto, tipo) {
+    const url = URL.createObjectURL(new Blob([texto], { type: tipo }));
+    const a = Object.assign(document.createElement('a'), { href: url, download: nome });
+    document.body.append(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 10000);
+  }
+
+  function concluir(trecho, contaDia) {
+    const r = estudo.concluir(estado, trecho, hoje(), contaDia);
+    gravar(r.estado);
+    ui.concluido = r.registro;
+    desenhar('[data-foco]');
+  }
+  function usarCopia(novo, certo) {
+    dados.liberar();
+    ui = { mensagem: gravar(novo) ? certo : 'A cópia foi aberta, mas não pôde ser gravada.' };
+    desenhar('h1');
+    ui.mensagem = '';
+  }
+  function corrigir(capId, pagina) {
+    gravar(estudo.corrigirPagina(estado, capId, pagina));
+    ui.concluido = null;
+    desenhar('h1');
+  }
+  const acoes = {
+    concluir: (b) => { const t = plano.trechoDoCapitulo(estado, b.dataset.cap); if (t) concluir(t, true); },
+    'ler-tudo': (b) => { const t = plano.trechoDoCapitulo(estado, b.dataset.cap); if (t) concluir({ ...t, fim: plano.capitulo(t.capId).fim }, false); },
+    desfazer: () => { gravar(estudo.desfazer(estado, ui.concluido)); ui.concluido = null; desenhar('h1'); },
+    desmarcar: (b) => corrigir(b.dataset.cap, 0),
+    'corrigir-pagina': (b) => {
+      const campo = document.getElementById('ultima-pagina');
+      if (campo.value === '' || !campo.reportValidity()) { campo.focus(); return; }
+      corrigir(b.dataset.cap, Number(campo.value));
+    },
+    'mostrar-resposta': (b) => { ui.respostaVisivel = b.dataset.id; desenhar('.cartao-resposta'); },
+    responder: (b) => { gravar(estudo.responder(estado, b.dataset.id, Boolean(b.dataset.acertou), hoje())); ui.respostaVisivel = null; desenhar('[data-foco-revisao]'); },
+    'mais-revisoes': () => { gravar(estudo.maisRevisoes(estado, hoje())); desenhar('[data-foco-revisao]'); },
+    'guardar-sintese': () => {
+      const campo = document.getElementById('sintese');
+      if (!campo.value.trim()) { campo.focus(); return; }
+      gravar(estudo.guardarSintese(estado, campo.value.trim(), hoje()));
+      desenhar('h1');
+    },
+    'editar-nota': (b) => { ui.editando = b.dataset.id; desenhar('.nota textarea'); },
+    'fechar-edicao': () => { ui.editando = null; desenhar('h1'); },
+    'excluir-nota': (b) => {
+      if (!confirm('Excluir esta anotação? Não será possível recuperá-la aqui.')) return;
+      gravar({ ...estado, notas: estado.notas.filter((n) => n.id !== b.dataset.id) });
+      desenhar('h1');
+    },
+    'juntar-copia': () => usarCopia(estudo.juntar(estado, ui.copia), 'Cópia juntada. Agora este aparelho tem tudo.'),
+    'substituir-copia': () => usarCopia(ui.copia, 'Cópia restaurada.'),
+    'cancelar-copia': () => { ui = { mensagem: 'Nada foi alterado.' }; desenhar('h1'); ui.mensagem = ''; },
+    'exportar-caderno': () => baixar(`caderno-de-filosofia-${hoje()}.md`, armazenamento.cadernoMarkdown(estado, Guia.capitulos), 'text/markdown;charset=utf-8'),
+    'baixar-copia': () => {
+      gravar({ ...estado, ultimaCopia: hoje() });
+      baixar(`guia-copleston-copia-${hoje()}.json`, dados.exportar(estado), 'application/json');
+      ui.mensagem = 'Cópia gerada. Confira se o arquivo foi salvo e guarde-o em outro lugar, como um pendrive ou a nuvem.';
+      desenhar('h1');
+      ui.mensagem = '';
+    },
+  };
+  principal.addEventListener('click', (ev) => {
+    const b = ev.target.closest('[data-acao]');
+    if (b) acoes[b.dataset.acao](b);
+  });
+
+  principal.addEventListener('input', (ev) => {
+    const a = ev.target;
+    const bloco = a.closest('[data-nota]');
+    if (bloco) {
+      const v = (c) => bloco.querySelector(`[data-campo="${c}"]`).value;
+      const ok = gravar(estudo.guardarNota(estado, { id: bloco.dataset.nota, capId: bloco.dataset.cap, ini: Number(bloco.dataset.ini), fim: Number(bloco.dataset.fim), texto: v('texto'), filosofos: v('filosofos'), temas: v('temas') }, hoje()));
+      bloco.querySelector('[data-situacao]').textContent = ok ? 'Guardado.' : 'Não foi guardado. Veja o aviso no alto da página.';
+    } else if ('rascunho' in a.dataset) {
+      gravar({ ...estado, rascunhoSintese: a.value });
+    } else if (a.dataset.filtro) {
+      ui[a.dataset.filtro] = a.value;
+      document.getElementById('lista-notas').innerHTML = telas.listaNotas(estado, ui);
+    }
+  });
+
+  principal.addEventListener('change', async (ev) => {
+    const a = ev.target;
+    if (a.name === 'rota') {
+      gravar({ ...estado, rota: a.value });
+      desenhar(`input[value="${a.value}"]`);
+    } else if (a.dataset.ajuste) {
+      gravar({ ...estado, [a.dataset.ajuste]: Number(a.value) });
+      desenhar(`#${a.id}`);
+    } else if ('restaurar' in a.dataset && a.files[0]) {
+      let r;
+      try { r = dados.importar(await a.files[0].text()); } catch { r = { ok: false, erro: 'Não foi possível ler o arquivo. Nada foi alterado.' }; }
+      a.value = '';
+      if (r.ok) { ui.copia = r.estado; desenhar('[data-acao="juntar-copia"]'); return; }
+      ui.mensagem = r.erro;
+      desenhar('h1');
+      ui.mensagem = '';
+    }
+  });
+
+  window.addEventListener('hashchange', () => {
+    const { tela, id } = rota();
+    const nova = `${tela}/${id || ''}`;
+    if (nova !== telaAtual) { ui = { busca: ui.busca, filosofo: ui.filosofo, tema: ui.tema }; telaAtual = nova; }
+    const ficha = tela === 'mapa' && id;
+    desenhar(ficha ? '[data-foco-ficha]' : 'h1');
+    if (!ficha) window.scrollTo(0, 0);
+  });
+  // Outra aba gravou: usa os dados novos em vez de sobrescrevê-los.
+  window.addEventListener('storage', (ev) => {
+    if (ev.key !== armazenamento.CHAVE || ev.newValue === null) return;
+    estado = dados.carregar().estado;
+    ui = {};
+    desenhar();
+  });
+  // Página aberta de um dia para o outro.
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden && hoje() !== diaMostrado) { ui.concluido = null; desenhar(); }
+  });
+
+  document.getElementById('lista-filosofos').innerHTML = mapa.map((f) => `<option value="${telas.escapar(f.nome)}">`).join('');
+  // O aviso inicial fica até a pessoa fechar, com o original à mão.
+  if (inicio.aviso) {
+    const p = document.getElementById('aviso-inicial');
+    p.hidden = false;
+    p.querySelector('span').textContent = inicio.aviso;
+    const [original, fechar] = p.querySelectorAll('button');
+    original.hidden = !inicio.original;
+    original.onclick = () => baixar(`guia-copleston-original-${hoje()}.txt`, inicio.original, 'text/plain;charset=utf-8');
+    fechar.onclick = () => { p.hidden = true; };
+  }
+  // Hospedado, o guia do celular também abre sem internet.
+  if (Guia.celular && location.protocol.startsWith('http') && navigator.serviceWorker) navigator.serviceWorker.register('sw.js').catch(() => {});
+  // Pede ao navegador que não descarte os dados quando faltar espaço.
+  if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+  telaAtual = `${rota().tela}/${rota().id || ''}`;
+  desenhar();
+})();
+</script>
+</body>
+</html>
